@@ -7,7 +7,7 @@ settings:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
       '@michengai/dsh-skills-manager':
         specifier: 1.5.7
         version: 1.5.7(947abf63c4f243d6b24f29fac449ce4a)
