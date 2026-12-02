@@ -1,5 +1,5 @@
 // dsh-toolbox hub：由 scripts/build-client.mjs 原样嵌入生成的 client/client.js，
-// 作为 window.__ModuleLoader__.load({ id: '@local/dsh-toolbox', factory }) 的函数体运行。
+// 作为 window.__ModuleLoader__.load({ id: '<包名>', factory }) 的函数体运行；id 由构建脚本按 package.json 的 name 替换。
 //
 // 它做三件事：
 //   1. 用一层 ctx 门面调用三个内置前端的 apply，截获它们各自的 main / sidebar.panellist
@@ -724,4 +724,4 @@ function apply(ctx) {
 // locale / layout（技能管理），取并集声明。
 var inject = ['slots', 'locale', 'theme', 'remote', 'sessions', 'layout']
 
-return { name: '@local/dsh-toolbox', inject: inject, apply: apply }
+return { name: '@local/dsh-toolbox', inject: inject, apply: apply } // 构建时替换为 package.json 的 name

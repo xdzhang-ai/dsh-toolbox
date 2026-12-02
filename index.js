@@ -27,6 +27,8 @@ const ROUTE = '/dsh-toolbox'
 const PLUGIN_ROOT = dirname(fileURLToPath(import.meta.url))
 const BUILD_SCRIPT = join(PLUGIN_ROOT, 'scripts', 'build-client.mjs')
 const VERSIONS_FILE = join(PLUGIN_ROOT, 'client', 'vendor', 'VERSIONS.json')
+// 客户端模块 id 与宿主图里的包名一致：GitHub 安装时包名变化，统一从 package.json 取。
+const SELF = JSON.parse(readFileSync(join(PLUGIN_ROOT, 'package.json'), 'utf8')).name
 
 /** 三个包升级后，客户端快照需要重建；这里记录重建状态，供 /sync 与日志查询。 */
 let buildInFlight = null
@@ -303,8 +305,8 @@ function graphResource(request, ctx) {
       ids: (Array.isArray(graph?.entries) ? graph.entries : []).map((entry) => (typeof entry === 'string' ? entry : (entry?.id ?? entry?.name ?? String(entry)))),
       batchSizes: (Array.isArray(graph?.batches) ? graph.batches : []).map((batch) => (Array.isArray(batch) ? batch.length : typeof batch === 'string' ? batch.length : -1)),
       self: {
-        clientPath: clientModules.clientPath('@local/dsh-toolbox') ?? null,
-        rebuilt: clientModules.rebuilt('@local/dsh-toolbox') ?? null,
+        clientPath: clientModules.clientPath(SELF) ?? null,
+        rebuilt: clientModules.rebuilt(SELF) ?? null,
       },
     }
   } catch (error) {
@@ -481,8 +483,8 @@ function describeClientDeclaration() {
   const report = {}
   try {
     const profileRequire = createRequire(join(base, 'package.json'))
-    report.main = profileRequire.resolve('@local/dsh-toolbox')
-    report.manifest = profileRequire.resolve('@local/dsh-toolbox/package.json')
+    report.main = profileRequire.resolve(SELF)
+    report.manifest = profileRequire.resolve(SELF + '/package.json')
     const pkg = JSON.parse(readFileSync(report.manifest, 'utf8'))
     report.name = pkg.name
     report.dshClient = pkg.dsh === undefined ? null : (pkg.dsh.client ?? null)

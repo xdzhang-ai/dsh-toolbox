@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
+// 客户端模块 id 必须与宿主图里的包名一致：GitHub 安装时包名可能变化，统一从 package.json 取。
+const PKG_NAME = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).name
 const vendorDir = join(root, 'client', 'vendor')
 const require = createRequire(import.meta.url)
 
@@ -101,7 +103,7 @@ function generate(vendored) {
   }
 
   const parts = []
-  parts.push('/* @local/dsh-toolbox 客户端（生成文件，请勿手工编辑）。')
+  parts.push('/* ' + PKG_NAME + ' 客户端（生成文件，请勿手工编辑）。')
   parts.push(' * 生成命令：node scripts/build-client.mjs')
   parts.push(` * 内置前端：${vendored.map((entry) => `${entry.spec}@${entry.version}`).join('、')}`)
   parts.push(' */')
@@ -150,10 +152,10 @@ function generate(vendored) {
   parts.push('return exports;')
   parts.push('}')
   parts.push('function __toolboxFactory(require) {')
-  parts.push(readHub())
+  parts.push(readHub().replaceAll('@local/dsh-toolbox', PKG_NAME))
   parts.push('}')
   parts.push('window.__ModuleLoader__.load({')
-  parts.push('id: "@local/dsh-toolbox",')
+  parts.push('id: "' + PKG_NAME + '",')
   parts.push('factory: function (require) { return __toolboxFactory(require); }')
   parts.push('});')
   parts.push('})();')
@@ -161,18 +163,20 @@ function generate(vendored) {
 }
 
 const vendored = SPECS.map((entry) => vendorOne(entry))
-writeFileSync(
-  join(vendorDir, 'VERSIONS.json'),
-  `${JSON.stringify(
-    {
-      generatedAt: new Date().toISOString(),
-      vendored: Object.fromEntries(vendored.map((entry) => [entry.spec, entry.version])),
-    },
-    null,
-    2,
-  )}\n`,
-  'utf8',
-)
+const vendoredMap = Object.fromEntries(vendored.map((entry) => [entry.spec, entry.version]))
+const versionsPath = join(vendorDir, 'VERSIONS.json')
+let previousVersions = null
+try {
+  previousVersions = JSON.parse(readFileSync(versionsPath, 'utf8'))
+} catch (error) {
+  void error
+}
+// 版本组合没变时保留旧时间戳：重复构建不会产生 diff，CI 才能用 git diff 校验产物。
+const generatedAt =
+  previousVersions !== null && JSON.stringify(previousVersions.vendored) === JSON.stringify(vendoredMap)
+    ? previousVersions.generatedAt
+    : new Date().toISOString()
+writeFileSync(versionsPath, `${JSON.stringify({ generatedAt, vendored: vendoredMap }, null, 2)}\n`, 'utf8')
 
 const output = generate(vendored)
 writeFileSync(join(root, 'client', 'client.js'), output, 'utf8')
