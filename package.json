@@ -67,7 +67,7 @@
   "dependencies": {
     "dshmarket": "1.85.2",
     "@michengai/dsh-skills-manager": "1.5.7",
-    "dsh-skill-mcp-panel": "github:Fishquito7/dsh-skill-mcp-panel#v2.3.16"
+    "dsh-skill-mcp-panel": "2.3.12"
   },
   "engines": {
     "node": ">=22"

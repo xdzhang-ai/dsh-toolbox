@@ -111,7 +111,7 @@ dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.0   # 指定
 
 - `dshmarket@1.85.2`
 - `@michengai/dsh-skills-manager@1.5.7`
-- `dsh-skill-mcp-panel@2.3.16`
+- `dsh-skill-mcp-panel@2.3.12`（npm 版；运行时升级感知会按 profile 里实际安装的版本重建，如 2.3.16）
 
 Host 代码永远取已安装包的最新版，只有**界面快照**绑定在构建时。当内置版本与已安装版本不一致时，
 面板头部会出现一个 `⚠` 角标（悬停显示差异），点它即重建并刷新。
