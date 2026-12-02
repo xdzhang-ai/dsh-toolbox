@@ -1,6 +1,6 @@
 {
   "name": "@xdzhang-ai/dsh-toolbox",
-  "version": "1.0.0",
+  "version": "1.0.5",
   "private": true,
   "description": "DSH 扩展：把插件市场、技能管理与 MCP 管理合并进一个三页签面板。 · One extension panel with market, skills and MCP tabs.",
   "type": "module",

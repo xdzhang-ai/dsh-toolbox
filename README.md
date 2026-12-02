@@ -20,7 +20,7 @@
 `dsh-skill-mcp-panel`）——本包只负责把它们组合成一个入口，不替代它们。
 
 ```bash
-dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.4
+dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.5
 ```
 
 装完重启 DSH，侧栏会出现「扩展」。安装时不执行任何构建脚本，也不连带安装插件包，直接使用
