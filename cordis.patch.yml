@@ -1,0 +1,17 @@
+# dsh-toolbox bundle patch：把「插件市场」「技能管理」「MCP」合并为一个三页签面板。
+#
+# 三个包仍保持安装——它们的 Host 插件由本插件在运行期组合（见 index.js），
+# 客户端界面由本插件统一提供（见 client/）。这里只停用它们各自的 Loader 行，
+# 让侧栏不再出现三个独立入口。
+- insert:
+    - id: dsh-toolbox
+      name: '@xdzhang-ai/dsh-toolbox'
+
+- id: dsh-market
+  disabled: true
+
+- id: skills-manager
+  disabled: true
+
+- id: skill-mcp-panel
+  disabled: true

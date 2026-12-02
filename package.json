@@ -1,0 +1,76 @@
+{
+  "name": "@xdzhang-ai/dsh-toolbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH 扩展：把插件市场、技能管理与 MCP 管理合并进一个三页签面板。 · One extension panel with market, skills and MCP tabs.",
+  "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "scripts",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "dshToolbox": {
+    "composes": [
+      "dshmarket",
+      "@michengai/dsh-skills-manager",
+      "dsh-skill-mcp-panel"
+    ]
+  },
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "prepare": "node scripts/build-client.mjs",
+    "check": "node --check index.js && node --check client/client.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xdzhang-ai/dsh-toolbox.git"
+  },
+  "homepage": "https://github.com/xdzhang-ai/dsh-toolbox#readme",
+  "bugs": {
+    "url": "https://github.com/xdzhang-ai/dsh-toolbox/issues"
+  },
+  "packageManager": "pnpm@11.28.5",
+  "dependencies": {
+    "dshmarket": "1.85.2",
+    "@michengai/dsh-skills-manager": "1.5.7",
+    "dsh-skill-mcp-panel": "github:Fishquito7/dsh-skill-mcp-panel#v2.3.16"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,32 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:client
+      - run: pnpm run check
+      - run: git diff --exit-code -- client/client.js client/vendor
+      - run: pnpm pack
+      - name: 创建 Release 并附加打包产物
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tgz=$(ls dsh-toolbox-*.tgz | head -1)
+          gh release create "${GITHUB_REF_NAME}" "$tgz" --title "${GITHUB_REF_NAME}" --generate-notes
