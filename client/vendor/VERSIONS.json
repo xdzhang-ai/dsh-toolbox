@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-02T14:31:56.172Z",
+  "generatedAt": "2026-12-02T14:35:16.315Z",
   "vendored": {
     "dshmarket": "1.85.2",
     "@michengai/dsh-skills-manager": "1.5.7",
-    "dsh-skill-mcp-panel": "2.3.16"
+    "dsh-skill-mcp-panel": "2.3.12"
   }
 }

@@ -2,7 +2,8 @@ name: release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,21 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.28.5
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run build:client
-      - run: pnpm run check
-      - run: git diff --exit-code -- client/client.js client/vendor
-      - run: pnpm pack
-      - name: 创建 Release 并附加打包产物
+      - name: 安装三个内置包（无 peer 解析）
+        run: npm install --no-save --ignore-scripts --legacy-peer-deps dshmarket@1.85.2 @michengai/dsh-skills-manager@1.5.7 dsh-skill-mcp-panel@2.3.12
+      - name: 构建客户端快照
+        run: node scripts/build-client.mjs
+      - name: 语法检查
+        run: node --check index.js && node --check client/client.js
+      - name: 产物一致性
+        run: git diff --exit-code -- client/client.js client/vendor
+      - name: 打包并发布
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tgz=$(ls dsh-toolbox-*.tgz | head -1)
-          gh release create "${GITHUB_REF_NAME}" "$tgz" --title "${GITHUB_REF_NAME}" --generate-notes
+          npm pack
+          gh release create "$GITHUB_REF_NAME" ./*.tgz --generate-notes

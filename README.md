@@ -16,33 +16,34 @@
 
 ## 安装（从 GitHub）
 
-```bash
-dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox
-```
-
-装完重启 DSH，侧栏会出现「扩展」。三个内置插件以依赖形式随本仓库安装（版本见
-`package.json` 的 `dependencies`），不要求事先单独安装；如果你已经装过它们，pnpm 会复用同一份。
-
-升级：
+前提：三个内置插件已经装在这个 profile 里（`dshmarket`、`@michengai/dsh-skills-manager`、
+`dsh-skill-mcp-panel`）——本包只负责把它们组合成一个入口，不替代它们。
 
 ```bash
-dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.1
+dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.4
 ```
+
+装完重启 DSH，侧栏会出现「扩展」。安装时不执行任何构建脚本，也不连带安装插件包，直接使用
+仓库里提交的、经 CI 校验的客户端快照；运行时升级感知会按 profile 里实际安装的版本自动重建。
+
+升级：把版本号换成新的 tag 重复上面的命令。
 
 ## 从源码构建
 
 ```bash
-pnpm install          # 安装三个内置包（构建期依赖）
-pnpm run build:client # 重建 client/client.js（约 2 MB，已提交到仓库）
-pnpm run check        # 语法检查
+# 取三个内置包（只为了生成快照，不进 package.json 依赖）
+npm install --no-save --ignore-scripts --legacy-peer-deps \
+  dshmarket@1.85.2 @michengai/dsh-skills-manager@1.5.7 dsh-skill-mcp-panel@2.3.12
+node scripts/build-client.mjs   # 重建 client/client.js（约 1.9 MB，已提交到仓库）
+node --check client/client.js   # 语法检查
 ```
 
 构建时优先取当前 profile 里实际安装的三个插件版本（保证面板与已装版本一致），找不到时回退到
-本仓库 `dependencies` 的版本；产物与版本记录写在 `client/vendor/VERSIONS.json`。安装时**不执行构建脚本**
-（pnpm 会拦截 git 包的 prepare），直接使用仓库里提交的、经 CI 校验的产物；升级感知仍会在运行时自动重建。
+本仓库 `node_modules`；产物与版本记录写在 `client/vendor/VERSIONS.json`。仓库里提交的版本固定为
+`dshToolbox.vendorVersions` 记录的三份 npm 版本，CI 会用它重建并校验一致性。
 
-CI（`.github/workflows/build.yml`）在每次 push/PR 时用锁文件安装、重建，并校验
+CI（`.github/workflows/build.yml`）在每次 push/PR 里用 npm 拉取三份固定版本、重建，并校验
 `client/client.js`、`client/vendor/*.js` 与仓库提交的一致——改了内置版本或 hub 源码后记得把产物一起提交。
-打 `v*` 标签会触发 `release.yml` 打包并发布 GitHub Release。
+打 `v*` 标签会触发 `release.yml` 重新校验、打包并发布 GitHub Release。
 
 完整设计、验证方式与排查见 [docs/DETAIL.md](docs/DETAIL.md)。

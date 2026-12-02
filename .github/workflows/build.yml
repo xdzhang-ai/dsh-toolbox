@@ -7,21 +7,18 @@ on:
   workflow_dispatch:
 
 jobs:
-  client:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.28.5
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      # prepare 脚本会构建 client/client.js；这里显式再跑一次，确认可重复构建。
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run build:client
-      - run: pnpm run check
-      # 仓库里提交的是构建产物：源码或内置版本改动后必须重新提交 client/，否则 CI 失败。
-      - name: 校验构建产物已同步提交
+      - name: 安装三个内置包（无 peer 解析）
+        run: npm install --no-save --ignore-scripts --legacy-peer-deps dshmarket@1.85.2 @michengai/dsh-skills-manager@1.5.7 dsh-skill-mcp-panel@2.3.12
+      - name: 构建客户端快照
+        run: node scripts/build-client.mjs
+      - name: 语法检查
+        run: node --check index.js && node --check client/client.js
+      - name: 产物是否与提交一致
         run: git diff --exit-code -- client/client.js client/vendor

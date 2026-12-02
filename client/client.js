@@ -1,13 +1,13 @@
 /* @xdzhang-ai/dsh-toolbox 客户端（生成文件，请勿手工编辑）。
  * 生成命令：node scripts/build-client.mjs
- * 内置前端：dshmarket@1.85.2、@michengai/dsh-skills-manager@1.5.7、dsh-skill-mcp-panel@2.3.16
+ * 内置前端：dshmarket@1.85.2、@michengai/dsh-skills-manager@1.5.7、dsh-skill-mcp-panel@2.3.12
  */
 (function () {
 "use strict";
 var VENDORS = {
   "dshmarket": "1.85.2",
   "@michengai/dsh-skills-manager": "1.5.7",
-  "dsh-skill-mcp-panel": "2.3.16"
+  "dsh-skill-mcp-panel": "2.3.12"
 };
 var VENDOR_IDS = {
   "market": "dshmarket",
@@ -26485,7 +26485,7 @@ var exports = module.exports;
 (${e("detail.description")}: ${s.description})`:s.customNote:s.description||void 0;return o("div",{key:a.key+":"+s.name,className:"dssm-skill-row",draggable:W,onDragStart:R.group==="repo"?void 0:function(H){if(W){var ge={root:a.key,name:s.name,currentCategoryId:s.categoryId||""};Ve.current=ge,H.dataTransfer.setData("text/plain",JSON.stringify(ge)),H.dataTransfer.effectAllowed="move",H.currentTarget.classList.add("dragging")}},onDragEnd:R.group==="repo"?void 0:function(H){Ve.current=null,H.currentTarget.classList.remove("dragging"),Ja(H.currentTarget)},onDragOver:R.group==="repo"?void 0:function(H){if(!(!Ve.current||Ve.current.root!==a.key||Ve.current.name===s.name)){H.preventDefault(),H.stopPropagation();var ge=H.currentTarget.getBoundingClientRect();H.currentTarget.classList.toggle("drop-before",H.clientY<ge.top+ge.height/2),H.currentTarget.classList.toggle("drop-after",H.clientY>=ge.top+ge.height/2)}},onDragLeave:R.group==="repo"?void 0:function(H){H.currentTarget.classList.remove("drop-before","drop-after")},onDrop:R.group==="repo"?void 0:function(H){H.preventDefault(),H.stopPropagation(),H.currentTarget.classList.remove("drop-before","drop-after");var ge=Ve.current;if(Ve.current=null,Ja(H.currentTarget),!(!ge||ge.root!==a.key||ge.name===s.name)){var t=H.currentTarget.getBoundingClientRect();re("/category-move",w({root:a.key,name:ge.name,category:s.categoryId||"",targetName:s.name,position:H.clientY<t.top+t.height/2?"before":"after"}),"category.moved",{name:ge.name})}}},W?o("div",{className:"dssm-drag-handle",title:e("category.dragTip")},"\u22EE\u22EE"):null,o("div",{className:"dssm-skill-copy"},o("div",{className:"dssm-name"},ye,Na(s),la(s.descriptionTokens,s.bodyTokens,s)),o("div",{className:"dssm-skill-desc"+(xe?" dssm-custom-note":""),title:Se},Z),Ee(s),Fe(s)),o("div",{className:"dssm-skill-actions"},te))}var Tt=Ra.flatMap(function(a){return(a.skills||[]).map(function(s){return{root:a,skill:s}})}),Cr=Tt.filter(function(a){return(!Me||a.root.key===Me)&&(!R.status||Xr(a.skill)===R.status)&&No(Object.assign({},a.skill,{rootLabel:Xe(e,a.root)}),ne)}),Ft=rs(Tt),Rr=os(Tt);function Nr(a,s,f){var w=s?{root:a.key,workspace:s}:{root:a.key},x=[];return R.group!=="repo"&&(x.push(wt(e("category.create"),Ge("M8 2.5v11M2.5 8h11"),function(){Ia(""),P({type:"category-create",root:a.key,workspace:s})},!1,h)),a.categories&&a.categories.length>=2&&x.push(wt(e("category.sortByName"),Ge("M2.5 4.5h6M2.5 8h4.5M2.5 11.5h3M11.5 4v8m0 0l-2-2m2 2l2-2"),function(){re("/category-reorder",Object.assign({},w,{direction:"asc"}),"category.sorted")},!1,h))),!s&&a.mutable!==!0&&a.native!==!0&&a.kind!=="preset"&&a.scope!=="preset"&&x.push(wt(e("rootPath.edit"),Ge("M2.5 4.5h3l1.3 1.5h6.7v6h-11z"),function(){gt(a)},!1,h)),ss(a)&&x.push(o(Co,{on:a.enabled,disabled:h,label:e("source.toggle")+" "+f,onClick:function(){re(a.enabled?"/source-disable":"/source-enable",w)}})),o("span",{className:"dssm-source-actions",onClick:function(T){T.stopPropagation()}},x)}function Lr(){return o("svg",{viewBox:"0 0 1024 1024",width:16,height:16,"aria-hidden":!0,focusable:"false",style:{display:"inline-block",verticalAlign:"-2px",flexShrink:0,marginRight:6}},o("path",{fill:"#f59e0b",d:"M880 298.4H521L403.7 186.2a8.15 8.15 0 0 0-5.5-2.2H144c-17.7 0-32 14.3-32 32v592c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V330.4c0-17.7-14.3-32-32-32z"}))}function Za(){return o("svg",{viewBox:"0 0 1024 1024",width:16,height:16,"aria-hidden":!0,focusable:"false",style:{display:"inline-block",verticalAlign:"-2px",flexShrink:0,marginRight:6}},o("path",{fill:"#fde68a",opacity:.85,d:"M159 768h612.3l103.4-256H262.3z"}),o("path",{fill:"#f59e0b",d:"M928 444H820V330.4c0-17.7-14.3-32-32-32H473L355.7 186.2a8.15 8.15 0 0 0-5.5-2.2H96c-17.7 0-32 14.3-32 32v592c0 17.7 14.3 32 32 32h698c13 0 24.8-7.9 29.7-20l134-332c1.5-3.8 2.3-7.9 2.3-12 0-17.7-14.3-32-32-32zM136 256h188.5l119.6 114.4H748V444H238c-13 0-24.8 7.9-29.7 20L136 643.2V256zm635.3 512H159l103.3-256h612.4L771.3 768z"}))}function Ja(a){var s=a.closest(".dssm-section");s&&Array.prototype.forEach.call(s.querySelectorAll(".dssm-cat.drag-over, .dssm-skill-row.drop-before, .dssm-skill-row.drop-after"),function(f){f.classList.remove("drag-over","drop-before","drop-after")})}function Ar(a,s,f,w,x,T,j,F,U){var K=JSON.stringify(["category",w||"",a.key,s.id||"none"]),ee=J[K]===void 0?!!(ne||R.status):J[K],de=s.scope||s.skills,ot=de.filter(function(Z){return Z.skill.loadable!==!1}),te=ot.filter(function(Z){return Yr(Z.skill)}).length,ye=ot.length>0&&te===ot.length,xe=function(Z){return f?Object.assign({},Z,{workspace:f}):Z};return o("section",{key:a.key+":"+(s.id||"none"),className:"dssm-cat","aria-label":s.name,onDragOver:function(Z){Z.preventDefault(),Ve.current&&Ve.current.root===a.key&&Ve.current.currentCategoryId!==s.id?Z.currentTarget.classList.add("drag-over"):Z.currentTarget.classList.remove("drag-over")},onDragLeave:function(Z){var W=Z.relatedTarget;W&&Z.currentTarget.contains(W)||Z.currentTarget.classList.remove("drag-over")},onDrop:function(Z){Z.preventDefault(),Ve.current=null,Z.currentTarget.classList.remove("drag-over"),Ja(Z.currentTarget);try{var W=JSON.parse(Z.dataTransfer.getData("text/plain")||"{}");W&&W.name&&W.root===a.key&&W.currentCategoryId!==s.id&&re("/category-assign",xe({root:a.key,name:W.name,category:s.id}),"category.assigned",{name:W.name,category:s.name})}catch{}}},o("div",{className:"dssm-cat-head"},o("button",{type:"button",className:"dssm-cat-main","aria-expanded":ee,onClick:function(){B(function(Z){var W={};return W[K]=!ee,Object.assign({},Z,W)})}},o("span",{className:"dssm-cat-title",title:s.name},o(ee?Za:Lr),o("span",{className:"dssm-cat-title-text"},s.name)),o("span",{className:"dssm-count"},e("category.progress",{count:de.length,enabled:te,usable:ot.length}))),o("span",{className:"dssm-source-actions",onClick:function(Z){Z.stopPropagation()}},s.locked?null:wt(e("category.addSkills"),Ge("M8 2.5v11M2.5 8h11"),function(){var Z={};(a.categories||[]).forEach(function(H){Z[H.id]=H.name});var W=x||s.scope||s.skills,Se=W.filter(function(H){return H.skill.categoryId!==s.id}).map(function(H){return{name:H.skill.name,declaredName:H.skill.declaredName,description:H.skill.description,currentCatName:H.skill.categoryId&&Z[H.skill.categoryId]||e("category.uncategorized")}});G({}),De(""),P({type:"category-add",root:a.key,id:s.id,name:s.name,workspace:f,skills:Se})},!1,h),s.locked?null:wt(e("category.rename"),Ge("M9.2 2.8l4 4L6.2 13.8H2.2v-4z"),function(){Ia(s.name),P({type:"category-rename",root:a.key,id:s.id,name:s.name,workspace:f})},!1,h),s.locked||!j||j<=1?null:wt(e("category.moveUp")+" "+s.name,Ge("M4.5 9.5l3.5-3.5 3.5 3.5"),F?function(){re("/category-reorder",xe({root:a.key,id:s.id,targetId:F,position:"before"}),"category.reordered",{name:s.name})}:function(){},!1,h||!F),s.locked||!j||j<=1?null:wt(e("category.moveDown")+" "+s.name,Ge("M4.5 6.5l3.5 3.5 3.5-3.5"),U?function(){re("/category-reorder",xe({root:a.key,id:s.id,targetId:U,position:"after"}),"category.reordered",{name:s.name})}:function(){},!1,h||!U),s.locked?null:wt(e("category.delete"),Ge("M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.7 8.5h4.6L11 4.5"),function(){P({type:"category-delete",root:a.key,id:s.id,name:s.name,workspace:f})},!0,h),o(Co,{on:ye,label:e("category.toggle")+" "+s.name,disabled:h||a.enabled===!1||ot.length===0,onClick:function(){re(ye?"/category-disable":"/category-enable",xe({root:a.key,category:s.id}))}}))),ee?s.skills.length?o("div",{className:"dssm-skill-list"},s.skills.map(function(Z){return Qa(a,Z.skill,f)})):o("div",{className:"dssm-empty"},e("category.empty")):null)}function Er(a,s,f,w,x){var T=a.categories||[],j=function(te,ye){var xe=a.categoryOrder&&a.categoryOrder[ye]||[],Z=Object.create(null);return xe.forEach(function(W,Se){Z[W]=Se}),te.map(function(W,Se){return{row:W,index:Se,rank:Z[W.skill.name]}}).sort(function(W,Se){return W.rank!==void 0&&Se.rank!==void 0?W.rank-Se.rank:W.rank!==void 0?-1:Se.rank!==void 0?1:W.index-Se.index}).map(function(W){return W.row})};if(!T.length)return s.length?o("div",{className:"dssm-skill-list"},j(s,"").map(function(te){return Qa(a,te.skill,f)})):o("div",{className:"dssm-empty"},e("empty.source"));var F={},U=x||s;T.forEach(function(te){F[te.id]=!0});var K=function(te,ye){return j(te.filter(function(xe){return ye?xe.skill.categoryId===ye:!xe.skill.categoryId||!F[xe.skill.categoryId]}),ye)},ee=T.map(function(te){return{id:te.id,name:te.name,locked:!1,skills:K(s,te.id),scope:K(U,te.id)}});ee.push({id:"",name:e("category.uncategorized"),locked:!0,skills:K(s,""),scope:K(U,"")});var de=ee.filter(function(te){return!te.locked}),ot=!!(ne||R.status);return o("div",null,o("p",{className:"dssm-note dssm-cat-note"},e("category.note")),ee.filter(function(te){return!ot||te.skills.length}).map(function(te){var ye=de.findIndex(function(W){return W.id===te.id}),xe=ye>0?de[ye-1].id:void 0,Z=ye>=0&&ye<de.length-1?de[ye+1].id:void 0;return Ar(a,te,f,w,U,ye,de.length,xe,Z)}))}function oo(a,s,f,w){var x=(f||Tt).filter(function(ee){return ee.root.key===a.key}),T=(f||Cr).filter(function(ee){return ee.root.key===a.key});if(Me&&a.key!==Me||(ne||R.status)&&!T.length)return null;var j=JSON.stringify([we,w||"",a.key,ne,Me,R.status]),F=J[j]===void 0?s?!0:!!(ne||Me||R.status):J[j],U=s?Xe(e,Object.assign({},a,{projectName:void 0})):Xe(e,a),K=(a.kind==="preset"||a.scope==="preset")&&a.native===!1&&a.mutable===!1;return o("section",{key:(w||"")+a.key,className:"dssm-source","data-source-key":a.key},o("div",{className:"dssm-source-head"},o("button",{type:"button",className:"dssm-source-toggle","aria-expanded":F,onClick:function(){B(function(ee){var de={};return de[j]=!F,Object.assign({},ee,de)})}},rr(o,F),o("div",{className:"dssm-source-label"},Et(a.key),o("span",{className:"dssm-source-title"},U),o("span",{className:"dssm-count"},e(qt("summary.group",T.length),{count:T.length})),a.overridden?o("span",{className:"dssm-source-custom"},e("rootPath.custom")):K?o("span",{className:"dssm-source-custom",title:e("preset.readonlyRelativeTitle")},e("preset.readonlyRelative")):null,o("span",{className:"dssm-source-path",title:a.overridden?e("rootPath.overrideTitle",{path:a.defaultPath||""}):K?e("preset.readonlyRelativeTitle"):a.path},a.path))),Nr(a,s,U)),F?o("div",{className:"dssm-source-body",role:"region"},Er(a,T,s,w,x)):null)}function ie(a){return a.skill.provenance||null}function Tr(a){if(!a)return null;try{var s=new URL(a);return(s.protocol==="https:"||s.protocol==="http:")&&s.hostname?s.href:null}catch{return null}}function Pr(){var a=Object.create(null),s=[];return Cr.forEach(function(f){var w=a[f.root.key];w||(w={key:f.root.key,root:f.root,rows:[],repos:[],hasEvidence:!1},a[f.root.key]=w,s.push(f.root.key)),w.rows.push(f);for(var x=ie(f),T=x&&x.repo?x.repo:null,j=x&&x.identity,F=j||T,U=F?"repo:"+F:"none",K=null,ee=0;ee<w.repos.length;ee++)if(w.repos[ee].key===U){K=w.repos[ee];break}if(K||(K={key:U,kind:F&&x?x.kind:"root",repo:T||j||null,url:Tr(x&&x.url),fallback:!F,rows:[],categories:[]},w.repos.push(K)),K.rows.push(f),F&&x){var de=x.category||"";K.categories.indexOf(de)<0&&K.categories.push(de),w.hasEvidence=!0}}),s.map(function(f){var w=a[f];return w.repos.sort(function(x,T){return x.fallback!==T.fallback?x.fallback?1:-1:String(x.repo||"").localeCompare(String(T.repo||""))}),w})}function Ye(a){return a||e("group.repoRoot")}function Ya(a,s){return o("div",{className:"dssm-skill-list"},a.map(function(f){return Qa(f.root,f.skill,s)}))}function La(){return!!(ne||Me||R.status)}function Ir(a,s,f,w,x){var T=JSON.stringify(["provcat",we,x||"",a.key,s.key,f,ne,Me,R.status]),j=J[T]===void 0?La():J[T];return o("section",{className:"dssm-cat dssm-prov-cat",key:T},o("div",{className:"dssm-cat-head"},o("button",{type:"button",className:"dssm-cat-main","aria-expanded":j,onClick:function(){B(function(F){var U={};return U[T]=!j,Object.assign({},F,U)})}},rr(o,j),o("span",{className:"dssm-cat-title"},Ye(f)),o("span",{className:"dssm-count"},e(qt("summary.group",w.length),{count:w.length})))),j?Ya(w,x):null)}function so(a,s,f){var w=JSON.stringify(["provrepo",we,f||"",a.key,s.key,ne,Me,R.status]),x=J[w]===void 0?La():J[w],T=s.repo||e("group.unknownSource"),j=s.categories.slice().sort(function(U,K){return U?K?U.localeCompare(K):-1:1}),F=null;return x&&(!j.length||j.length===1&&!j[0]?F=Ya(s.rows,f):F=j.map(function(U){var K=s.rows.filter(function(ee){var de=ie(ee);return(de&&de.category||"")===U});return K.length?Ir(a,s,U,K,f):null})),o("section",{className:"dssm-cat dssm-prov-repo",key:s.key},o("div",{className:"dssm-cat-head"},o("button",{type:"button",className:"dssm-cat-main","aria-expanded":x,onClick:function(){B(function(U){var K={};return K[w]=!x,Object.assign({},U,K)})}},rr(o,x),s.repo?yn(s.url,s.repo):null,o("span",{className:"dssm-cat-title"},T),o("span",{className:"dssm-count"},e(qt("summary.group",s.rows.length),{count:s.rows.length})),o("span",{className:"dssm-prov-badge",title:e("group.hint")},e("group.evidence."+s.kind))),s.url?o("span",{className:"dssm-source-actions"},o("a",{className:"dssm-icon-action dssm-prov-repo-link",href:s.url,target:"_blank",rel:"noopener noreferrer","aria-label":e("group.openRepo",{repo:s.repo||""}),title:e("group.openRepo",{repo:s.repo||""}),style:{width:22,minWidth:22,height:22,padding:0,display:"inline-flex",alignItems:"center",justifyContent:"center",borderRadius:"var(--dsw-radius-sm, 8px)"}},Ge("M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5m4-1h3.5m0 0v3.5m0-3.5L7 10"))):null),F)}function no(a,s){var f=JSON.stringify(["provroot",we,s||"",a.key,ne,Me,R.status]),w=J[f]===void 0?!!(s||La()):J[f],x=s?Xe(e,Object.assign({},a.root,{projectName:void 0})):Xe(e,a.root),T=(a.root.kind==="preset"||a.root.scope==="preset")&&a.root.native===!1&&a.root.mutable===!1,j=null;return w&&(j=o("div",{className:"dssm-source-body",role:"region"},a.hasEvidence?a.repos.map(function(F){return so(a,F,s)}):Ya(a.rows,s))),o("section",{key:a.key,className:"dssm-source","data-source-key":a.key},o("div",{className:"dssm-source-head"},o("button",{type:"button",className:"dssm-source-toggle","aria-expanded":w,onClick:function(){B(function(F){var U={};return U[f]=!w,Object.assign({},F,U)})}},rr(o,w),o("div",{className:"dssm-source-label"},Et(a.root.key),o("span",{className:"dssm-source-title"},x),o("span",{className:"dssm-count"},e(qt("summary.group",a.rows.length),{count:a.rows.length})),T?o("span",{className:"dssm-source-custom",title:e("preset.readonlyRelativeTitle")},e("preset.readonlyRelative")):null,a.hasEvidence?null:o("span",{className:"dssm-prov-badge",title:e("group.noRepo")},e("group.unknownSource")),o("span",{className:"dssm-source-path",title:T?e("preset.readonlyRelativeTitle"):a.root.path},a.root.path))),Nr(a.root,s,x)),j)}function lo(a){var s=Pr();if(!s.length)return o("div",{className:"dssm-empty"},ne||R.status?e("empty.search"):e("empty.source"));var f=Object.create(null);s.forEach(function(T){T.repos.forEach(function(j){j.fallback||(f[j.key]=!0)})});var w=Object.keys(f).length,x=0;return s.forEach(function(T){T.repos.forEach(function(j){j.fallback&&(x+=j.rows.length)})}),o("div",{className:"dssm-sources dssm-provenance"},o("p",{className:"dssm-note dssm-prov-note"},o("strong",null,e("group.provenanceCount",{repos:w,unknown:x}))," ",e("group.hint")),s.map(function(T){return no(T,a)}))}function io(){var a=D==="project",s=a?zt:void 0,f;if(R.group==="repo")f=lo(s);else{var w=Ra.map(function(x){return oo(x,s,void 0,s?s+"|":void 0)}).filter(Boolean);f=w.length?w:o("div",{className:"dssm-empty"},ne||R.status?e("empty.search"):e("empty.source"))}return a&&(qe.error?f=o("div",{className:"dssm-feedback dssm-error",role:"alert"},e("workspace.listFailed",{error:qe.error})):qe.loading||zt&&(!le||le.loading)?f=o("div",{className:"dssm-empty"},e("workspace.loading")):zt?le?.error?f=o("div",{className:"dssm-feedback dssm-error",role:"alert"},e("workspace.loadFailed",{error:le.error})):!Tt.length&&!ne&&!R.status&&(f=o("div",{className:"dssm-empty"},e("workspace.noSkills"))):f=o("div",{className:"dssm-empty"},e(Re.length?"workspace.unavailable":"project.empty"))),o("div",{key:"sources",id:"dssm-scope-panel",role:"tabpanel","aria-labelledby":"dssm-tab-"+D,className:"dssm-sources"},f)}function nt(){return o("div",{key:"trash",id:"dssm-scope-panel",role:"tabpanel","aria-labelledby":"dssm-tab-trash",className:"dssm-trash-panel"},ht.trash.length?ht.trash.map(function(a){return o("div",{key:a.id,className:"dssm-trash-item",role:"group","aria-label":a.name},o("div",{className:"dssm-trash-main"},o("div",{className:"dssm-name"},a.name),o("div",{className:"dssm-trash-meta"},o("time",{dateTime:a.deletedAt},e("trash.deletedAt",{time:es(e,a.deletedAt)})),o("span",{className:"dssm-trash-source"},e("trash.source",{source:ao(a)})))),o("div",{className:"dssm-trash-actions"},wt(e("btn.restore"),Ge("M3.5 6.5A4.5 4.5 0 1 1 5 11.5M3.5 3.5v3h3"),function(){re("/trash-restore",wr(a),"result.restored",{name:a.name}).catch(function(){})},!1,h),wt(e("btn.delete.forever"),Ge("M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.7 8.5h4.6L11 4.5"),function(){P({type:"delete-confirm",id:a.id,name:a.name})},!0,h)))}):o("div",{className:"dssm-empty"},e("trash.empty")))}var Ga=qs({active:D==="repositories",t:e,onInstalled:function(){return Promise.all([Je(!1),na()])},presetDestinations:Ie});function Mr(a){var s=a==="user"?"M8 0a8 8 0 100 16A8 8 0 008 0zm6.5 8a6.5 6.5 0 01-.65 2.82L10.3 8.35a.75.75 0 00-1.06 0L8.2 9.4V6.5a.75.75 0 00-.75-.75h-1V4.25a.75.75 0 00-.75-.75h-1a6.47 6.47 0 013.3-1.95v1.2a.75.75 0 00.75.75h1.5a.75.75 0 00.75-.75V2.3A6.52 6.52 0 0114.5 8z":a==="project"?"M1.75 2.5h3.44l1.5 1.5h7.56c.966 0 1.75.784 1.75 1.75v7.5a1.75 1.75 0 01-1.75 1.75H1.75A1.75 1.75 0 010 13.25V4.25C0 3.284.784 2.5 1.75 2.5z":a==="repositories"?"M8 0a8 8 0 100 16A8 8 0 008 0zm2.93 5.07l-1.5 4.5a.75.75 0 01-.43.43l-4.5 1.5a.375.375 0 01-.47-.47l1.5-4.5a.75.75 0 01.43-.43l4.5-1.5a.375.375 0 01.47.47z":"M5.5 1.25h5c.4 0 .75.35.75.7V3h2.5c.5 0 .9.4.9.9s-.4.9-.9.9h-.35l-.65 8.1a1.6 1.6 0 0 1-1.6 1.5H4.85a1.6 1.6 0 0 1-1.6-1.5L2.6 4.8H2.25c-.5 0-.9-.4-.9-.9s.4-.9.9-.9H4.75V1.95c0-.4.35-.7.75-.7z";return o("svg",{viewBox:"0 0 16 16",width:14,height:14,fill:"currentColor","aria-hidden":!0},o("path",{d:s}))}var zr=["user","project","repositories","trash"].map(function(a){var s=e("scope."+a),f=a==="trash"?(ht.trash||[]).length:0,w=Mr(a);return{value:a,id:"dssm-tab-"+a,panelId:"dssm-scope-panel",label:f>0?[w,s,o("span",{className:"dssm-trash-count"},f)]:[w,s]}}),co=o(We.SegmentedTabs,{key:"tabs",className:"dssm-scope-tabs",label:e("scope.label"),value:D,onChange:function(a){L(a),(a==="project"||a==="trash")&&oa(a==="project"),a==="trash"&&Je(!0)},items:zr}),uo=[{type:"label",label:e("group.label")},{value:"group:",label:e("group.bySource")},{value:"group:repo",label:e("group.byRepo")},{type:"separator"},{type:"label",label:e("filter.status")},{value:"status:",label:e("filter.statusAll")},{value:"status:enabled",label:e("status.enabled")},{value:"status:disabled",label:e("status.disabled")},{value:"status:shadowed",label:e("status.shadowed")},{value:"status:invalid",label:e("status.invalid")}],Xa=R.status?e("status."+R.status):e("filter.statusAll"),po=R.group==="repo"?Xa+" \xB7 "+e("group.byRepo"):Xa;function Br(a){a.startsWith("group:")?Ot("group",a.slice(6)):a.startsWith("status:")&&Ot("status",a.slice(7))}var jr=[{value:"create",label:e("btn.create")+"\u2026"},{value:"import",label:e("import.global")+"\u2026"}];D==="user"&&jr.push({value:"root-path",label:e("rootPath.manage")+"\u2026"});function _a(a){a==="create"?Vt():a==="import"?Ut():a==="root-path"&&Ka()}var Hr=[D==="project"?null:o("div",{key:"summary",className:"dssm-summary"},[["total","summary.total"],["enabled","summary.enabled"],["disabled","summary.disabled"],["invalid","summary.invalid"]].map(function(a){return o("div",{key:a[1],className:"dssm-stat"},o("strong",null,Ft[a[0]]),e(qt(a[1],Ft[a[0]]),{count:Ft[a[0]]}).replace(String(Ft[a[0]]),""))})),D==="project"||Rr<1?null:o("div",{key:"token-summary",className:"dssm-token-summary",title:e("token.note")},o("span",{className:"dssm-token-badge dssm-token-summary-badge"},"\u2248"+Rr.toLocaleString(e("format.locale"))),o("span",{className:"dssm-token-summary-text"},e("token.summaryLabel"))),o("div",{key:"filters",className:"dssm-filters"},D==="project"?null:o("div",{className:"dssm-source-filter"},o(Zt,{value:Me,label:e("filter.source"),options:xr,onChange:kr})),o("div",{className:"dssm-status-filter"},o(Zt,{values:["group:"+(R.group||""),"status:"+(R.status||"")],label:e("filter.status"),text:po,options:uo,onChange:Br})),D==="project"?o("div",{className:"dssm-project-filter"},o(Zt,{value:zt,label:e("filter.workspace"),disabled:qe.loading||!Re.length,options:Re.map(function(a){return{value:yt(a),label:a.name+(a.available?"":" \xB7 "+(a.errorCode==="ENOENT"||a.errorCode==="ENOTDIR"?e("workspace.missing"):a.errorCode==="EACCES"||a.errorCode==="EPERM"?e("workspace.unreadable"):e("workspace.unavailable")))+(Re.filter(function(s){return s.name===a.name}).length>1?" \xB7 "+yt(a):""),disabled:!a.available||!yt(a)}}),onChange:vt})):null,o(it,{className:"dssm-search",allowClear:!0,value:ne,"aria-label":e("search"),placeholder:e("search.placeholder"),onChange:function(a){vr(a.target.value)}}),D!=="trash"?o("div",{className:"dssm-filter-actions"},en(e("btn.refresh"),Ge("M13.5 8A5.5 5.5 0 118 2.5c2.3 0 4.3 1.4 5.1 3.5m.4-3.5v3.5H10"),function(){Je(!1),D==="project"&&na()},h||g.loading),o(Zt,{action:!0,icon:Ge("M8 2.5v11M2.5 8h11"),label:e("btn.add"),disabled:h,options:jr,onChange:_a})):null)],ze=[o("style",{key:"css"},Qs),o("div",{key:"head-card",className:"dssm-section-card"},o("div",{key:"head",className:"dssm-head"},o("div",{className:"dssm-title-block"},o("div",{className:"dssm-title-row"},o("h2",{className:"dssm-title"},e("title")),o("div",{className:"dssm-feedback-links"},o(We.Button,{variant:"outline",size:"sm","aria-label":e("link.project"),icon:o(vn),onClick:function(){window.open("https://github.com/MichengAI/dsh-skills-manager","_blank","noreferrer")}},e("link.project")),o(We.Button,{variant:"outline",size:"sm","aria-label":e("link.feedback"),icon:o(Us),onClick:function(){window.open("https://github.com/MichengAI/dsh-skills-manager/issues","_blank","noreferrer")}},e("link.feedback")))),o("p",{className:"dssm-desc"},e("desc"))))),co].concat(D==="trash"||D==="repositories"?[]:Hr,[Ce&&M!=="import"?o("div",{key:"result",className:"dssm-feedback"+(Ce.warning?" dssm-warning":Ce.ok?"":" dssm-error")},Ce.text):null],(ht.warnings||[]).map(function(a,s){return o("div",{key:"warning-"+s,className:"dssm-feedback dssm-warning",role:"alert"},me(e,a))}),[g.error?o("div",{key:"error",className:"dssm-feedback dssm-error"},g.error):null,D==="repositories"?Ga.content:g.loading&&!g.data?o("div",{key:"loading",className:"dssm-empty"},e("loading")):D==="trash"?nt():io()]);if(M==="create"&&ze.push(o(ct,{key:"create",title:e("create.title"),closeLabel:e("btn.close"),onClose:function(){P(null)}},o("div",{className:"dssm-form"},o(qo,{t:e,value:$e,disabled:h,allowAgents:!0,workspaces:Re,userDestinations:At,presetDestinations:Ie,onChange:function(a){X(Object.assign({},$e,a))}}),[["name","create.name","create.name.placeholder"],["description","create.description","create.description.placeholder"]].map(function(a){return o("label",{key:a[0],className:"dssm-field"},o("span",{className:"dssm-label"},e(a[1])),o(it,{value:_e[a[0]],placeholder:e(a[2]),onChange:function(s){Fa(a[0],s.target.value)}}))}),o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("create.body")),o(it.TextArea,{rows:8,value:_e.body,placeholder:e("create.body.placeholder"),onChange:function(a){Fa("body",a.target.value)}})),o("p",{className:"dssm-help"},e("create.chat.note"))),o("div",{className:"dssm-modal-actions"},$(e("btn.cancel"),function(){P(null)},"outline"),$(e("btn.create.now"),bt,"primary",h||!_e.name.trim()||!_e.description.trim()||!_e.body.trim()||!ua($e,Re,At,Ie))))),M==="import"&&ze.push(o(ct,{key:"import",className:"dssm-modal-import",title:e("import.title"),closeLabel:e("btn.close"),onClose:function(){at.current=!1,Qe(null),_(null),P(null)}},o("input",{ref:ka,className:"dssm-hidden-input",type:"file",accept:".zip,.md",onChange:function(a){Dt(a.target.files),a.target.value=""}}),o("input",{ref:Va,className:"dssm-hidden-input",type:"file",multiple:!0,webkitdirectory:"",directory:"",onChange:function(a){Dt(a.target.files),a.target.value=""}}),o("div",{className:"dssm-dropzone",onDragOver:function(a){a.preventDefault(),a.currentTarget.classList.add("dssm-dropzone-active")},onDragLeave:function(a){a.currentTarget.classList.remove("dssm-dropzone-active")},onDrop:function(a){a.preventDefault(),a.currentTarget.classList.remove("dssm-dropzone-active"),Gs(a.dataTransfer).then(Dt).catch(function(s){_({ok:!1,text:me(e,s)})})}},o("span",{className:"dssm-dropzone-title"},e("upload.drop.title")),o("span",{className:"dssm-dropzone-copy"},e("upload.drop.copy")),o("div",{className:"dssm-upload-choices"},o("button",{type:"button",className:"dssm-upload-link",disabled:h,onClick:function(a){a.stopPropagation(),st(Va)}},e("btn.folder.pick")),o("span",{className:"dssm-upload-divider"},"/"),o("button",{type:"button",className:"dssm-upload-link",disabled:h,onClick:function(a){a.stopPropagation(),st(ka)}},e("btn.file.pick")))),fe?o("div",{className:"dssm-file",title:fe.name},o("span",{className:"dssm-file-kind","aria-hidden":"true"},fe.kind==="zip"?"ZIP":fe.kind==="folder"?"DIR":"MD"),o("span",{className:"dssm-file-name"},fe.name),o("span",{className:"dssm-file-meta"},e(qt("upload.selected",fe.count),{count:fe.count,size:fe.size<1024?fe.size+" B":Math.ceil(fe.size/1024)+" KB"})),o("button",{type:"button",className:"dssm-file-remove","aria-label":e("upload.remove"),onClick:function(){Qe(null)}},"\xD7")):null,o(qo,{t:e,value:et,disabled:h,allowAgents:!0,workspaces:Re,userDestinations:At,presetDestinations:Ie,onChange:function(a){Ba(Object.assign({},et,a))}}),Ce?o("div",{className:"dssm-feedback"+(Ce.warning?" dssm-warning":Ce.ok?"":" dssm-error"),role:"alert"},Ce.text):null,o("div",{className:"dssm-upload-requirements"},o("div",{className:"dssm-label"},e("upload.requirements")),o("ul",null,o("li",null,e("upload.requirement.skill")),o("li",null,e("upload.requirement.frontmatter")),o("li",null,e("upload.requirement.copy")))),o("div",{className:"dssm-modal-actions"},$(e("btn.cancel"),function(){at.current=!1,Qe(null),_(null),P(null)},"outline"),$(e(h?"upload.importing":"btn.import.now"),br,"primary",h||!fe||!ua(et,Re,At,Ie))))),M&&typeof M=="object"&&M.type==="root-path"){var kt=M,Pt=ba;ze.push(o(ct,{key:"root-path",title:e("rootPath.title",{name:kt.label}),closeLabel:e("btn.close"),onClose:function(){P(null),Pe(null)}},o("div",{className:"dssm-form"},o("p",{className:"dssm-note"},e("rootPath.desc")),Ue.length>0?o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("rootPath.source")),o(Zt,{value:kt.root,label:e("rootPath.source"),disabled:h,options:Ue.map(function(a){return{value:a.key,label:Xe(e,a)}}),onChange:function(a){var s=Ue.find(function(f){return f.key===a});s&&gt(s)}})):null,o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("rootPath.label")),o(it,{value:jt,placeholder:e("rootPath.placeholder"),disabled:h,onChange:function(a){Gt(a.target.value),Pe(null)}})),o("div",{className:"dssm-root-path-actions"},$(e("rootPath.browse"),$r,"outline",h||cr),kt.defaultPath?$(e("rootPath.reset"),function(){xa(null)},"outline",h):null,kt.root.indexOf("custom:")===0?$(e("customSource.remove"),function(){Ca(kt.root)},"outline",h):null),o("p",{className:"dssm-help"},e("rootPath.defaultHint",{path:kt.defaultPath||kt.path})),ae?o("div",{className:"dssm-feedback dssm-error",role:"alert"},ae):null,o("div",{className:"dssm-custom-sources"},o("div",{className:"dssm-custom-source-head"},o("span",{className:"dssm-label"},e("customSource.title")),$(e(Ha?"btn.cancel":"customSource.add"),function(){Ha?(se(!1),Nt(null),tt(null)):eo()},"outline",h||Ze)),o("p",{className:"dssm-help"},e("customSource.desc")),Ha?o("div",{className:"dssm-form"},o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("customSource.label")),o(it,{value:pr,maxLength:48,placeholder:e("customSource.label.placeholder"),disabled:h||Ze,onChange:function(a){ha(a.target.value)}})),o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("customSource.path")),o(it,{value:be,placeholder:e("customSource.path.placeholder"),disabled:h||Ze,onChange:function(a){Da(a.target.value),tt(null)}})),o("div",{className:"dssm-root-path-actions"},$(e("rootPath.browse"),to,"outline",h||Ze),$(e(Ze?"customSource.scanning":"customSource.scan"),Ua,"outline",h||Ze||!(be||"").trim()),$(e("customSource.addOne"),function(){Sa([{label:(pr||"").trim(),path:(be||"").trim()}])},"primary",h||Ze||!(be||"").trim())),va?o("div",{className:"dssm-feedback dssm-error",role:"alert"},va):null,Pt?o("div",{className:"dssm-custom-scan"},o("p",{className:"dssm-help"},e("customSource.scanResult",{count:Pt.candidates.length,path:Pt.root})),Pt.candidates.length?o("div",{className:"dssm-root-path-actions"},$(e("customSource.addAll"),function(){Sa(Pt.candidates.filter(function(a){return!a.registered&&!a.conflict}).map(function(a){return{label:a.label,path:a.path,group:a.group}}))},"primary",h||Ze||!Pt.candidates.some(function(a){return!a.registered&&!a.conflict}))):null,Pt.candidates.map(function(a,s){return o("div",{key:"candidate-"+s,className:"dssm-custom-candidate"},o("div",{className:"dssm-custom-candidate-text"},o("span",{className:"dssm-custom-candidate-name"},a.label),o("span",{className:"dssm-custom-candidate-meta"},a.path+" \xB7 "+e(qt("customSource.skillCount",a.skillCount),{count:a.skillCount}))),a.registered?o("span",{className:"dssm-custom-candidate-state"},e("customSource.registered")):a.conflict?o("span",{className:"dssm-custom-candidate-state"},e("customSource.conflict")):$(e("customSource.addOne"),function(){Sa([{label:a.label,path:a.path,group:a.group}])},"outline",h||Ze))})):null):null)),o("div",{className:"dssm-modal-actions"},$(e("btn.cancel"),function(){P(null),Pe(null)},"outline"),$(e("rootPath.save"),function(){xa((jt||"").trim())},"primary",h||!(jt||"").trim()))))}if(M==="detail"){var pe=_r,Dr=pe?pe.declaredName||pe.name:"";ze.push(o(ct,{key:"detail",className:"dssm-modal-wide",title:e("detail.title"),closeLabel:e("btn.close"),onClose:function(){mt("idle"),ea(null),P(null)}},pe?o("div",{className:"dssm-detail"},o("div",{className:"dssm-detail-head"},o("div",{className:"dssm-name",title:Dr},Dr),pe.body?o(We.Button,{variant:"outline",size:"sm","aria-live":"polite",onClick:function(){pe&&pe.body&&aa(pe.body)}},e(ta==="copied"?"detail.copied":ta==="failed"?"detail.copyFailed":"detail.copyBody")):null),pe.customNote?o("p",{className:"dssm-desc dssm-custom-note",title:e("detail.customNote")},pe.customNote):null,pe.description?o("p",{className:"dssm-desc"+(pe.customNote?" dssm-desc-secondary":"")},pe.description):null,o("div",{className:"dssm-detail-path"},pe.path),Sr(pe.descriptionTokens,pe.bodyTokens,Oa),qa(Oa),pe.diagnostics.length?pe.diagnostics.map(function(a,s){return o("div",{key:s,className:"dssm-diag"},e(a.code,a.params||{}))}):null,o(it.TextArea,{className:"dssm-detail-body",readOnly:!0,value:pe.body||"",rows:16})):o("div",{className:"dssm-empty"},e("loading"))))}if(M&&typeof M=="object"&&M.type==="trash-confirm"&&ze.push(o(ct,{key:"trash-confirm",title:e("confirm.trash.title"),description:e("confirm.trash.desc",{name:M.name}),closeLabel:e("btn.close"),onClose:function(){P(null)},footer:o(or.Fragment,null,$(e("btn.cancel"),function(){P(null)},"outline"),$(e("btn.trash"),function(){re("/delete",Object.assign({root:M.root,name:M.name},M.workspace?{workspace:M.workspace}:{}),"result.trashed",{name:M.name}).then(function(){P(null)}).catch(function(){})},"danger",h))})),M&&typeof M=="object"&&M.type==="delete-confirm"&&ze.push(o(ct,{key:"delete-confirm",title:e("confirm.delete.title"),description:e("confirm.delete.desc",{name:M.name}),closeLabel:e("btn.close"),onClose:function(){P(null)},footer:o(or.Fragment,null,$(e("btn.cancel"),function(){P(null)},"outline"),$(e("btn.delete.forever"),function(){re("/trash-delete",{id:M.id},"result.deleted",{name:M.name}).then(function(){P(null)}).catch(function(){})},"danger",h))})),M&&typeof M=="object"&&(M.type==="category-create"||M.type==="category-rename")){var ia=M.type==="category-rename",Kt=M,ca=lr.trim(),Or=!!ca&&(!ia||ca!==Kt.name),Vr=function(){if(!(h||!Or)){var a=ia?re("/category-rename",{root:Kt.root,id:Kt.id,name:ca,workspace:Kt.workspace},"category.renamed"):re("/category-create",{root:Kt.root,name:ca,workspace:Kt.workspace},"category.created",{name:ca});a.then(function(){P(null)}).catch(function(){})}};ze.push(o(ct,{key:M.type,title:e(ia?"category.rename":"category.create"),closeLabel:e("btn.close"),onClose:function(){P(null)}},o("div",{className:"dssm-form"},o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("category.name")),o(it,{value:lr,maxLength:64,"aria-label":e("category.name"),onChange:function(a){Ia(a.target.value)},onKeyDown:function(a){a.key==="Enter"&&!a.nativeEvent.isComposing&&(a.preventDefault(),Vr())}})),o("p",{className:"dssm-help"},e("category.note"))),o("div",{className:"dssm-modal-actions"},$(e("btn.cancel"),function(){P(null)},"outline"),$(e(ia?"btn.confirm":"category.create"),Vr,"primary",h||!Or))))}if(M&&typeof M=="object"&&M.type==="category-add"){var ce=M,da=St.trim().toLowerCase(),Ur=ce.skills.filter(function(a){return!da||a.name.toLowerCase().includes(da)||a.declaredName&&a.declaredName.toLowerCase().includes(da)||a.description&&a.description.toLowerCase().includes(da)}),Fr=new Set(ce.skills.map(function(a){return a.name})),$a=Object.keys(oe).filter(function(a){return oe[a]&&Fr.has(a)}).length;ze.push(o(ct,{key:"category-add",title:e("category.selectSkills",{name:ce.name}),closeLabel:e("btn.close"),onClose:function(){G({}),De(""),P(null)}},o(it,{placeholder:e("search.placeholder"),value:St,allowClear:!0,onChange:function(a){De(a.target.value)}}),o("div",{className:"dssm-batch-list"},Ur.length?Ur.map(function(a){var s=!!oe[a.name];return o("div",{key:a.name,className:"dssm-batch-item"+(s?" selected":""),onClick:function(){var f=Object.assign({},oe);s?delete f[a.name]:f[a.name]=!0,G(f)}},o(Go,{className:"dssm-batch-check",checked:s,label:a.declaredName||a.name,onChange:function(){}}),o("div",{className:"dssm-batch-info"},o("div",{className:"dssm-batch-name-row"},o("span",{className:"dssm-batch-name"},a.declaredName||a.name),a.currentCatName?o("span",{className:"dssm-batch-cat-tag"},a.currentCatName):null),a.description?o("div",{className:"dssm-batch-desc",title:a.description},a.description):null))}):o("div",{className:"dssm-empty"},e("category.noAvailableSkills"))),o("div",{className:"dssm-modal-actions"},$(e("btn.cancel"),function(){G({}),De(""),P(null)},"outline"),$(e("category.addSkills")+($a?" ("+$a+")":""),function(){var a=Object.keys(oe).filter(function(f){return oe[f]&&Fr.has(f)});if(!a.length){G({}),De(""),P(null);return}if(!Lt.current){var s=function(f){return ce.workspace?Object.assign({},f,{workspace:ce.workspace}):f};Lt.current=!0,I(!0),G({}),De(""),P(null),a.reduce(function(f,w){return f.then(function(){return p("/category-assign",{method:"POST",headers:Qt,body:JSON.stringify(s({root:ce.root,name:w,category:ce.id}))})})},Promise.resolve()).then(function(){_({ok:!0,text:e("category.batchAssigned",{count:a.length,category:ce.name})})}).catch(function(f){_({ok:!1,text:me(e,f)})}).finally(function(){Lt.current=!1,I(!1);var f=ce.workspace;Promise.all([Je(!0),f?sa(f):null]).catch(function(){})})}},"primary",h||!$a))))}if(M&&typeof M=="object"&&M.type==="skill-note"){var Be=M,Ne=Ma.trim(),er=Ne!==(Be.note||""),Kr=function(){if(!(h||!er)){var a=Be.workspace?{root:Be.root,name:Be.name,note:Ne,workspace:Be.workspace}:{root:Be.root,name:Be.name,note:Ne};re("/skill-note",a,Ne?"note.updated":"note.cleared",{name:Be.name}).then(function(){P(null)}).catch(function(){})}};ze.push(o(ct,{key:"skill-note",title:e("note.title"),closeLabel:e("btn.close"),onClose:function(){P(null)}},o("div",{className:"dssm-form"},o("label",{className:"dssm-field"},o("span",{className:"dssm-label"},e("note.label")),o(it.TextArea,{value:Ma,maxLength:500,rows:4,placeholder:e("note.placeholder"),"aria-label":e("note.label"),onChange:function(a){Le(a.target.value)}})),o("p",{className:"dssm-help"},e("note.help"))),o("div",{className:"dssm-modal-actions"},$(e("btn.cancel"),function(){P(null)},"outline"),Be.note?$(e("note.clear"),function(){Le("")},"outline",h):null,$(e("btn.confirm"),Kr,"primary",h||!er))))}return M&&typeof M=="object"&&M.type==="category-delete"&&ze.push(o(ct,{key:"category-delete",title:e("confirm.category.title"),description:e("confirm.category.desc",{name:M.name}),closeLabel:e("btn.close"),onClose:function(){P(null)},footer:o(or.Fragment,null,$(e("btn.cancel"),function(){P(null)},"outline"),$(e("category.delete"),function(){re("/category-delete",{root:M.root,id:M.id,workspace:M.workspace},"category.deleted",{name:M.name}).then(function(){P(null)}).catch(function(){})},"danger",h))})),o("section",{className:"dssm-section"},ze)}var ps=null;function Yo(){var r=globalThis.__DSH_DIRECTORY_PICKER__;if(r&&typeof r.pick=="function"){var e=r.pick.bind(r);return function(){return e()}}return ps}var wn=["slots","locale"];function xn(r){if(nr=r.locale,typeof r.inject=="function")try{r.inject(["uiWorkspace"],function(B){var n=B.uiWorkspace;if(n&&typeof n.pickDirectory=="function"){var ve=n.pickDirectory.bind(n);ps=function(){return ve()}}})}catch{}r.effect(function(){return r.locale.register(xt,pa)});var e;let p=null,u=null,g=!1,b=!1;Uo(r,function(){return r.locale.bind(xt)("title")},function(){return b});let S=()=>{if(!(!g||p)&&!(e&&!e.isSettingsSectionEnabled()))try{let B=r.slots.register({name:"settings.section",id:"skills-manager",order:25,label:function(){return r.locale.bind(xt)("title")},icon:"skill",locale:xt},Ro);p=typeof B=="function"?B:()=>{}}catch(B){console.warn("skills-manager: register settings.section failed:",B),p=null}},h=()=>{if(p){try{p()}catch{}p=null}},I=()=>{if(u)return!0;try{let B=r.slots.register({name:"settings.section.icon",id:"skills-manager",locale:xt},Vo);return u=typeof B=="function"?B:()=>{},!0}catch(B){return console.warn("skills-manager: register settings.section.icon failed:",B),u=null,!1}},D=()=>{b&&(e&&!e.isSettingsSectionEnabled()||I())},L=()=>{let B=u;if(u=null,!!B)try{B()}catch{}},J=()=>{e?.isSettingsSectionEnabled?.()??!0?(S(),D()):(h(),L())};if(typeof r.slots?.inject=="function")try{r.slots.inject("settings.section.icon",function(){b=!0;let B=function(){b=!1,L()};return e&&!e.isSettingsSectionEnabled()||!I(),B})}catch(B){console.warn("skills-manager: inject settings.section.icon failed:",B)}r.slots.inject("settings.section",function(){g=!0;try{if(e&&!e.isSettingsSectionEnabled())return function(){g=!1,h()};let B=r.slots.register({name:"settings.section",id:"skills-manager",order:25,label:function(){return r.locale.bind(xt)("title")},icon:"skill",locale:xt},Ro);return p=typeof B=="function"?B:()=>{},B}catch(B){return console.warn("skills-manager: register settings.section failed:",B),function(){g=!1}}}),e=So(r,{callApi:sr,headers:Qt,renderPanel:function(B){return o(Ro,Object.assign({t:r.locale.bind(xt)},B))},ns:xt,onLocationChange:function(){J()}}),r.effect(function(){return function(){e&&typeof e.destroy=="function"&&(e.destroy(),e=void 0),L(),h()}},"skills-manager: sidebar entry cleanup")}module.exports.formatTrashTime=es;module.exports.DICT=pa;module.exports.translateError=me;module.exports.parseApiResponse=$o;module.exports.resolveApiUrl=bo;module.exports.resolveRepoBrand=cs;module.exports.skillDeclaredInvocationKind=Pa;module.exports.isSkillEnabled=Yr;module.exports.countKey=qt;module.exports.rootDisplayName=Xe;module.exports.summarizeImportResult=ts;module.exports.normalizeSkillQuery=as;module.exports.matchSkillQuery=No;module.exports.filterSkills=Zs;module.exports.visibleSkillRoots=Lo;module.exports.scopeSkillRoots=ns;module.exports.skillStatus=Xr;module.exports.countSkillStatuses=rs;module.exports.sumEnabledDescriptionTokens=os;module.exports.currentSessionId=us;module.exports.canToggleSource=ss;module.exports.recoverModalFocus=ds;module.exports.trapModalFocus=_s;module.exports.inspectUploadSelection=ls;module.exports.setupSidebarEntry=So;module.exports.apply=xn;module.exports.inject=wn;
 return module.exports;
 } });
-/* ---- 内置：dsh-skill-mcp-panel（2.3.16） ---- */
+/* ---- 内置：dsh-skill-mcp-panel（2.3.12） ---- */
 window.__ModuleLoader__.load({
     id: "dsh-skill-mcp-panel",
     factory: (require) => {
@@ -26652,7 +26652,7 @@ window.__ModuleLoader__.load({
         const cssTheme = "body[data-ds-dark-theme] .SKV_switchThumb{background:#fff}body[data-ds-dark-theme] .SKV_switch[data-on=true] .SKV_switchThumb{background:#fff}";
         // 主页主区面板（main 槽位）的整页外壳：宿主不给滚动容器与页边距，
         // 这一层就是面板自己的「页面」。
-        const cssPage = ".SKV_page{box-sizing:border-box;height:100%;color:var(--dsw-alias-label-primary);flex-direction:column;align-items:center;gap:24px;padding:28px clamp(24px,4vw,48px) 48px;display:flex;overflow:auto}.SKV_page>*{width:100%;max-width:760px}.SKV_pageHead{flex-direction:column;gap:4px;display:flex}.SKV_pageTitle{margin:0;font-size:20px;font-weight:500;line-height:28px}.SKV_pageIntro{color:var(--dsw-alias-label-secondary);margin:0;font-size:13px;line-height:20px}.SKV_pageTop{min-height:20px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;display:flex}.SKV_pageBack{font:inherit;font-size:12.5px;line-height:20px;color:var(--dsw-alias-label-tertiary);cursor:pointer;background:0 0;border:0;align-items:center;gap:6px;padding:0;display:inline-flex}.SKV_pageBack:hover{color:var(--dsw-alias-label-primary)}.SKV_pageBack:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.SKV_pageBack svg{flex:none}.SKV_updateWrap{margin-left:auto;align-items:center;gap:8px;flex-wrap:wrap;display:inline-flex}.SKV_updateHint{font-size:12px;line-height:18px;color:var(--dsw-alias-label-tertiary);max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.SKV_updateHint[data-kind=error]{color:var(--dsw-alias-state-danger-primary,#ef4444)}.SKV_updateBtn{font:inherit;font-size:12px;line-height:18px;font-weight:500;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-container,transparent);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;cursor:pointer;padding:3px 10px;align-items:center;gap:5px;display:inline-flex;transition:color .2s,border-color .2s,background-color .2s}.SKV_updateBtn:hover:not(:disabled){color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l1,currentColor)}.SKV_updateBtn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.SKV_updateBtn:disabled{opacity:.65;cursor:default}.SKV_updateBtn[data-available=true]{color:var(--dsw-alias-state-business-primary);border-color:var(--dsw-alias-state-business-primary)}.SKV_updateBtn[data-done=true]{color:var(--dsw-alias-state-success-primary,#10b981);border-color:var(--dsw-alias-state-success-primary,#10b981)}.SKV_tabs{align-items:center;gap:4px;border-bottom:1px solid var(--dsw-alias-border-l2);display:flex;flex-wrap:wrap}.SKV_tab{font:inherit;font-size:13px;line-height:20px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 12px;display:inline-flex;align-items:center}.SKV_tab:hover{color:var(--dsw-alias-label-primary)}.SKV_tab[data-active=true]{color:var(--dsw-alias-label-primary);border-bottom-color:var(--dsw-alias-state-business-primary);font-weight:500}.SKV_tab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}";
+        const cssPage = ".SKV_page{box-sizing:border-box;height:100%;color:var(--dsw-alias-label-primary);flex-direction:column;align-items:center;gap:24px;padding:28px clamp(24px,4vw,48px) 48px;display:flex;overflow:auto}.SKV_page>*{width:100%;max-width:760px}.SKV_pageHead{flex-direction:column;gap:4px;display:flex}.SKV_pageTitle{margin:0;font-size:20px;font-weight:500;line-height:28px}.SKV_pageIntro{color:var(--dsw-alias-label-secondary);margin:0;font-size:13px;line-height:20px}.SKV_pageTop{min-height:20px;align-items:center;display:flex}.SKV_pageBack{font:inherit;font-size:12.5px;line-height:20px;color:var(--dsw-alias-label-tertiary);cursor:pointer;background:0 0;border:0;align-items:center;gap:6px;padding:0;display:inline-flex}.SKV_pageBack:hover{color:var(--dsw-alias-label-primary)}.SKV_pageBack:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.SKV_pageBack svg{flex:none}.SKV_tabs{align-items:center;gap:4px;border-bottom:1px solid var(--dsw-alias-border-l2);display:flex;flex-wrap:wrap}.SKV_tab{font:inherit;font-size:13px;line-height:20px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 12px;display:inline-flex;align-items:center}.SKV_tab:hover{color:var(--dsw-alias-label-primary)}.SKV_tab[data-active=true]{color:var(--dsw-alias-label-primary);border-bottom-color:var(--dsw-alias-state-business-primary);font-weight:500}.SKV_tab:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}";
         const cssPanelIcon = ".SKV_panelIcon{flex:none;display:inline-block;background-color:currentColor}.SKV_panelIconMerged{-webkit-mask:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='96' height='96' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5H28L38 15V41a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z'/><path d='M28 5V13a2 2 0 0 0 2 2H38'/><path d='M17 29L23 23A2.83 2.83 0 0 1 27 27L21 33A2.83 2.83 0 0 0 25 37L31 31'/></svg>\") center/contain no-repeat;mask:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='96' height='96' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5H28L38 15V41a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z'/><path d='M28 5V13a2 2 0 0 0 2 2H38'/><path d='M17 29L23 23A2.83 2.83 0 0 1 27 27L21 33A2.83 2.83 0 0 0 25 37L31 31'/></svg>\") center/contain no-repeat}";
         const cssMigrate = ".SKV_scopeBar{gap:6px;padding:2px;max-width:100%;overflow-x:auto;scrollbar-width:thin;display:flex;align-items:center}.SKV_migrateSection{flex-direction:column;gap:6px;display:flex}.SKV_migrateLabel{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;margin:0}.SKV_migrateFromValue{color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;margin:0;word-break:break-all}.SKV_migrateList{border:1px solid var(--dsw-alias-border-l2);border-radius:8px;max-height:220px;overflow-y:auto;margin:0;padding:4px;list-style:none;display:flex;flex-direction:column;gap:2px}.SKV_migrateItem{font:inherit;color:var(--dsw-alias-label-primary);cursor:pointer;background:0 0;border:none;border-radius:6px;padding:6px 10px;font-size:13px;line-height:20px;text-align:left;display:flex;align-items:center;gap:8px}.SKV_migrateItem:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_migrateItem input{margin:0;accent-color:var(--dsw-alias-state-business-primary)}.SKV_migrateItemName{flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.SKV_migrateItemState{color:var(--dsw-alias-label-tertiary);font-size:11px;flex:none}.SKV_migrateSelectAll{font:inherit;color:var(--dsw-alias-state-business-primary);cursor:pointer;background:0 0;border:none;padding:0;font-size:12px;line-height:18px}.SKV_migrateHint{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin:0}.SKV_migrateResult{border-radius:8px;padding:8px 12px;font-size:12px;line-height:18px;margin:0}.SKV_migrateResult[data-ok=true]{background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 10%, transparent);color:var(--dsw-alias-state-success-primary)}.SKV_migrateResult[data-ok=false]{background:color-mix(in srgb, var(--dsw-alias-state-warning-primary) 10%, transparent);color:var(--dsw-alias-state-warning-primary)}.SKV_migrateResultList{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;max-height:120px;overflow-y:auto}.SKV_wsPath{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;display:block}.SKV_migrateOptionLabel{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.SKV_scopeOptions{max-height:132px;overflow-y:auto;scrollbar-width:thin}.SKV_migrateList{max-height:148px}.SKV_scopeBox{overflow-y:auto;scrollbar-width:thin}.SKV_select{width:100%;box-sizing:border-box;height:32px;font:inherit;font-size:13px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:0 8px}.SKV_select:focus-visible{border-color:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent);outline:none}.SKV_groupBody{display:flex;gap:16px;min-height:0}.SKV_groupSide{width:150px;flex:none;display:flex;flex-direction:column;gap:2px;min-width:0}.SKV_groupNewBtn{display:flex;align-items:center;gap:6px;justify-content:flex-start;font:inherit;font-size:13px;color:var(--dsw-alias-state-business-primary);cursor:pointer;background:0 0;border:1px dashed var(--dsw-alias-border-l1);border-radius:8px;padding:7px 10px;margin-bottom:6px;text-align:left}.SKV_groupNewBtn:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_groupSideLabel{font-size:12px;color:var(--dsw-alias-label-tertiary);padding:0 10px;margin-bottom:2px}.SKV_groupSideItem{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;color:var(--dsw-alias-label-secondary);background:0 0;border:none;text-align:left;min-width:0}.SKV_groupSideItem:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_groupSideItem[data-active=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);color:var(--dsw-alias-state-business-primary);font-weight:500}.SKV_groupMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}.SKV_field{display:flex;flex-direction:column;gap:6px}.SKV_fieldLabel{font-size:12px;color:var(--dsw-alias-label-secondary);margin:0}.SKV_skillListBox{border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:0 10px;max-height:220px;overflow-y:auto}.SKV_skillRow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:0.5px solid var(--dsw-alias-border-l2);font:inherit;color:var(--dsw-alias-label-primary);cursor:pointer;min-width:0}.SKV_skillRow:last-child{border-bottom:none}.SKV_skillRow:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_skillRow input{margin:0;accent-color:var(--dsw-alias-state-business-primary);flex:none}.SKV_skillName{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.SKV_skillBadge{font-size:12px;padding:2px 8px;border-radius:5px;white-space:nowrap;flex:none}.SKV_skillBadge[data-on=true]{background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 12%, transparent);color:var(--dsw-alias-state-success-primary)}.SKV_skillBadge[data-on=false]{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-tertiary)}.SKV_countRow{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.SKV_countText{font-size:12px;color:var(--dsw-alias-label-secondary);margin:0}.SKV_dialogFooter{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:0.5px solid var(--dsw-alias-border-l2)}.SKV_dangerBtn{font:inherit;font-size:13px;color:var(--dsw-alias-state-error-primary);cursor:pointer;background:0 0;border:1px solid transparent;border-radius:6px;padding:5px 10px}.SKV_dangerBtn:hover:not(:disabled){background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent)}.SKV_dangerBtn:disabled{cursor:default;opacity:.6}.SKV_textInput{width:100%;box-sizing:border-box;height:32px;font:inherit;font-size:13px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;outline:none;padding:0 10px}.SKV_textInput::placeholder{color:var(--dsw-alias-label-tertiary)}.SKV_textInput:focus-visible{border-color:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent)}.SKV_scopeBox{width:640px}.SKV_groupSide{width:170px}.SKV_groupSideItem{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.SKV_select{appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;height:32px;font:inherit;font-size:13px;color:var(--dsw-alias-label-primary);background-color:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:0 30px 0 10px;background-image:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 16 16%27 fill=%27none%27%3E%3Cpath d=%27M4 6l4 4 4-4%27 stroke=%27%23888%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 10px center}.SKV_select:hover{border-color:var(--dsw-alias-border-l1)}.SKV_targetBox{border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:4px;max-height:152px;overflow-y:auto;scrollbar-width:thin}.SKV_targetItem{display:flex;align-items:center;gap:8px;padding:7px 6px;font:inherit;font-size:13px;color:var(--dsw-alias-label-primary);cursor:pointer;background:0 0;border:none;border-bottom:0.5px solid var(--dsw-alias-border-l2);width:100%;text-align:left;min-width:0}.SKV_targetItem:last-child{border-bottom:none}.SKV_targetItem:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_targetItem[data-active=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 8%, transparent)}.SKV_targetItem input{margin:0;accent-color:var(--dsw-alias-state-business-primary);flex:none}.SKV_skillListBox{max-height:180px};.SKV_groupBar{gap:6px;padding:2px;display:flex;flex-wrap:wrap;align-items:center}.SKV_groupItem{font:inherit;color:var(--dsw-alias-label-secondary);cursor:pointer;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:3px 11px;font-size:12px;line-height:18px;white-space:nowrap;flex:none}.SKV_groupItem:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l1)}.SKV_groupItem[data-active=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);border-color:var(--dsw-alias-state-business-primary);color:var(--dsw-alias-state-business-primary);font-weight:500}.SKV_groupSep{display:none}.SKV_scopeSelect{display:inline-flex;align-items:center;gap:12px;box-sizing:border-box;height:36px;max-width:100%;padding:0 14px;border:none;border-radius:18px;background:var(--dsw-alias-bg-module-platform);font:inherit;font-size:14px;line-height:22px;color:var(--dsw-alias-label-primary);cursor:pointer}.SKV_scopeSelect:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_scopeSelectLabel{min-width:0;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.SKV_scopeSelectChevron{flex:none;color:var(--dsw-alias-label-tertiary)}";
         const cssCategory = ".SKV_categoryBar{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}.SKV_categoryLabel{font-size:12px;color:var(--dsw-alias-label-tertiary);flex:none;margin-right:2px}.SKV_categoryChip{font:inherit;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:2px 10px;white-space:nowrap;flex:none}.SKV_categoryChip:hover{background:var(--dsw-alias-interactive-bg-hover)}.SKV_categoryChip[data-active=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);border-color:var(--dsw-alias-state-business-primary);color:var(--dsw-alias-state-business-primary)}";
@@ -26682,7 +26682,6 @@ window.__ModuleLoader__.load({
             + ".SKV_railItem{display:flex;align-items:center;justify-content:space-between;width:100%;height:34px;margin:2px 0;padding:0 10px;border:0;border-radius:8px;background:0 0;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;line-height:20px;text-align:left;cursor:pointer;transition:background-color .18s cubic-bezier(.3,.8,.2,1),color .18s cubic-bezier(.3,.8,.2,1)}"
             + ".SKV_railItem:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}"
             + ".SKV_railItem[data-active=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);color:var(--dsw-alias-label-primary)}"
-            + ".SKV_railItem[data-drop-hover=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 20%, transparent);color:var(--dsw-alias-label-primary);outline:1.5px dashed var(--dsw-alias-state-business-primary);outline-offset:-1px}"
             + ".SKV_railItemName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
             + ".SKV_railItemCount{flex:none;margin-left:8px;font-size:11.5px;line-height:18px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-tertiary)}"
             + ".SKV_railItem[data-active=true] .SKV_railItemCount{color:inherit;opacity:.75}"
@@ -26695,23 +26694,17 @@ window.__ModuleLoader__.load({
             + ".SKV_paneMode[data-active=true]{background:var(--dsw-alias-interactive-bg-hover-solid);color:var(--dsw-alias-label-primary)}"
             + ".SKV_paneMode:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:1px}"
             + ".SKV_paneList{flex:1;min-height:0;overflow-y:auto;padding:4px 12px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}"
-            + ".SKV_paneRow{display:flex;align-items:center;gap:4px;min-width:0;border-radius:8px;transition:background-color .18s cubic-bezier(.3,.8,.2,1)}"
-            + ".SKV_paneRow[data-drop-hover=true]{background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent);outline:1.5px dashed var(--dsw-alias-state-business-primary);outline-offset:-1px}"
-            + ".SKV_paneRow>.SKV_paneItem{flex:1;min-width:0;width:auto}"
             + ".SKV_paneItem{display:flex;align-items:center;justify-content:space-between;width:100%;padding:7px 12px;border:0;border-radius:8px;background:0 0;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;line-height:18px;text-align:left;cursor:pointer;transition:background-color .18s cubic-bezier(.3,.8,.2,1),color .18s cubic-bezier(.3,.8,.2,1)}"
             + ".SKV_paneItem:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}"
             + ".SKV_paneItem[data-active=true]{background:var(--dsw-alias-interactive-bg-hover-solid);color:var(--dsw-alias-label-primary);font-weight:500}"
             + ".SKV_paneItem:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:-2px}"
             + ".SKV_paneItemName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
             + ".SKV_paneItemCount{flex:none;margin-left:8px;font-size:11.5px;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}"
-            + ".SKV_paneGroupToggle{flex:none;height:22px;padding:0 6px;border:1px solid var(--dsw-alias-border-l2);border-radius:999px;background:0 0;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:11px;line-height:20px;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease}"
-            + ".SKV_paneGroupToggle[data-on=true]{color:var(--dsw-alias-state-success-primary);border-color:color-mix(in srgb, var(--dsw-alias-state-success-primary) 40%, transparent);background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 10%, transparent)}"
-            + ".SKV_paneGroupToggle:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}"
-            + ".SKV_paneGroupToggle:disabled{opacity:.45;cursor:default}"
-            + ".SKV_paneGroupEdit{flex:none;width:22px;height:22px;padding:0;border:0;border-radius:6px;background:0 0;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.75;transition:background-color .18s ease,opacity .18s ease,color .18s ease}"
-            + ".SKV_paneGroupEdit:hover{opacity:1;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}"
             + ".SKV_paneNew{flex:none;display:flex;align-items:center;gap:8px;margin:8px 12px 16px;padding:8px 12px;border:1px dashed var(--dsw-alias-border-l1);border-radius:8px;background:0 0;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:12.5px;line-height:18px;text-align:left;cursor:pointer}"
             + ".SKV_paneNew:hover{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}"
+            + ".SKV_paneNewForm{flex:none;display:flex;align-items:center;gap:8px;margin:8px 12px 16px;padding:6px 8px;border:1px solid var(--dsw-alias-state-business-primary);border-radius:8px;background:var(--dsw-alias-bg-layer-3)}"
+            + ".SKV_paneNewInput{flex:1;min-width:0;height:26px;border:0;outline:0;background:0 0;color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;line-height:18px}"
+            + ".SKV_paneNewInput::placeholder{color:var(--dsw-alias-label-tertiary)}"
             + ".SKV_mainCol{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}"
             + ".SKV_mainScroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:22px clamp(20px,3vw,40px) 96px;display:flex;flex-direction:column;align-items:center;scrollbar-width:thin}"
             + ".SKV_mainScroll>.SKV_catalog{width:100%;max-width:780px}"
@@ -26748,7 +26741,6 @@ window.__ModuleLoader__.load({
         const cssRow = ".SKV_cards{grid-template-columns:minmax(0,1fr)}"
             + ".SKV_cardRow{display:flex;align-items:center;padding:10px 12px;transition:background-color .18s cubic-bezier(.3,.8,.2,1)}"
             + ".SKV_card[data-selected=true]{border-color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent)}"
-            + ".SKV_card[data-dragging=true]{opacity:.5}"
             + ".SKV_card[data-removing=true]{pointer-events:none;opacity:0;transform:translateX(14px)}"
             + ".SKV_check{display:flex;align-items:center;flex:none;width:0;margin-right:0;overflow:hidden;transition:width .22s cubic-bezier(.3,.8,.2,1),margin .22s cubic-bezier(.3,.8,.2,1)}"
             + ".SKV_section[data-batch=true] .SKV_check{width:18px;margin-right:12px}"
@@ -26812,9 +26804,6 @@ window.__ModuleLoader__.load({
             pageTitle: "SKV_pageTitle",
             pageIntro: "SKV_pageIntro",
             pageTop: "SKV_pageTop",
-            updateWrap: "SKV_updateWrap",
-            updateHint: "SKV_updateHint",
-            updateBtn: "SKV_updateBtn",
             pageBack: "SKV_pageBack",
             section: "SKV_section",
             status: "SKV_status",
@@ -26942,13 +26931,12 @@ window.__ModuleLoader__.load({
             paneModes: "SKV_paneModes",
             paneMode: "SKV_paneMode",
             paneList: "SKV_paneList",
-            paneRow: "SKV_paneRow",
             paneItem: "SKV_paneItem",
             paneItemName: "SKV_paneItemName",
             paneItemCount: "SKV_paneItemCount",
-            paneGroupToggle: "SKV_paneGroupToggle",
-            paneGroupEdit: "SKV_paneGroupEdit",
             paneNew: "SKV_paneNew",
+            paneNewForm: "SKV_paneNewForm",
+            paneNewInput: "SKV_paneNewInput",
             mainCol: "SKV_mainCol",
             mainScroll: "SKV_mainScroll",
             toolRow: "SKV_toolRow",
@@ -27068,17 +27056,7 @@ window.__ModuleLoader__.load({
             categoryQuickAddHint: "点击按顶层目录批量勾选/取消",
             checkUpdateAvailable: "发现新版本 v",
             checkUpdateCurrent: "（当前 v",
-            checkUpdateHint: "）。可点击右上角按钮直接原地更新，或在命令行运行 dsh-panel update",
-            updateCheckBtn: "检查更新",
-            updateCheckingBtn: "检查中…",
-            updateApplyBtn: "更新到 v",
-            updateApplyingBtn: "正在更新…",
-            updateRetryBtn: "重试更新 v",
-            updateDoneBtn: "已更新 v",
-            updateUpToDate: "已是最新 v",
-            updateDoneHint: "已安装新版本，重开面板或重启应用生效",
-            updateFailed: "更新失败：",
-            updateCliHint: "可用 CLI：dsh-panel update",
+            checkUpdateHint: "）。可在终端运行 dsh-panel update 更新",
             // ── v2.1.6 三栏外壳 / 卡片行 / 批量栏 / 偏好 ──────────────────
             railWorkspaces: "工作区",
             paneGroups: "分组",
@@ -27100,19 +27078,8 @@ window.__ModuleLoader__.load({
             batchSelect: "选择",
             batchSelected: "已选 {count} 项",
             batchMigrateTo: "迁移到…",
-            batchGroupTo: "分组…",
-            batchGroupNew: "＋ 新建分组（包含已选项）…",
-            batchGroupAdd: "添加到「{name}」",
-            batchGroupRemove: "从「{name}」移出",
-            batchGroupAdded: "已将 {count} 项添加到「{name}」",
-            batchGroupRemoved: "已从「{name}」移出 {count} 项",
             batchAdvanced: "更多选项（复制 / 多目标）…",
             batchMigrated: "已迁移 {count} 项到 {target}",
-            dropMoved: "已将 {count} 个技能移动到 {target}",
-            dropReadOnlySkipped: "已移动 {moved} 项；跳过 {skipped} 个只读技能",
-            dropReadOnlyAll: "所选技能为只读（插件/内置/运行时），无法移动",
-            paneEditGroup: "编辑分组",
-            paneToggleGroup: "一键启停分组「{name}」",
             toastDeleted: "已删除 {name}",
             toastUndo: "撤销",
             toastUndoDone: "已还原 {name}",
@@ -27206,17 +27173,7 @@ window.__ModuleLoader__.load({
             selectNone: "Select none",
             checkUpdateAvailable: "Update available: v",
             checkUpdateCurrent: " (current v",
-            checkUpdateHint: "). Click the top-right update button to upgrade in place, or run dsh-panel update",
-            updateCheckBtn: "Check updates",
-            updateCheckingBtn: "Checking…",
-            updateApplyBtn: "Update to v",
-            updateApplyingBtn: "Updating…",
-            updateRetryBtn: "Retry v",
-            updateDoneBtn: "Updated v",
-            updateUpToDate: "Up to date v",
-            updateDoneHint: "Installed; reopen panel or restart to apply",
-            updateFailed: "Update failed: ",
-            updateCliHint: "CLI: dsh-panel update",
+            checkUpdateHint: "). Run dsh-panel update in a terminal to install it",
             // ── v2.1.6 three-column shell / card row / batch bar / preferences ──
             railWorkspaces: "Workspaces",
             paneGroups: "Groups",
@@ -27237,19 +27194,8 @@ window.__ModuleLoader__.load({
             batchSelect: "Select",
             batchSelected: "{count} selected",
             batchMigrateTo: "Migrate to…",
-            batchGroupTo: "Group…",
-            batchGroupNew: "+ New group with selection…",
-            batchGroupAdd: "Add to “{name}”",
-            batchGroupRemove: "Remove from “{name}”",
-            batchGroupAdded: "Added {count} skill(s) to “{name}”",
-            batchGroupRemoved: "Removed {count} skill(s) from “{name}”",
             batchAdvanced: "More options (copy / multiple targets)…",
             batchMigrated: "Moved {count} item(s) to {target}",
-            dropMoved: "Moved {count} skill(s) to {target}",
-            dropReadOnlySkipped: "Moved {moved} skill(s); skipped {skipped} read-only item(s)",
-            dropReadOnlyAll: "Selected skills are read-only (plugin/bundled/runtime) and cannot be moved",
-            paneEditGroup: "Edit group",
-            paneToggleGroup: "Toggle all editable skills in “{name}”",
             toastDeleted: "Deleted {name}",
             toastUndo: "Undo",
             toastUndoDone: "Restored {name}",
@@ -27336,17 +27282,6 @@ window.__ModuleLoader__.load({
                     invocation: { kind: "direct" },
                     parameters: [],
                     result: codec("dsh-skill-mcp-panel#CheckUpdateResult")
-                },
-                {
-                    id: "dsh-skill-mcp-panel#skillsViewer/applyUpdate",
-                    service: "skillsViewer",
-                    namespace: "skillsViewer",
-                    method: "applyUpdate",
-                    invocation: { kind: "direct" },
-                    parameters: [
-                        { name: "payload", wire: "payload", source: "json", acceptsUndefined: true, codec: codec("dsh-skill-mcp-panel#ApplyUpdatePayload") }
-                    ],
-                    result: codec("dsh-skill-mcp-panel#ApplyUpdateResult")
                 },
                 {
                     id: "dsh-skill-mcp-panel#skillsViewer/migrate",
@@ -27587,17 +27522,6 @@ window.__ModuleLoader__.load({
                     result: codec("dsh-skill-mcp-panel#McpOAuthStatusResult")
                 },
                 {
-                    id: "dsh-skill-mcp-panel#skillMcpPanel/oauthRefresh",
-                    service: "skillMcpPanel",
-                    namespace: "skillMcpPanel",
-                    method: "oauthRefresh",
-                    invocation: { kind: "direct" },
-                    parameters: [
-                        { name: "payload", wire: "payload", source: "json", codec: codec("dsh-skill-mcp-panel#McpOAuthServerPayload") }
-                    ],
-                    result: codec("dsh-skill-mcp-panel#McpOAuthRefreshResult")
-                },
-                {
                     id: "dsh-skill-mcp-panel#skillMcpPanel/oauthDisconnect",
                     service: "skillMcpPanel",
                     namespace: "skillMcpPanel",
@@ -27607,37 +27531,6 @@ window.__ModuleLoader__.load({
                         { name: "payload", wire: "payload", source: "json", codec: codec("dsh-skill-mcp-panel#McpOAuthServerPayload") }
                     ],
                     result: codec("dsh-skill-mcp-panel#McpOAuthDisconnectResult")
-                },
-                {
-                    id: "dsh-skill-mcp-panel#skillMcpPanel/listGroups",
-                    service: "skillMcpPanel",
-                    namespace: "skillMcpPanel",
-                    method: "listGroups",
-                    invocation: { kind: "direct" },
-                    parameters: [],
-                    result: codec("dsh-skill-mcp-panel#McpGroupsResult")
-                },
-                {
-                    id: "dsh-skill-mcp-panel#skillMcpPanel/saveGroup",
-                    service: "skillMcpPanel",
-                    namespace: "skillMcpPanel",
-                    method: "saveGroup",
-                    invocation: { kind: "direct" },
-                    parameters: [
-                        { name: "payload", wire: "payload", source: "json", codec: codec("dsh-skill-mcp-panel#McpGroupSavePayload") }
-                    ],
-                    result: codec("dsh-skill-mcp-panel#McpGroupsResult")
-                },
-                {
-                    id: "dsh-skill-mcp-panel#skillMcpPanel/deleteGroup",
-                    service: "skillMcpPanel",
-                    namespace: "skillMcpPanel",
-                    method: "deleteGroup",
-                    invocation: { kind: "direct" },
-                    parameters: [
-                        { name: "payload", wire: "payload", source: "json", codec: codec("dsh-skill-mcp-panel#McpGroupDeletePayload") }
-                    ],
-                    result: codec("dsh-skill-mcp-panel#McpGroupsResult")
                 }
             ]
         };
@@ -28126,7 +28019,7 @@ window.__ModuleLoader__.load({
             });
         }
         function SkillsSection(props) {
-            const { t, currentSessionId, subscribeSession, useSessions, listSkills, loadContent, setSkillEnabled, removeSkill, addSkill, listWorkspaces, openFolder, batchMigrateSkill, listGroups, saveGroupSkill, deleteGroupSkill } = props;
+            const { t, currentSessionId, subscribeSession, useSessions, listSkills, loadContent, setSkillEnabled, removeSkill, addSkill, listWorkspaces, openFolder, batchMigrateSkill, listGroups, saveGroupSkill, deleteGroupSkill, checkUpdateRemote } = props;
             // 当前会话 id，仅用于会话级项目作用域与「随会话刷新列表」，
             // 不再门控任何 UI：技能页在没有会话时同样正常显示（服务端回退全局注册表）。
             // 宿主客户端以「主视图引用计数」定义当前会话，判据是
@@ -28190,6 +28083,7 @@ window.__ModuleLoader__.load({
             useEscapeClose(() => setMigrator(null), migrator !== null && migrator.busy !== true);
             useEscapeClose(() => setGroupEditor(null), groupEditor !== null && groupEditor.busy !== true);
             const [bulkGroup, setBulkGroup] = react.useState(null);
+            const [updateBanner, setUpdateBanner] = react.useState(null);
             const [addMenuOpen, setAddMenuOpen] = react.useState(false);
             // Issue #82：添加技能菜单点外部 / 按 Esc 关闭。菜单是定位弹层（不是全屏遮罩），
             // 所以用 document 上的 pointerdown 判「点在哪」——落在按钮 + 菜单这个 wrap 里不算外部。
@@ -28245,10 +28139,6 @@ window.__ModuleLoader__.load({
             const [batchMode, setBatchMode] = react.useState(false);
             const [selected, setSelected] = react.useState(() => new Set());
             const [batchMenuOpen, setBatchMenuOpen] = react.useState(false);
-            const [batchGroupOpen, setBatchGroupOpen] = react.useState(false);
-            const [draggingSkills, setDraggingSkills] = react.useState(null);
-            const draggingRef = react.useRef(null);
-            const [dropTarget, setDropTarget] = react.useState(null);
             // 正在淡出右移、等 RPC 落地的行（key = opKeyOf）。
             const [removing, setRemoving] = react.useState(() => new Set());
             // 顶部居中 Toast：{ text, action: { label, run } | null }。
@@ -28256,6 +28146,9 @@ window.__ModuleLoader__.load({
             const toastTimer = react.useRef(null);
             // 通知条（打开目录的回显、迁移结果等）。
             const [shellNotice, setShellNotice] = react.useState(null);
+            // 中栏底部「＋ 新建分组」的内联输入框：null = 收起。
+            const [inlineGroup, setInlineGroup] = react.useState(null);
+            const [inlineBusy, setInlineBusy] = react.useState(false);
             // #27 入口位置偏好（前端读写骨架 + 设置浮层）。
             const railListRef = react.useRef(null);
             // 左轨竖条位置：行高 34px + 上下各 2px 外边距 = 38px 节距，
@@ -28643,30 +28536,32 @@ window.__ModuleLoader__.load({
                     setMigrator((prev) => (prev === null ? prev : { ...prev, busy: false, error: cleanHostError(error) }));
                 });
             };
-            // 分组：打开完整分组编辑器（#83：工具栏与中栏底部「＋ 新建分组」共用此入口；中栏行编辑也走这里）。
-            const openGroupEditor = (groupId = null, presetScope = scopeFilter, presetSelected = null) => {
-                const targetScope = typeof presetScope === "string" && presetScope !== "" ? presetScope : scopeFilter;
-                const existing = groupId !== null && groupId !== undefined
-                    ? (Array.isArray(groupsList) ? groupsList : []).find((item) => item.id === groupId)
-                    : undefined;
-                const initialNames = presetSelected !== null
-                    ? [...presetSelected]
-                    : (existing !== undefined && existing.scopes !== undefined && Array.isArray(existing.scopes[targetScope]) ? existing.scopes[targetScope] : []);
-                setGroupEditor({
-                    groupId: existing !== undefined ? existing.id : null,
-                    name: existing !== undefined ? existing.name : "",
-                    scope: targetScope,
-                    selected: new Set(initialNames),
-                    busy: false,
-                    error: null
+            // 进入页面时后台静默检查更新；仅在有新版本时提示，网络失败不打扰。
+            react.useEffect(() => {
+                let current = true;
+                Promise.resolve().then(() => checkUpdateRemote()).then((snapshot) => {
+                    if (!current)
+                        return;
+                    const currentV = snapshot !== null && typeof snapshot === "object" && typeof snapshot.current === "string" ? snapshot.current : "";
+                    const latest = snapshot !== null && typeof snapshot === "object" && typeof snapshot.latest === "string" ? snapshot.latest : null;
+                    if (latest !== null && snapshot.updateAvailable === true)
+                        setUpdateBanner(t("checkUpdateAvailable") + latest + t("checkUpdateCurrent") + currentV + t("checkUpdateHint"));
+                }, () => {
+                    // 网络不可达或超时：静默忽略
                 });
+                return () => {
+                    current = false;
+                };
+            }, [checkUpdateRemote]);
+            // 分组：打开编辑器（新建分组）。
+            const openGroupEditor = () => {
+                setGroupEditor({ groupId: null, name: "", scope: scopeFilter, selected: new Set(), busy: false, error: null });
             };
             const applyGroupSave = () => {
                 const editor = groupEditor;
                 if (editor === null)
                     return;
-                const trimmed = String(editor.name ?? "").trim();
-                if (trimmed === "") {
+                if ((editor.name ?? "").trim() === "") {
                     setGroupEditor({ ...editor, error: t("groupPickName") });
                     return;
                 }
@@ -28674,20 +28569,21 @@ window.__ModuleLoader__.load({
                     setGroupEditor({ ...editor, error: t("groupPickScope") });
                     return;
                 }
+                if (editor.selected.size === 0) {
+                    setGroupEditor({ ...editor, error: t("migratePickSkills") });
+                    return;
+                }
                 setGroupEditor({ ...editor, busy: true, error: null });
                 const payload = {
                     id: editor.groupId ?? undefined,
-                    name: trimmed,
+                    name: editor.name,
                     scope: editor.scope === "global" ? null : editor.scope,
                     names: [...editor.selected]
                 };
                 Promise.resolve().then(() => saveGroupSkill(payload)).then((snapshot) => {
                     const rows = snapshot !== null && typeof snapshot === "object" && Array.isArray(snapshot.groups) ? snapshot.groups : [];
                     setGroupsList(rows);
-                    setPaneMode("groups");
-                    if (editor.scope === scopeFilter)
-                        setGroupFilter(trimmed);
-                    setProviderFilter("all");
+                    setGroupFilter("all");
                     setGroupEditor(null);
                     reloadAfterHot();
                 }, (error) => {
@@ -28805,35 +28701,9 @@ window.__ModuleLoader__.load({
                 }
                 return items;
             };
-            const activeDragNames = () => draggingRef.current ?? draggingSkills;
-            const parseDraggedNames = (dataTransfer) => {
-                const live = activeDragNames();
-                if (Array.isArray(live) && live.length > 0)
-                    return live;
-                try {
-                    const raw = dataTransfer?.getData?.("application/x-dsh-skills") || dataTransfer?.getData?.("text/plain") || "";
-                    if (raw.startsWith("[")) {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed))
-                            return parsed.filter((n) => typeof n === "string" && n !== "");
-                    }
-                    if (raw !== "")
-                        return raw.split(",").map((s) => s.trim()).filter(Boolean);
-                }
-                catch {
-                    // ignore
-                }
-                return [];
-            };
             const onDrop = (event) => {
                 event.preventDefault();
                 setDragActive(false);
-                setDropTarget(null);
-                if (activeDragNames() !== null) {
-                    draggingRef.current = null;
-                    setDraggingSkills(null);
-                    return;
-                }
                 if (adding.status === "busy" || event.dataTransfer === null)
                     return;
                 collectDropItems(event.dataTransfer).then((items) => {
@@ -28845,10 +28715,6 @@ window.__ModuleLoader__.load({
             };
             const onDragOver = (event) => {
                 event.preventDefault();
-                if (activeDragNames() !== null) {
-                    setDragActive(false);
-                    return;
-                }
                 if (adding.status !== "busy")
                     setDragActive(true);
             };
@@ -28943,7 +28809,7 @@ window.__ModuleLoader__.load({
                 ]
                 : [
                     { key: "all", label: t("groupAll"), count: scoped.length },
-                    ...scopeGroupRows.map((group) => ({ key: group.name, label: group.name, count: membersOfGroup(group).length, group })),
+                    ...scopeGroupRows.map((group) => ({ key: group.name, label: group.name, count: membersOfGroup(group).length })),
                     ...(showUngrouped ? [{ key: "", label: t("paneUngrouped"), count: ungroupedCount }] : [])
                 ];
             const activePaneKey = paneMode === "provider" ? providerFilter : groupFilter;
@@ -28959,14 +28825,12 @@ window.__ModuleLoader__.load({
                 else
                     setGroupFilter(key);
                 setBatchMenuOpen(false);
-                setBatchGroupOpen(false);
             };
-            // ── 批量模式：勾选 / 迁移 / 批量分组 ────────────────────────────────
+            // ── 批量模式：勾选 / 迁移 ─────────────────────────────────────────
             const exitBatch = () => {
                 setBatchMode(false);
                 setSelected(new Set());
                 setBatchMenuOpen(false);
-                setBatchGroupOpen(false);
             };
             // 「迁移到…」菜单：除当前工作区外的全部工作区（全局恒在），末项回落到完整的
             // 批量迁移对话框（复制模式 / 多目标 / 失败明细）。
@@ -28974,7 +28838,6 @@ window.__ModuleLoader__.load({
             // 否则菜单能画出来但 onSelect 拿到 undefined。哨兵用 ASCII：它会作为
             // item.id 进宿主的渲染层，不要塞控制字符；工作区路径不可能是这个值。
             const BATCH_ADVANCED = "panel:advanced";
-            const BATCH_GROUP_NEW = "panel:group-new";
             const targetWorkspaces = [{ id: "global", label: t("scopeGlobal") }, ...knownPaths.filter((path) => path !== "global").map((path) => ({ id: path, label: labelOf(path) }))].filter((entry) => entry.id !== scopeFilter);
             const toggleSelected = (name) => {
                 setSelected((prev) => {
@@ -28986,86 +28849,54 @@ window.__ModuleLoader__.load({
                     return next;
                 });
             };
-            // 共用的工作区移动（快捷迁移 & 拖拽到左轨工作区 #78 共用）。
-            const moveSkillsToWorkspace = (targetKey, names, fromBatch) => {
-                if (names.length === 0 || targetKey === scopeFilter)
+            // 快捷迁移：单目标、移动模式（多目标/复制仍走完整的批量迁移对话框）。
+            const runQuickMigrate = (targetKey) => {
+                const names = [...selected];
+                if (names.length === 0)
                     return;
-                const currentByName = new Map(scoped.map((skill) => [skill.name, skill]));
-                const editableNames = names.filter((name) => {
-                    const skill = currentByName.get(name);
-                    return skill === undefined || isEditableSkill(skill);
-                });
-                const skippedCount = names.length - editableNames.length;
-                if (editableNames.length === 0) {
-                    showToast(t("dropReadOnlyAll"));
-                    return;
-                }
                 const payload = {
                     from: scopeFilter === "global" ? null : scopeFilter,
                     targets: [targetKey === "global" ? null : targetKey],
                     mode: "move",
-                    names: editableNames
+                    names: names
                 };
                 Promise.resolve().then(() => batchMigrateSkill(payload)).then((snapshot) => {
                     const results = snapshot !== null && typeof snapshot === "object" && Array.isArray(snapshot.results) ? snapshot.results : [];
                     const done = results.filter((row) => row !== null && typeof row === "object" && row.ok !== false).map((row) => row.name);
-                    const moved = done.length > 0 ? done : editableNames;
+                    const moved = done.length > 0 ? done : names;
                     setListState((prev) => (prev.status === "ready" ? { status: "ready", skills: prev.skills.filter((skill) => !(scopeOf(skill) === scopeFilter && moved.includes(skill.name))) } : prev));
-                    const targetName = countOfScope(targetKey);
-                    if (skippedCount > 0) {
-                        showToast(t("dropReadOnlySkipped").replace("{moved}", String(moved.length)).replace("{skipped}", String(skippedCount)));
-                    }
-                    else {
-                        showToast(t(fromBatch ? "batchMigrated" : "dropMoved").replace("{count}", String(moved.length)).replace("{target}", targetName));
-                    }
-                    if (fromBatch)
-                        exitBatch();
+                    showToast(t("batchMigrated").replace("{count}", String(moved.length)).replace("{target}", countOfScope(targetKey)));
+                    exitBatch();
                     reloadAfterHot();
                 }, (error) => {
                     setShellNotice({ kind: "error", text: cleanHostError(error) });
                 });
             };
-            const runQuickMigrate = (targetKey) => moveSkillsToWorkspace(targetKey, [...selected], true);
-            // 共用的分组加/减成员 helper（批量栏「分组…」#76 与拖拽到分组 #78 共用）。
-            const saveGroupMembership = (group, names, add, fromBatch = false) => {
-                if (group === undefined || names.length === 0)
+            // ── 中栏底部「＋ 新建分组」：内联输入框（Enter 新建 / Esc 取消）────
+            // 空分组名由宿主侧 upsertGroup 兜底校验；这里新建的是成员为空的组，
+            // 想同时挑成员就用工具栏的「新建分组」（完整的分组编辑器）。
+            const submitInlineGroup = () => {
+                const editor = inlineGroup;
+                if (editor === null)
                     return;
-                const existing = group.scopes !== undefined && Array.isArray(group.scopes[scopeFilter]) ? group.scopes[scopeFilter] : [];
-                const nameSet = new Set(names);
-                const merged = add
-                    ? [...new Set([...existing, ...names])]
-                    : existing.filter((name) => !nameSet.has(name));
-                Promise.resolve().then(() => saveGroupSkill({
-                    id: group.id,
-                    name: group.name,
-                    scope: scopeFilter === "global" ? null : scopeFilter,
-                    names: merged
-                })).then((snapshot) => {
+                const name = String(editor.value ?? "").trim();
+                if (name === "" || inlineBusy)
+                    return;
+                setInlineBusy(true);
+                Promise.resolve().then(() => saveGroupSkill({ name: name, scope: scopeFilter === "global" ? null : scopeFilter, names: [] })).then((snapshot) => {
                     const rows = snapshot !== null && typeof snapshot === "object" && Array.isArray(snapshot.groups) ? snapshot.groups : [];
                     setGroupsList(rows);
-                    showToast(t(add ? "batchGroupAdded" : "batchGroupRemoved").replace("{count}", String(names.length)).replace("{name}", group.name));
-                    if (fromBatch)
-                        exitBatch();
+                    setPaneMode("groups");
+                    setGroupFilter(name);
+                    setProviderFilter("all");
+                    setInlineGroup(null);
+                    setInlineBusy(false);
                     reloadAfterHot();
                 }, (error) => {
+                    setInlineBusy(false);
                     setShellNotice({ kind: "error", text: cleanHostError(error) });
                 });
             };
-            const batchGroupMenuItems = [
-                { id: BATCH_GROUP_NEW, label: t("batchGroupNew") },
-                ...scopeGroupRows.flatMap((group) => {
-                    const members = new Set(group.scopes !== undefined && Array.isArray(group.scopes[scopeFilter]) ? group.scopes[scopeFilter] : []);
-                    const selNames = [...selected];
-                    const anyIn = selNames.some((name) => members.has(name));
-                    const allIn = selNames.length > 0 && selNames.every((name) => members.has(name));
-                    const out = [];
-                    if (!allIn)
-                        out.push({ id: "add:" + group.id, label: t("batchGroupAdd").replace("{name}", group.name) });
-                    if (anyIn)
-                        out.push({ id: "rm:" + group.id, label: t("batchGroupRemove").replace("{name}", group.name) });
-                    return out;
-                })
-            ];
             // ── 「打开目录」（宿主没有打开文件管理器的 API）──────────────────
             // 宿主既没有「在系统文件管理器里打开路径」的 RPC，也没有回传技能根路径的接口，
             // 所以这一版把根路径复制到剪贴板、并在通知条里回显，用户自己粘贴到资源管理器。
@@ -29144,7 +28975,7 @@ window.__ModuleLoader__.load({
                 setSelected(new Set());
                 setBatchMode(false);
                 setBatchMenuOpen(false);
-                setBatchGroupOpen(false);
+                setInlineGroup(null);
             }, [scopeFilter]);
             // 左轨竖条位置：优先按 DOM 实测（字体/缩放下最稳），实测不到时用节距推算。
             react.useEffect(() => {
@@ -29162,8 +28993,6 @@ window.__ModuleLoader__.load({
             // ── 树形渲染（嵌套技能按文件树显示；搜索时扁平化）──────────────────
             const querying = normalizedQuery.trim() !== "";
             const treeRoot = buildSkillTree(filtered);
-            // 可编辑判定：bundled / runtime / 插件随包自带（pluginProvided）技能不可就地启停或删除。
-            const isEditableSkill = (skill) => skill.source !== "bundled" && skill.source !== "runtime" && skill.pluginProvided !== true;
             // 卡片行（v2.1.6）：[勾选框][图标][名称 + 描述][红绿灯 + 删除]。
             // 展开详情的入口是中间那块文字按钮；批量模式下点它等于勾选（与设计稿一致）。
             const renderCard = (skill) => {
@@ -29171,40 +29000,16 @@ window.__ModuleLoader__.load({
                 const open = expanded === key;
                 const body = bodies[key];
                 const enabled = skill.enabled !== false;
-                const editable = isEditableSkill(skill);
+                const editable = skill.source !== "bundled" && skill.source !== "runtime";
                 const op = ops[key];
                 const checked = selected.has(skill.name);
                 return (0, react_jsx_runtime.jsxs)("li", {
                     key: skill.name,
                     className: c.card,
-                    draggable: true,
                     "data-skill-name": skill.name,
                     "data-open": open ? "true" : void 0,
                     "data-selected": batchMode && checked ? "true" : void 0,
-                    "data-dragging": draggingSkills !== null && draggingSkills.includes(skill.name) ? "true" : void 0,
                     "data-removing": removing.has(key) ? "true" : void 0,
-                    onDragStart: (event) => {
-                        const names = batchMode && checked && selected.size > 0 ? [...selected] : [skill.name];
-                        draggingRef.current = names;
-                        setDraggingSkills(names);
-                        setDragActive(false);
-                        if (event?.dataTransfer !== null && event?.dataTransfer !== undefined) {
-                            try {
-                                event.dataTransfer.effectAllowed = "copyMove";
-                                event.dataTransfer.setData("application/x-dsh-skills", JSON.stringify(names));
-                                event.dataTransfer.setData("text/plain", names.join(","));
-                            }
-                            catch {
-                                // ignore synthetic events
-                            }
-                        }
-                    },
-                    onDragEnd: () => {
-                        draggingRef.current = null;
-                        setDraggingSkills(null);
-                        setDropTarget(null);
-                        setDragActive(false);
-                    },
                     children: [(0, react_jsx_runtime.jsxs)("div", {
                             className: c.cardRow,
                             children: [(0, react_jsx_runtime.jsx)("span", {
@@ -29332,11 +29137,12 @@ window.__ModuleLoader__.load({
                     }) : null]
             }, folder.path);
             // scopeGroupRows / membersOfGroup 已上移到中栏数据区（paneRows 需要它们）。
+            // 可编辑判定：bundled / runtime 技能随部署或运行时提供，宿主会拒绝启停。
+            const isEditableSkill = (skill) => skill.source !== "bundled" && skill.source !== "runtime";
             const countOf = (rows) => ({
                 total: rows.length,
                 on: rows.reduce((sum, skill) => sum + (skill.enabled === true ? 1 : 0), 0),
-                editable: rows.reduce((sum, skill) => sum + (isEditableSkill(skill) ? 1 : 0), 0),
-                editableOn: rows.reduce((sum, skill) => sum + (isEditableSkill(skill) && skill.enabled === true ? 1 : 0), 0)
+                editable: rows.reduce((sum, skill) => sum + (isEditableSkill(skill) ? 1 : 0), 0)
             });
             const groupCount = (group) => countOf(membersOfGroup(group));
             const allCounts = countOf(scoped);
@@ -29476,6 +29282,22 @@ window.__ModuleLoader__.load({
                             className: c.dropHint,
                             children: t("addDragHint")
                         }) : null,
+                        updateBanner !== null ? (0, react_jsx_runtime.jsxs)("div", {
+                            className: c.notice,
+                            "data-kind": "info",
+                            role: "status",
+                            children: [(0, react_jsx_runtime.jsx)("span", {
+                                    className: c.noticeText,
+                                    children: updateBanner
+                                }), (0, react_jsx_runtime.jsx)("button", {
+                                    type: "button",
+                                    className: c.noticeButton,
+                                    onClick: () => {
+                                        setUpdateBanner(null);
+                                    },
+                                    children: t("addDismiss")
+                                })]
+                        }) : null,
                         // 「打开目录」等外壳动作的回显（剪贴板写不进去时把路径摊开给用户手抄）。
                         shellNotice !== null ? (0, react_jsx_runtime.jsxs)("div", {
                             className: c.notice,
@@ -29544,7 +29366,7 @@ window.__ModuleLoader__.load({
                                             className: c.toolButton,
                                             "aria-label": t("toolbarNewGroup"),
                                             disabled: listState.status !== "ready" || skills.length === 0,
-                                            onClick: () => openGroupEditor(),
+                                            onClick: openGroupEditor,
                                             children: hostIcon(primitiveIcon("IconProjectAddOutlineRegular"), 15, ICON_PATHS.group)
                                         }), (0, react_jsx_runtime.jsxs)("span", {
                                             className: c.addMenuWrap,
@@ -29676,7 +29498,7 @@ window.__ModuleLoader__.load({
                                     disabled: activeCounts.editable === 0 || bulkGroup === bulkKey,
                                     title: activeCounts.editable === 0 ? t("groupBulkBlocked") : undefined,
                                     onClick: applyActiveToggle,
-                                    children: (activeCounts.editable > 0 && activeCounts.editableOn === activeCounts.editable ? t("groupBulkOff") : t("groupBulkOn")) + " · " + activeCounts.on + "/" + activeCounts.total
+                                    children: (activeCounts.editable > 0 && activeCounts.on === activeCounts.total ? t("groupBulkOff") : t("groupBulkOn")) + " · " + activeCounts.on + "/" + activeCounts.total
                                 }) : null, (0, react_jsx_runtime.jsxs)("label", {
                                     className: c.pluginToggle,
                                     title: t("pluginSkillsToggleHint"),
@@ -29830,56 +29652,26 @@ window.__ModuleLoader__.load({
                                 className: c.railBar,
                                 "aria-hidden": "true",
                                 style: { transform: "translateY(" + railBarY + "px)" }
-                            }), ...railEntries.map((entry) => {
-                                const canDropHere = entry.key !== scopeFilter;
-                                const railDropId = "rail:" + entry.key;
-                                return (0, react_jsx_runtime.jsxs)("button", {
-                                    type: "button",
-                                    className: c.railItem,
-                                    "data-active": scopeFilter === entry.key ? "true" : void 0,
-                                    "data-drop-hover": canDropHere && dropTarget === railDropId ? "true" : void 0,
-                                    "aria-pressed": scopeFilter === entry.key,
-                                    title: entry.label,
-                                    onDragOver: (event) => {
-                                        if (!canDropHere || activeDragNames() === null)
-                                            return;
-                                        event.preventDefault();
-                                        if (dropTarget !== railDropId)
-                                            setDropTarget(railDropId);
-                                    },
-                                    onDragLeave: () => {
-                                        if (dropTarget === railDropId)
-                                            setDropTarget(null);
-                                    },
-                                    onDrop: (event) => {
-                                        if (!canDropHere)
-                                            return;
-                                        const names = parseDraggedNames(event?.dataTransfer);
-                                        draggingRef.current = null;
-                                        setDraggingSkills(null);
-                                        setDropTarget(null);
-                                        setDragActive(false);
-                                        if (names.length === 0)
-                                            return;
-                                        event?.preventDefault?.();
-                                        event?.stopPropagation?.();
-                                        moveSkillsToWorkspace(entry.key, names, false);
-                                    },
-                                    onClick: (event) => {
-                                        const node = event.currentTarget;
-                                        if (node !== null && typeof node.offsetTop === "number")
-                                            setRailBarY(node.offsetTop + ((node.offsetHeight || 34) - 18) / 2);
-                                        setScopeFilter(entry.key);
-                                    },
-                                    children: [(0, react_jsx_runtime.jsx)("span", {
-                                            className: c.railItemName,
-                                            children: entry.label
-                                        }), (0, react_jsx_runtime.jsx)("small", {
-                                            className: c.railItemCount,
-                                            children: String(entry.count)
-                                        })]
-                                }, entry.key);
-                            })]
+                            }), ...railEntries.map((entry) => (0, react_jsx_runtime.jsxs)("button", {
+                                type: "button",
+                                className: c.railItem,
+                                "data-active": scopeFilter === entry.key ? "true" : void 0,
+                                "aria-pressed": scopeFilter === entry.key,
+                                title: entry.label,
+                                onClick: (event) => {
+                                    const node = event.currentTarget;
+                                    if (node !== null && typeof node.offsetTop === "number")
+                                        setRailBarY(node.offsetTop + ((node.offsetHeight || 34) - 18) / 2);
+                                    setScopeFilter(entry.key);
+                                },
+                                children: [(0, react_jsx_runtime.jsx)("span", {
+                                        className: c.railItemName,
+                                        children: entry.label
+                                    }), (0, react_jsx_runtime.jsx)("small", {
+                                        className: c.railItemCount,
+                                        children: String(entry.count)
+                                    })]
+                            }, entry.key))]
                     })]
             });
             // ── 中栏：分组 / 来源 + 内联新建分组 ──────────────────────────────
@@ -29916,87 +29708,54 @@ window.__ModuleLoader__.load({
                             })]
                     }), (0, react_jsx_runtime.jsx)("div", {
                         className: c.paneList,
-                        children: paneRows.map((row) => {
-                            const group = row.group;
-                            const groupDropId = group !== undefined ? "group:" + group.id : null;
-                            const gCounts = group !== undefined ? groupCount(group) : null;
-                            const groupOn = gCounts !== null && gCounts.editable > 0 && gCounts.editableOn === gCounts.editable;
-                            return (0, react_jsx_runtime.jsxs)("div", {
-                                className: c.paneRow,
-                                "data-drop-hover": groupDropId !== null && dropTarget === groupDropId ? "true" : void 0,
-                                onDragOver: (event) => {
-                                    if (groupDropId === null || activeDragNames() === null)
-                                        return;
-                                    event.preventDefault();
-                                    if (dropTarget !== groupDropId)
-                                        setDropTarget(groupDropId);
-                                },
-                                onDragLeave: () => {
-                                    if (groupDropId !== null && dropTarget === groupDropId)
-                                        setDropTarget(null);
-                                },
-                                onDrop: (event) => {
-                                    if (group === undefined)
-                                        return;
-                                    const names = parseDraggedNames(event?.dataTransfer);
-                                    draggingRef.current = null;
-                                    setDraggingSkills(null);
-                                    setDropTarget(null);
-                                    setDragActive(false);
-                                    if (names.length === 0)
-                                        return;
-                                    event?.preventDefault?.();
-                                    event?.stopPropagation?.();
-                                    saveGroupMembership(group, names, true, false);
-                                },
-                                children: [(0, react_jsx_runtime.jsxs)("button", {
-                                        type: "button",
-                                        className: c.paneItem,
-                                        "data-active": activePaneKey === row.key ? "true" : void 0,
-                                        "aria-pressed": activePaneKey === row.key,
-                                        onClick: () => {
-                                            selectPaneRow(row.key);
-                                        },
-                                        children: [(0, react_jsx_runtime.jsx)("span", {
-                                                className: c.paneItemName,
-                                                children: row.label
-                                            }), (0, react_jsx_runtime.jsx)("span", {
-                                                className: c.paneItemCount,
-                                                children: String(row.count)
-                                            })]
-                                    }), group !== undefined && gCounts !== null ? (0, react_jsx_runtime.jsx)("button", {
-                                        type: "button",
-                                        className: c.paneGroupToggle,
-                                        "data-on": groupOn ? "true" : void 0,
-                                        title: t("paneToggleGroup").replace("{name}", group.name),
-                                        "aria-label": t("paneToggleGroup").replace("{name}", group.name),
-                                        disabled: gCounts.editable === 0 || bulkGroup === "pane:" + group.id,
-                                        onClick: (event) => {
-                                            event?.stopPropagation?.();
-                                            applyBulkToggle(membersOfGroup(group), "pane:" + group.id);
-                                        },
-                                        children: gCounts.on + "/" + gCounts.total
-                                    }) : null, group !== undefined ? (0, react_jsx_runtime.jsx)("button", {
-                                        type: "button",
-                                        className: c.paneGroupEdit,
-                                        title: t("paneEditGroup"),
-                                        "aria-label": t("paneEditGroup") + " " + group.name,
-                                        onClick: (event) => {
-                                            event?.stopPropagation?.();
-                                            openGroupEditor(group.id, scopeFilter);
-                                        },
-                                        children: "✎"
-                                    }) : null]
-                            }, paneMode + "\u0000" + row.key);
+                        children: paneRows.map((row) => (0, react_jsx_runtime.jsxs)("button", {
+                            type: "button",
+                            className: c.paneItem,
+                            "data-active": activePaneKey === row.key ? "true" : void 0,
+                            "aria-pressed": activePaneKey === row.key,
+                            onClick: () => {
+                                selectPaneRow(row.key);
+                            },
+                            children: [(0, react_jsx_runtime.jsx)("span", {
+                                    className: c.paneItemName,
+                                    children: row.label
+                                }), (0, react_jsx_runtime.jsx)("span", {
+                                    className: c.paneItemCount,
+                                    children: String(row.count)
+                                })]
+                        }, paneMode + "\u0000" + row.key))
+                    }), paneMode === "groups" ? (inlineGroup !== null ? (0, react_jsx_runtime.jsx)("div", {
+                        className: c.paneNewForm,
+                        children: (0, react_jsx_runtime.jsx)("input", {
+                            className: c.paneNewInput,
+                            value: inlineGroup.value,
+                            placeholder: t("groupName"),
+                            "aria-label": t("groupName"),
+                            disabled: inlineBusy,
+                            autoFocus: true,
+                            onChange: (event) => {
+                                setInlineGroup({ value: event.currentTarget.value });
+                            },
+                            onKeyDown: (event) => {
+                                if (event.key === "Enter")
+                                    submitInlineGroup();
+                                else if (event.key === "Escape")
+                                    setInlineGroup(null);
+                            },
+                            onBlur: () => {
+                                // 失焦即收起：与设计稿一致；保存中不打断，避免输入框先消失。
+                                if (!inlineBusy)
+                                    setInlineGroup(null);
+                            }
                         })
-                    }), paneMode === "groups" ? (0, react_jsx_runtime.jsx)("button", {
+                    }) : (0, react_jsx_runtime.jsx)("button", {
                         type: "button",
                         className: c.paneNew,
                         onClick: () => {
-                            openGroupEditor(null, scopeFilter);
+                            setInlineGroup({ value: "" });
                         },
                         children: ["＋ ", t("groupNew")]
-                    }) : null]
+                    })) : null]
             });
             // ── 主区：滚动区 + 底部居中批量栏 + 顶部居中 Toast ─────────────────
             const batchBar = (0, react_jsx_runtime.jsxs)("div", {
@@ -30006,43 +29765,6 @@ window.__ModuleLoader__.load({
                 children: [(0, react_jsx_runtime.jsx)("span", {
                         className: c.batchCount,
                         children: t("batchSelected").replace("{count}", String(selected.size))
-                    }), (0, react_jsx_runtime.jsx)(primitives.Menu, {
-                        open: batchGroupOpen,
-                        onClose: () => {
-                            setBatchGroupOpen(false);
-                        },
-                        items: batchGroupMenuItems,
-                        onSelect: (key) => {
-                            setBatchGroupOpen(false);
-                            if (key === BATCH_GROUP_NEW) {
-                                const carry = new Set(selected);
-                                exitBatch();
-                                openGroupEditor(null, scopeFilter, carry);
-                                return;
-                            }
-                            if (typeof key === "string" && key.startsWith("add:")) {
-                                const g = scopeGroupRows.find((item) => item.id === key.slice(4));
-                                saveGroupMembership(g, [...selected], true, true);
-                                return;
-                            }
-                            if (typeof key === "string" && key.startsWith("rm:")) {
-                                const g = scopeGroupRows.find((item) => item.id === key.slice(3));
-                                saveGroupMembership(g, [...selected], false, true);
-                            }
-                        },
-                        align: "end",
-                        portal: true,
-                        anchor: (0, react_jsx_runtime.jsx)("button", {
-                            type: "button",
-                            className: c.batchBtn,
-                            "aria-haspopup": "menu",
-                            "aria-expanded": batchGroupOpen,
-                            disabled: selected.size === 0,
-                            onClick: () => {
-                                setBatchGroupOpen((value) => !value);
-                            },
-                            children: t("batchGroupTo")
-                        })
                     }), (0, react_jsx_runtime.jsx)(primitives.Menu, {
                         open: batchMenuOpen,
                         onClose: () => {
@@ -30191,11 +29913,9 @@ window.__ModuleLoader__.load({
             phCwd: "C:/projects/my-mcp-server",
             phUrl: "https://example.com/mcp",
             phHeaders: "Authorization=Bearer ${MCP_TOKEN}",
-            hintJs: "支持两种模板：${NAME} 读取环境变量（保存为 !!js）；${credential:REF} 从 DSH 凭据表读取（配合「展开凭据模板」）；!!js 前缀按原样透传",
+            hintJs: "值里写 ${NAME} 即读取环境变量 NAME（DSH 只认 !!js 表达式，面板自动格式化成 !!js '`${process.env.NAME}`'）；也可以用 !!js 前缀直接写任意 JS 表达式",
             fieldTimeout: "单次调用超时",
             fieldFailOnStartup: "启动失败时报错",
-            fieldExpandTemplates: "展开凭据模板",
-            hintExpandTemplates: "开启后支持在 URL、请求头、命令、参数或环境变量中展开 ${credential:REF}，并在保存时自动补全 inject: [credentials]",
             fieldReconnect: "自动重连",
             fieldInitialDelay: "首次重连延迟",
             fieldMaxDelay: "最大重连延迟",
@@ -30213,7 +29933,7 @@ window.__ModuleLoader__.load({
             currentVersion: "dsh-skill-mcp-panel",
             checkUpdateAvailable: "发现新版本 v",
             checkUpdateCurrent: "（当前 v",
-            checkUpdateHint: "）。可点击右上角按钮直接原地更新，或在命令行运行 dsh-panel update",
+            checkUpdateHint: "）。可在终端运行 dsh-panel update 更新",
             // #46：受管块里的外来行可见化（面板永不改写它们，但必须让用户看见）
             foreignOthers: "受管块内还有 {count} 条不属于面板的行（{list}），面板不会改动它们。",
             foreignMine: "另有 {count} 条面板行被放在外来 insert 列表里（{list}），面板暂不管理它们。",
@@ -30232,61 +29952,24 @@ window.__ModuleLoader__.load({
             oauthRelogin: "重新登录",
             oauthWorking: "登录中…",
             oauthDisconnect: "断开登录",
-            oauthHint: "通过 OAuth 2.0 获取令牌写进这一行的 Authorization 头（在添加或点开设置「⚙」时完成授权或重连）",
+            oauthHint: "用 OAuth 2.0 拿到令牌，写进这一行的 Authorization 头（重启后仍有效）",
             oauthDone: "登录成功，令牌已写入并热加载。",
             oauthDisconnected: "已断开：Authorization 头与本地令牌都清掉了。",
             oauthFailed: "登录失败。",
             oauthTimeout: "等待授权超时，请重新点一次登录。",
-            saveAndOAuth: "保存并 OAuth 登录",
-            saveOnly: "仅保存",
-            oauthAuthNow: "立即登录",
-            oauthReauthNow: "重新认证",
-            oauthRefreshNow: "刷新令牌",
-            oauthStatusReady: "已认证",
-            oauthStatusExpired: "令牌已过期",
-            oauthStatusNeedsReauth: "需重新认证",
-            oauthStatusPending: "请在浏览器中完成授权…",
-            oauthStatusExpiresAt: " · 有效期至 ",
-            oauthRefreshOk: "令牌已刷新并热更新。",
-            oauthRefreshFailed: "刷新失败：",
-            oauthNeedUrl: "请先填写服务器 URL 再进行 OAuth 登录",
             fieldAuth: "认证",
             authNone: "无",
             authBearer: "Bearer 令牌",
             authOAuth: "OAuth 登录",
             authNoneHint: "不额外加认证头（有些内网服务器不需要）。",
-            authBearerHint: "会写成 Authorization=Bearer <令牌>；支持 ${ENV} 或凭据模板 ${credential:REF}。",
-            authOauthHint: "保存配置时直接拉起 OAuth 2.0 授权并写入 Authorization；之后点卡片右上角设置（⚙）即可重新认证、刷新令牌或断开。",
+            authBearerHint: "会写成 Authorization=Bearer <令牌>；令牌里可以写 ${ENV} 读取环境变量。",
+            authOauthHint: "保存后在这一行的卡片上点「OAuth 登录」，由面板跑完授权并把令牌写进 Authorization。",
             phAuthToken: "eyJ… 或 ${MCP_TOKEN}",
             authBadge: "已认证",
             authBadgeHint: "这一行已经带 Authorization 头（OAuth 登录或手工填写）。",
             toolsButton: "工具",
             toolsButtonHint: "按工具名禁用（被禁的工具会从模型工具表里消失，真正省上下文）",
             toolsScopeHint: "这份禁用列表对所有会话生效；取消勾选 = 禁用该工具。",
-            toolScopeLabel: "生效范围：",
-            toolScopeGlobal: "全局默认",
-            toolScopeWorkspace: "当前工作区",
-            toolScopeSession: "当前会话",
-            toolScopeSubagent: "子代理例外",
-            toolScopeNoWorkspace: "暂无可选工作区路径",
-            toolScopeNoSession: "未检测到活跃会话（先进入对话后可按会话临时覆盖）",
-            toolScopeGlobalHint: "对本 Profile 下所有会话与代理生效；取消勾选 = 禁用该工具。",
-            toolScopeWorkspaceHint: "仅当会话处于工作区 {ws} 时追加禁用未勾选的工具。",
-            toolScopeSessionHint: "仅在当前会话内临时覆盖（支持临时放行全局禁用的工具），会话关闭后自动清理，不落盘。",
-            toolScopeSubagentHint: "单独配置子代理/协作团队可见的工具：勾选 = 允许子代理使用（可放行全局禁用的工具），取消 = 禁止。",
-            toolScopeInheritedBlocked: "（全局已禁用）",
-            groupAll: "全部",
-            groupUngrouped: "未分组",
-            groupNew: "+ 分组",
-            groupEdit: "编辑分组",
-            groupEnableAll: "整组启用",
-            groupDisableAll: "整组停用",
-            groupName: "分组名称",
-            groupNameRequired: "请填写分组名称",
-            groupServers: "包含服务器",
-            groupDelete: "删除分组",
-            groupEmpty: "该分组下暂无 MCP 服务器。",
-            groupBulkResult: "分组操作完成：已更新 {done} 台服务器",
             toolsSearchPlaceholder: "搜索工具名或描述",
             toolsSelectAll: "全选",
             toolsSelectNone: "全不选",
@@ -30296,10 +29979,6 @@ window.__ModuleLoader__.load({
             toolsEmpty: "这台服务器还没注册任何工具（可能没连上）。",
             toolsDisconnected: "服务器未连接：先启用它，工具清单才有内容。",
             toolsDisabledCount: "已禁用 {count} 个",
-            toolsVisibilitySummary: "对模型可见 {visible}/{total} · 已过滤 {disabled} 个",
-            toolsVisibilityStopped: "服务器已停用（对模型可见 0/{total} · 预设过滤 {disabled} 个）",
-            toolsCardVisible: "对模型可见 {visible}/{total}（已过滤 {filtered}）",
-            toolsCardFilteredOnly: "已过滤 {filtered} 个",
             toolsSave: "保存禁用列表",
             toolsSaving: "保存中…",
             toolsSaved: "已保存：{count} 个工具被禁用，当前 {applied} 个会话已生效。",
@@ -30378,11 +30057,9 @@ window.__ModuleLoader__.load({
             phCwd: "C:/projects/my-mcp-server",
             phUrl: "https://example.com/mcp",
             phHeaders: "Authorization=Bearer ${MCP_TOKEN}",
-            hintJs: "Templates: ${NAME} reads an env var (saved as !!js); ${credential:REF} reads DSH credentials (with Expand credential templates enabled). A !!js prefix passes a raw JS expression.",
+            hintJs: "Write ${NAME} in a value to read the environment variable NAME (DSH only understands !!js expressions; the panel formats it as !!js '`${process.env.NAME}`'). A !!js prefix passes a raw JS expression.",
             fieldTimeout: "toolCallTimeoutMs",
             fieldFailOnStartup: "Fail on startup error",
-            fieldExpandTemplates: "Expand credential templates",
-            hintExpandTemplates: "Resolves ${credential:REF} in URL, headers, command, args or env, saving expandTemplates: true and inject: [credentials]",
             fieldReconnect: "Auto reconnect",
             fieldInitialDelay: "initialDelayMs",
             fieldMaxDelay: "maxDelayMs",
@@ -30400,7 +30077,7 @@ window.__ModuleLoader__.load({
             currentVersion: "dsh-skill-mcp-panel",
             checkUpdateAvailable: "Update available: v",
             checkUpdateCurrent: " (current v",
-            checkUpdateHint: "). Click the top-right update button to upgrade in place, or run dsh-panel update",
+            checkUpdateHint: "). Run dsh-panel update in a terminal to install it",
             // #46: surface foreign rows inside the managed block (never rewritten by the panel)
             foreignOthers: "{count} row(s) in the managed block do not belong to this panel ({list}); the panel leaves them untouched.",
             foreignMine: "{count} panel row(s) sit inside a foreign insert list ({list}); the panel does not manage them yet.",
@@ -30419,61 +30096,24 @@ window.__ModuleLoader__.load({
             oauthRelogin: "Sign in again",
             oauthWorking: "Signing in…",
             oauthDisconnect: "Disconnect",
-            oauthHint: "Runs OAuth 2.0 and writes the token into this row's Authorization header right during setup or in settings (⚙).",
+            oauthHint: "Runs OAuth 2.0 and writes the token into this row's Authorization header (survives restarts).",
             oauthDone: "Signed in — the token is written and hot-loaded.",
             oauthDisconnected: "Disconnected: the Authorization header and the local token are gone.",
             oauthFailed: "Sign-in failed.",
             oauthTimeout: "Timed out waiting for authorization — click sign-in again.",
-            saveAndOAuth: "Save & OAuth sign-in",
-            saveOnly: "Save only",
-            oauthAuthNow: "Sign in now",
-            oauthReauthNow: "Re-authenticate",
-            oauthRefreshNow: "Refresh token",
-            oauthStatusReady: "Authenticated",
-            oauthStatusExpired: "Token expired",
-            oauthStatusNeedsReauth: "Re-auth required",
-            oauthStatusPending: "Complete authorization in your browser…",
-            oauthStatusExpiresAt: " · Expires ",
-            oauthRefreshOk: "Token refreshed and hot-applied.",
-            oauthRefreshFailed: "Refresh failed: ",
-            oauthNeedUrl: "Enter the server URL before running OAuth sign-in",
             fieldAuth: "Authentication",
             authNone: "None",
             authBearer: "Bearer token",
             authOAuth: "OAuth sign-in",
             authNoneHint: "Adds no auth header (some intranet servers need none).",
-            authBearerHint: "Saved as Authorization=Bearer <token>; supports ${ENV} or ${credential:REF}.",
-            authOauthHint: "Completes OAuth 2.0 right when saving; open settings (⚙) anytime to re-authenticate, refresh, or disconnect.",
+            authBearerHint: "Saved as Authorization=Bearer <token>; write ${ENV} inside the token to read an environment variable.",
+            authOauthHint: "After saving, click “OAuth sign-in” on this server's card — the panel runs the flow and writes the token into Authorization.",
             phAuthToken: "eyJ… or ${MCP_TOKEN}",
             authBadge: "Authenticated",
             authBadgeHint: "This row already carries an Authorization header (OAuth or hand-written).",
             toolsButton: "Tools",
             toolsButtonHint: "Disable tools by name — a disabled tool disappears from the model's tool list and saves context",
             toolsScopeHint: "This list applies to every session; uncheck a tool to disable it.",
-            toolScopeLabel: "Scope:",
-            toolScopeGlobal: "Global default",
-            toolScopeWorkspace: "Workspace",
-            toolScopeSession: "Current session",
-            toolScopeSubagent: "Subagents",
-            toolScopeNoWorkspace: "No workspace path available",
-            toolScopeNoSession: "No active session detected (open a chat session to set a temporary override)",
-            toolScopeGlobalHint: "Applies to all sessions and agents in this profile; uncheck to disable.",
-            toolScopeWorkspaceHint: "Adds extra disables only when the active workspace matches {ws}.",
-            toolScopeSessionHint: "Temporary in-memory override for this session (can allow globally disabled tools); cleared when the session closes.",
-            toolScopeSubagentHint: "Role override for subagents/teammates: checked = visible to subagents (can override global disables), unchecked = blocked.",
-            toolScopeInheritedBlocked: "(disabled globally)",
-            groupAll: "All",
-            groupUngrouped: "Ungrouped",
-            groupNew: "+ Group",
-            groupEdit: "Edit group",
-            groupEnableAll: "Enable group",
-            groupDisableAll: "Disable group",
-            groupName: "Group name",
-            groupNameRequired: "Group name is required",
-            groupServers: "Servers",
-            groupDelete: "Delete group",
-            groupEmpty: "No MCP servers in this group.",
-            groupBulkResult: "Group update finished: {done} server(s) updated",
             toolsSearchPlaceholder: "Search tool name or description",
             toolsSelectAll: "Select all",
             toolsSelectNone: "Clear all",
@@ -30483,10 +30123,6 @@ window.__ModuleLoader__.load({
             toolsEmpty: "This server has no registered tools yet (probably not connected).",
             toolsDisconnected: "Server not connected: enable it first so its tools appear.",
             toolsDisabledCount: "{count} disabled",
-            toolsVisibilitySummary: "Visible to agents: {visible}/{total} · {disabled} filtered out",
-            toolsVisibilityStopped: "Server stopped (0/{total} visible · {disabled} filtered out)",
-            toolsCardVisible: "{visible}/{total} visible ({filtered} filtered out)",
-            toolsCardFilteredOnly: "{filtered} filtered out",
             toolsSave: "Save disabled list",
             toolsSaving: "Saving…",
             toolsSaved: "Saved: {count} tool(s) disabled; applied to {applied} session(s).",
@@ -30494,7 +30130,7 @@ window.__ModuleLoader__.load({
             foreignMore: "…"
         };
         const cssMcpEffects = "@keyframes skvFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}@keyframes skvFadeOnly{from{opacity:0}to{opacity:1}}.MCP_card{transition:border-color .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s ease}.MCP_card:hover{border-color:var(--dsw-alias-border-l1);box-shadow:var(--dsw-shadow-lv1)}.MCP_dot{transition:background-color .2s ease}.MCP_input,.MCP_textarea{transition:border-color .15s ease,box-shadow .15s ease}.MCP_transportBtn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}.MCP_actionBtn,.MCP_dangerBtn,.MCP_iconBtn,.MCP_add,.MCP_advancedToggle{transition:background-color .15s ease,border-color .15s ease,transform .1s ease}.MCP_actionBtn:active:not(:disabled),.MCP_dangerBtn:active:not(:disabled),.MCP_iconBtn:active,.MCP_add:active{transform:scale(.96)}.MCP_actionBtn:focus-visible,.MCP_dangerBtn:focus-visible,.MCP_iconBtn:focus-visible,.MCP_add:focus-visible,.MCP_transportBtn:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:1px}.MCP_cards{animation:skvFadeOnly .2s ease}.MCP_result{animation:skvFadeIn .18s ease}@media (prefers-reduced-motion: reduce){.MCP_section *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}.MCP_doc{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;animation:skvFadeIn .18s ease}.MCP_doc h4{font-size:13px;font-weight:600;line-height:20px;margin:0}.MCP_doc p{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:19px}.MCP_docCode{margin:0;background:var(--dsw-alias-bg-layer-3);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:17px;color:var(--dsw-alias-label-primary);white-space:pre-wrap;word-break:break-all;overflow-x:auto}";
-        const cssMcp = ".MCP_section{position:relative;width:100%;max-width:760px;color:var(--dsw-alias-label-primary);display:flex;flex-direction:column;gap:14px}.MCP_head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.MCP_head h3{font-size:14px;font-weight:600;line-height:20px;margin:0}.MCP_sub{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin:0}.MCP_toolbar{display:flex;align-items:center;gap:8px}.MCP_groupRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.MCP_groupChip{font:inherit;font-size:12px;line-height:18px;padding:3px 10px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background-color .18s ease,border-color .18s ease,color .18s ease}.MCP_groupChip:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.MCP_groupChip[data-active=true]{color:var(--dsw-alias-state-business-primary);border-color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent)}.MCP_groupChipCount{font-size:11px;opacity:.75;font-variant-numeric:tabular-nums}.MCP_add{font:inherit;color:var(--dsw-alias-state-business-primary);cursor:pointer;background:0 0;border:1px dashed var(--dsw-alias-border-l1);border-radius:8px;padding:7px 16px;font-size:13px;line-height:20px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.MCP_add:hover{background:var(--dsw-alias-interactive-bg-hover)}.MCP_cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.MCP_card{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}.MCP_cardTop{display:flex;align-items:center;gap:8px;min-width:0}.MCP_name{font-size:13px;font-weight:600;line-height:20px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.MCP_badges{display:inline-flex;align-items:center;gap:6px;flex:none}.MCP_badge{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:5px;padding:1px 6px;font-size:11px;line-height:16px}.MCP_badgeBtn{font:inherit;cursor:pointer;border:1px solid color-mix(in srgb, var(--dsw-alias-state-warning-primary) 45%, transparent);background:color-mix(in srgb, var(--dsw-alias-state-warning-primary) 12%, transparent);color:var(--dsw-alias-state-warning-primary);border-radius:5px;padding:1px 6px;font-size:11px;line-height:16px;transition:background-color .18s ease}.MCP_badgeBtn:hover{background:color-mix(in srgb, var(--dsw-alias-state-warning-primary) 22%, transparent)}.MCP_meta{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}.MCP_dot{width:7px;height:7px;border-radius:999px;background:var(--dsw-alias-label-tertiary);flex:none}.MCP_dot[data-on=true]{background:var(--dsw-alias-state-success-primary)}.MCP_dot[data-err=true]{background:var(--dsw-alias-state-error-primary)}.MCP_actions{display:flex;align-items:center;gap:8px;border-top:1px solid var(--dsw-alias-border-l2);padding-top:8px;flex-wrap:wrap}.MCP_spacer{flex:1}.MCP_form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.MCP_field{display:flex;flex-direction:column;gap:5px}.MCP_field[data-wide=true]{grid-column:1 / -1}.MCP_label{font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary);margin:0}.MCP_input{box-sizing:border-box;width:100%;height:32px;font:inherit;font-size:13px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:0 8px}.MCP_input:focus-visible,.MCP_textarea:focus-visible{border-color:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent);outline:none}.MCP_textarea{box-sizing:border-box;width:100%;min-height:64px;font:inherit;font-size:12px;line-height:18px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 8px;resize:vertical}.MCP_transportRow{display:flex;gap:8px}.MCP_transportBtn{font:inherit;font-size:13px;line-height:20px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:4px 14px}.MCP_transportBtn[data-active=true]{color:var(--dsw-alias-state-business-primary);border-color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent)}.MCP_secretKeys{display:flex;flex-wrap:wrap;gap:6px}.MCP_key{display:inline-flex;align-items:center;gap:6px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:2px 8px;font-size:11px;line-height:16px}.MCP_key button{font:inherit;color:var(--dsw-alias-state-error-primary);cursor:pointer;background:0 0;border:none;padding:0}.MCP_checkRow{display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary)}.MCP_result{border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:8px 10px;font-size:12px;line-height:18px;max-height:160px;overflow:auto}.MCP_actionBtn{font:inherit;color:var(--dsw-alias-label-primary);cursor:pointer;background:0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;padding:0 12px;font-size:12px;line-height:26px;height:28px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}.MCP_actionBtn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover-solid)}.MCP_actionBtn:disabled{cursor:default;opacity:.6}.MCP_dangerBtn{font:inherit;color:var(--dsw-alias-state-error-primary);cursor:pointer;background:0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;padding:0 12px;font-size:12px;line-height:26px;height:28px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}.MCP_dangerBtn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover-solid)}.MCP_iconBtn{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;padding:0;flex:none}.MCP_iconBtn:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.MCP_advancedToggle{font:inherit;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:1px dashed var(--dsw-alias-border-l1);border-radius:8px;padding:6px 12px;font-size:13px;line-height:20px}.MCP_advancedToggle:hover{background:var(--dsw-alias-interactive-bg-hover)}.MCP_result[data-ok=true]{border-color:color-mix(in srgb, var(--dsw-alias-state-success-primary) 40%, transparent);background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 8%, transparent)}.MCP_result[data-ok=false]{border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, transparent);background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent)}.MCP_hint{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);margin:0}.MCP_hint[data-error=true]{color:var(--dsw-alias-state-error-primary)}.MCP_authBox{display:flex;flex-direction:column;gap:6px}.MCP_oauthInline{display:flex;flex-direction:column;gap:8px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-1)}.MCP_oauthActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.MCP_toolsPanel{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--dsw-alias-border-l2);padding-top:8px}.MCP_scopeTabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.MCP_scopeTab{font:inherit;font-size:11.5px;line-height:16px;padding:3px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}.MCP_scopeTab[data-active=true]{color:var(--dsw-alias-state-business-primary);border-color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent)}.MCP_toolsList{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow-y:auto;scrollbar-width:thin;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:4px 8px}.MCP_toolRow{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:18px;padding:5px 0;cursor:pointer;min-width:0;border-bottom:1px solid color-mix(in srgb, var(--dsw-alias-border-l2) 45%, transparent)}.MCP_toolRow:last-child{border-bottom:none}.MCP_toolRow input{margin:2px 0 0;accent-color:var(--dsw-alias-state-business-primary);flex:none}.MCP_toolInfo{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.MCP_toolName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:11.5px}.MCP_toolDesc{font-size:11px;line-height:15px;color:var(--dsw-alias-label-secondary);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}.MCP_toolsActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.MCP_rawText{box-sizing:border-box;width:100%;min-height:240px;font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:12px;line-height:18px;white-space:pre;tab-size:2}"
+        const cssMcp = ".MCP_section{position:relative;width:100%;max-width:760px;color:var(--dsw-alias-label-primary);display:flex;flex-direction:column;gap:14px}.MCP_head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.MCP_head h3{font-size:14px;font-weight:600;line-height:20px;margin:0}.MCP_sub{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin:0}.MCP_toolbar{display:flex;align-items:center;gap:8px}.MCP_add{font:inherit;color:var(--dsw-alias-state-business-primary);cursor:pointer;background:0 0;border:1px dashed var(--dsw-alias-border-l1);border-radius:8px;padding:7px 16px;font-size:13px;line-height:20px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.MCP_add:hover{background:var(--dsw-alias-interactive-bg-hover)}.MCP_cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.MCP_card{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}.MCP_cardTop{display:flex;align-items:center;gap:8px;min-width:0}.MCP_name{font-size:13px;font-weight:600;line-height:20px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.MCP_badges{display:inline-flex;align-items:center;gap:6px;flex:none}.MCP_badge{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:5px;padding:1px 6px;font-size:11px;line-height:16px}.MCP_meta{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}.MCP_dot{width:7px;height:7px;border-radius:999px;background:var(--dsw-alias-label-tertiary);flex:none}.MCP_dot[data-on=true]{background:var(--dsw-alias-state-success-primary)}.MCP_dot[data-err=true]{background:var(--dsw-alias-state-error-primary)}.MCP_actions{display:flex;align-items:center;gap:8px;border-top:1px solid var(--dsw-alias-border-l2);padding-top:8px;flex-wrap:wrap}.MCP_spacer{flex:1}.MCP_form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.MCP_field{display:flex;flex-direction:column;gap:5px}.MCP_field[data-wide=true]{grid-column:1 / -1}.MCP_label{font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary);margin:0}.MCP_input{box-sizing:border-box;width:100%;height:32px;font:inherit;font-size:13px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:0 8px}.MCP_input:focus-visible,.MCP_textarea:focus-visible{border-color:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent);outline:none}.MCP_textarea{box-sizing:border-box;width:100%;min-height:64px;font:inherit;font-size:12px;line-height:18px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:6px 8px;resize:vertical}.MCP_transportRow{display:flex;gap:8px}.MCP_transportBtn{font:inherit;font-size:13px;line-height:20px;color:var(--dsw-alias-label-secondary);cursor:pointer;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:4px 14px}.MCP_transportBtn[data-active=true]{color:var(--dsw-alias-state-business-primary);border-color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent)}.MCP_secretKeys{display:flex;flex-wrap:wrap;gap:6px}.MCP_key{display:inline-flex;align-items:center;gap:6px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:999px;padding:2px 8px;font-size:11px;line-height:16px}.MCP_key button{font:inherit;color:var(--dsw-alias-state-error-primary);cursor:pointer;background:0 0;border:none;padding:0}.MCP_checkRow{display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary)}.MCP_result{border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:8px 10px;font-size:12px;line-height:18px;max-height:160px;overflow:auto}.MCP_actionBtn{font:inherit;color:var(--dsw-alias-label-primary);cursor:pointer;background:0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;padding:0 12px;font-size:12px;line-height:26px;height:28px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}.MCP_actionBtn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover-solid)}.MCP_actionBtn:disabled{cursor:default;opacity:.6}.MCP_dangerBtn{font:inherit;color:var(--dsw-alias-state-error-primary);cursor:pointer;background:0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;padding:0 12px;font-size:12px;line-height:26px;height:28px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}.MCP_dangerBtn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover-solid)}.MCP_iconBtn{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;padding:0;flex:none}.MCP_iconBtn:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.MCP_advancedToggle{font:inherit;color:var(--dsw-alias-label-secondary);cursor:pointer;background:0 0;border:1px dashed var(--dsw-alias-border-l1);border-radius:8px;padding:6px 12px;font-size:13px;line-height:20px}.MCP_advancedToggle:hover{background:var(--dsw-alias-interactive-bg-hover)}.MCP_result[data-ok=true]{border-color:color-mix(in srgb, var(--dsw-alias-state-success-primary) 40%, transparent);background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 8%, transparent)}.MCP_result[data-ok=false]{border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, transparent);background:color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent)}.MCP_hint{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);margin:0}.MCP_hint[data-error=true]{color:var(--dsw-alias-state-error-primary)}.MCP_authBox{display:flex;flex-direction:column;gap:6px}.MCP_toolsPanel{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--dsw-alias-border-l2);padding-top:8px}.MCP_toolsList{display:flex;flex-direction:column;gap:2px;max-height:200px;overflow-y:auto;scrollbar-width:thin;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:4px 8px}.MCP_toolRow{display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;padding:3px 0;cursor:pointer;min-width:0}.MCP_toolRow input{margin:0;accent-color:var(--dsw-alias-state-business-primary);flex:none}.MCP_toolName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:11.5px}.MCP_toolsActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.MCP_rawText{box-sizing:border-box;width:100%;min-height:240px;font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:12px;line-height:18px;white-space:pre;tab-size:2}"
             // 窄屏（Issue #71）：手机上 MCP 页的「一行两张卡片」和「两列表单」都只剩 ~200px，
             // 改单列；工具栏允许换行，别把「＋ 添加」挤到屏幕外。
             + "@media (max-width:640px){.MCP_cards{grid-template-columns:minmax(0,1fr)}.MCP_form{grid-template-columns:minmax(0,1fr)}.MCP_toolbar{flex-wrap:wrap}}"
@@ -30515,9 +30151,6 @@ window.__ModuleLoader__.load({
             head: "MCP_head",
             sub: "MCP_sub",
             toolbar: "MCP_toolbar",
-            groupRow: "MCP_groupRow",
-            groupChip: "MCP_groupChip",
-            groupChipCount: "MCP_groupChipCount",
             add: "MCP_add",
             cards: "MCP_cards",
             card: "MCP_card",
@@ -30525,7 +30158,6 @@ window.__ModuleLoader__.load({
             name: "MCP_name",
             badges: "MCP_badges",
             badge: "MCP_badge",
-            badgeBtn: "MCP_badgeBtn",
             meta: "MCP_meta",
             dot: "MCP_dot",
             actions: "MCP_actions",
@@ -30548,16 +30180,10 @@ window.__ModuleLoader__.load({
             advancedToggle: "MCP_advancedToggle",
             hint: "MCP_hint",
             authBox: "MCP_authBox",
-            oauthInline: "MCP_oauthInline",
-            oauthActions: "MCP_oauthActions",
             toolsPanel: "MCP_toolsPanel",
-            scopeTabs: "MCP_scopeTabs",
-            scopeTab: "MCP_scopeTab",
             toolsList: "MCP_toolsList",
             toolRow: "MCP_toolRow",
-            toolInfo: "MCP_toolInfo",
             toolName: "MCP_toolName",
-            toolDesc: "MCP_toolDesc",
             toolsActions: "MCP_toolsActions",
             doc: "MCP_doc",
             docCode: "MCP_docCode"
@@ -30588,7 +30214,6 @@ window.__ModuleLoader__.load({
         function mcpEnvRefs(value) {
             return value.replace(MCP_ENV_REF_RE, (match, name) => "${process.env." + name + "}");
         }
-        const MCP_CRED_REF_TEST_RE = /\$\{credential:[A-Za-z_][A-Za-z0-9_]*\}/;
         function mcpWireScalar(text) {
             const raw = String(text ?? "");
             const trimmed = raw.trim();
@@ -30596,9 +30221,7 @@ window.__ModuleLoader__.load({
                 const expression = trimmed.slice(MCP_JS_EXPR_PREFIX.length).trim();
                 return expression === "" ? raw : { __jsExpr: expression };
             }
-            const isBacktickTemplate = trimmed.length > 1 && trimmed.startsWith("`") && trimmed.endsWith("`") && trimmed.includes("${");
-            const hasEnvRef = new RegExp(MCP_ENV_REF_RE.source).test(raw) || raw.includes("${process.env.");
-            if (!isBacktickTemplate && !hasEnvRef)
+            if (trimmed.indexOf("${") === -1)
                 return raw;
             if (trimmed.length > 1 && trimmed.startsWith("`") && trimmed.endsWith("`"))
                 return { __jsExpr: mcpEnvRefs(trimmed) };
@@ -30639,7 +30262,6 @@ window.__ModuleLoader__.load({
                 authToken: "",
                 timeout: "60000",
                 failOnStartup: false,
-                expandTemplates: false,
                 reconnectEnabled: true,
                 initialDelay: "500",
                 maxDelay: "30000",
@@ -30656,17 +30278,13 @@ window.__ModuleLoader__.load({
             form.url = server.url ?? "";
             form.timeout = String(server.toolCallTimeoutMs ?? 60000);
             form.failOnStartup = !!server.failOnStartupError;
-            form.expandTemplates = server.expandTemplates === true;
             form.reconnectEnabled = server.reconnect?.enabled !== false;
             form.initialDelay = String(server.reconnect?.initialDelayMs ?? 500);
             form.maxDelay = String(server.reconnect?.maxDelayMs ?? 30000);
             form.maxAttempts = String(server.reconnect?.maxAttempts ?? 10);
-            // 已有 OAuth 记录则默认选 OAuth；否则有 Authorization 头选「Bearer 令牌」（令牌本身不回显）。
-            if (form.transport === "streamable-http") {
-                if (server.oauth !== undefined)
-                    form.authMode = "oauth";
-                else if (Array.isArray(server.headerKeys) && server.headerKeys.includes("Authorization"))
-                    form.authMode = "bearer";
+            // 已经有 Authorization 头就默认选中「Bearer 令牌」；令牌本身不回显（只显示在请求头里）。
+            if (form.transport === "streamable-http" && Array.isArray(server.headerKeys) && server.headerKeys.includes("Authorization")) {
+                form.authMode = "bearer";
             }
             return form;
         }
@@ -30681,7 +30299,6 @@ window.__ModuleLoader__.load({
                 serverName: String(form.serverName ?? "").trim(),
                 toolCallTimeoutMs: mcpNumber(form.timeout, 60000),
                 failOnStartupError: !!form.failOnStartup,
-                ...(form.expandTemplates ? { expandTemplates: true } : {}),
                 reconnect
             };
             if (form.transport === "streamable-http") {
@@ -30695,66 +30312,26 @@ window.__ModuleLoader__.load({
                 env[key] = null;
             return { ...common, transport: "stdio", command: mcpWireScalar(String(form.command ?? "").trim()), args: mcpParseScalarLines(form.argsText), env, cwd: mcpWireScalar(String(form.cwd ?? "").trim()) };
         }
-        function formatExpiryShort(expiresAt) {
-            if (typeof expiresAt !== "number" || !Number.isFinite(expiresAt))
-                return "";
-            try {
-                return new Date(expiresAt).toLocaleString();
-            }
-            catch {
-                return "";
-            }
-        }
-        function McpFormDialog({ t, initial, onSave, onOAuthFlow, onOAuthRefresh, onOAuthDisconnect, onCancel, busy, error }) {
-            const initialIdentity = (initial?.entryId ?? "") + "\u0000" + (initial?.serverName ?? "");
-            const initOAuthState = (src) => ({
-                busy: false,
-                authed: src !== null && src !== undefined && (src.oauth?.connected === true || (src.headerKeys ?? []).includes("Authorization")),
-                needsReauth: src?.oauth?.needsReauth === true,
-                expired: src?.oauth?.expired === true,
-                expiresAt: typeof src?.oauth?.expiresAt === "number" ? src.oauth.expiresAt : null,
-                canRefresh: src?.oauth?.canRefresh === true,
-                refreshError: typeof src?.oauth?.refreshError === "string" ? src.oauth.refreshError : "",
-                notice: null
-            });
-            // 追踪落盘后的服务器标识：新建并当场点 OAuth 登录/重试时不会误当成新建重复名。
-            const [savedTarget, setSavedTarget] = react.useState(() => (initial !== null && initial !== undefined ? { serverName: initial.serverName, entryId: initial.entryId } : null));
-            const [oauthState, setOauthState] = react.useState(() => initOAuthState(initial));
-            useEscapeClose(onCancel, !busy && !oauthState.busy);
-            const editing = savedTarget !== null;
-            const [form, setForm] = react.useState(() => initial !== null && initial !== undefined ? formFromServer(initial) : defaultMcpForm());
+        function McpFormDialog({ t, initial, onSave, onCancel, busy, error }) {
+            // Issue #82：Esc 关弹窗（点遮罩由 closeOnBackdrop 处理）。
+            useEscapeClose(onCancel);
+            const editing = initial !== null && initial !== undefined;
+            const [form, setForm] = react.useState(() => editing ? formFromServer(initial) : defaultMcpForm());
             const [deletedEnv, setDeletedEnv] = react.useState(() => new Set());
             const [deletedHeaders, setDeletedHeaders] = react.useState(() => new Set());
             const [advancedOpen, setAdvancedOpen] = react.useState(false);
-            const [expandTouched, setExpandTouched] = react.useState(false);
-            react.useEffect(() => {
-                setSavedTarget(initial !== null && initial !== undefined ? { serverName: initial.serverName, entryId: initial.entryId } : null);
-                setOauthState(initOAuthState(initial));
-                setForm(initial !== null && initial !== undefined ? formFromServer(initial) : defaultMcpForm());
-                setDeletedEnv(new Set());
-                setDeletedHeaders(new Set());
-                setAdvancedOpen(false);
-                setExpandTouched(false);
-            }, [initialIdentity]);
-            const set = (patch) => {
-                setForm((prev) => {
-                    const next = { ...prev, ...patch };
-                    if (!expandTouched && !("expandTemplates" in patch)) {
-                        const hasCred = [patch.url, patch.headersText, patch.authToken, patch.command, patch.argsText, patch.envText, patch.cwd]
-                            .some((v) => typeof v === "string" && MCP_CRED_REF_TEST_RE.test(v));
-                        if (hasCred)
-                            next.expandTemplates = true;
-                    }
-                    return next;
-                });
-            };
+            const set = (patch) => setForm((prev) => ({ ...prev, ...patch }));
             // 名称规则最终由宿主边界校验，撞上只会得到一句泛化错误；
             // 这里提前拦截并把规则写在字段下面，别让用户对着天书猜。
             const trimmedName = String(form.serverName ?? "").trim();
             const nameIssue = trimmedName === "" ? t("nameRequired") : MCP_NAME_RE.test(trimmedName) ? null : t("nameHint");
-            const envKeys = editing && Array.isArray(initial?.envKeys) ? initial.envKeys.filter((key) => !deletedEnv.has(key)) : [];
-            const headerKeys = editing && Array.isArray(initial?.headerKeys) ? initial.headerKeys.filter((key) => !deletedHeaders.has(key)) : [];
-            const buildFormInput = () => {
+            const envKeys = editing && Array.isArray(initial.envKeys) ? initial.envKeys.filter((key) => !deletedEnv.has(key)) : [];
+            const headerKeys = editing && Array.isArray(initial.headerKeys) ? initial.headerKeys.filter((key) => !deletedHeaders.has(key)) : [];
+            const submit = () => {
+                if (nameIssue !== null)
+                    return;
+                // 「Bearer 令牌」不是独立字段：保存时并成一行 Authorization=Bearer …（支持 ${ENV}），
+                // 与手写请求头走同一条落盘路径，避免两套真相。
                 let toSave = form;
                 const token = String(form.authToken ?? "").trim();
                 if (form.transport === "streamable-http" && form.authMode === "bearer" && token !== "") {
@@ -30763,97 +30340,7 @@ window.__ModuleLoader__.load({
                         .filter((line) => line.trim() !== "" && !/^\s*Authorization\s*[=:]/i.test(line));
                     toSave = { ...form, headersText: [...kept, "Authorization=Bearer " + token].join("\n") };
                 }
-                return buildMcpInput(toSave, deletedEnv, deletedHeaders);
-            };
-            const submit = () => {
-                if (nameIssue !== null)
-                    return;
-                onSave(buildFormInput(), savedTarget?.serverName, savedTarget?.entryId);
-            };
-            const startDialogOAuth = async (closeOnDone) => {
-                if (nameIssue !== null || oauthState.busy || busy)
-                    return;
-                if (String(form.url ?? "").trim() === "") {
-                    setOauthState((prev) => ({ ...prev, notice: { ok: false, text: t("oauthNeedUrl") } }));
-                    return;
-                }
-                setOauthState((prev) => ({ ...prev, busy: true, notice: { ok: true, text: t("oauthStatusPending") } }));
-                try {
-                    const res = await onOAuthFlow(buildFormInput(), savedTarget?.serverName, savedTarget?.entryId, closeOnDone, (savedInfo) => {
-                        if (savedInfo !== undefined && savedInfo !== null)
-                            setSavedTarget(savedInfo);
-                    });
-                    if (res?.saved !== undefined)
-                        setSavedTarget(res.saved);
-                    if (!closeOnDone) {
-                        setOauthState((prev) => ({
-                            ...prev,
-                            busy: false,
-                            authed: true,
-                            needsReauth: false,
-                            expired: false,
-                            expiresAt: typeof res?.expiresAt === "number" ? res.expiresAt : prev.expiresAt,
-                            refreshError: "",
-                            notice: { ok: true, text: t("oauthDone") }
-                        }));
-                    }
-                }
-                catch (err) {
-                    setOauthState((prev) => ({ ...prev, busy: false, notice: { ok: false, text: String(err?.message ?? err) } }));
-                }
-            };
-            const refreshDialogOAuth = async () => {
-                if (savedTarget === null || oauthState.busy || busy)
-                    return;
-                setOauthState((prev) => ({ ...prev, busy: true, notice: null }));
-                try {
-                    const res = await onOAuthRefresh(savedTarget.serverName);
-                    if (res?.ok) {
-                        setOauthState((prev) => ({
-                            ...prev,
-                            busy: false,
-                            authed: true,
-                            needsReauth: false,
-                            expired: false,
-                            expiresAt: typeof res.expiresAt === "number" ? res.expiresAt : prev.expiresAt,
-                            refreshError: "",
-                            notice: { ok: true, text: t("oauthRefreshOk") }
-                        }));
-                    }
-                    else {
-                        setOauthState((prev) => ({
-                            ...prev,
-                            busy: false,
-                            needsReauth: res?.needsReauth === true ? true : prev.needsReauth,
-                            notice: { ok: false, text: t("oauthRefreshFailed") + String(res?.error ?? "") }
-                        }));
-                    }
-                }
-                catch (err) {
-                    setOauthState((prev) => ({ ...prev, busy: false, notice: { ok: false, text: t("oauthRefreshFailed") + String(err?.message ?? err) } }));
-                }
-            };
-            const disconnectDialogOAuth = async () => {
-                if (savedTarget === null || oauthState.busy || busy)
-                    return;
-                setOauthState((prev) => ({ ...prev, busy: true, notice: null }));
-                try {
-                    await onOAuthDisconnect(savedTarget.serverName);
-                    setOauthState((prev) => ({
-                        ...prev,
-                        busy: false,
-                        authed: false,
-                        needsReauth: false,
-                        expired: false,
-                        expiresAt: null,
-                        canRefresh: false,
-                        refreshError: "",
-                        notice: { ok: true, text: t("oauthDisconnected") }
-                    }));
-                }
-                catch (err) {
-                    setOauthState((prev) => ({ ...prev, busy: false, notice: { ok: false, text: String(err?.message ?? err) } }));
-                }
+                onSave(buildMcpInput(toSave, deletedEnv, deletedHeaders), editing ? initial.serverName : undefined, editing ? initial.entryId : undefined);
             };
             const label = (text) => (0, react_jsx_runtime.jsx)("span", { className: m.label, children: text });
             const field = (text, node, wide, hint = null) => (0, react_jsx_runtime.jsxs)("label", {
@@ -30946,49 +30433,6 @@ window.__ModuleLoader__.load({
                             ]
                         }),
                         form.authMode === "bearer" ? textInput(form.authToken, (value) => set({ authToken: value }), t("phAuthToken")) : null,
-                        form.authMode === "oauth" ? (0, react_jsx_runtime.jsxs)("div", {
-                            className: m.oauthInline,
-                            children: [
-                                oauthState.authed || oauthState.needsReauth || oauthState.expired ? (0, react_jsx_runtime.jsx)("span", {
-                                    className: m.hint,
-                                    "data-error": oauthState.needsReauth || oauthState.expired ? "true" : void 0,
-                                    children: (oauthState.needsReauth ? t("oauthStatusNeedsReauth") : oauthState.expired ? t("oauthStatusExpired") : t("oauthStatusReady"))
-                                        + (oauthState.expiresAt !== null ? t("oauthStatusExpiresAt") + formatExpiryShort(oauthState.expiresAt) : "")
-                                        + (oauthState.refreshError !== "" ? " — " + oauthState.refreshError : "")
-                                }) : null,
-                                editing ? (0, react_jsx_runtime.jsxs)("div", {
-                                    className: m.oauthActions,
-                                    children: [
-                                        (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: m.actionBtn,
-                                            disabled: oauthState.busy || busy || nameIssue !== null,
-                                            onClick: () => startDialogOAuth(false),
-                                            children: oauthState.busy ? t("oauthWorking") : (oauthState.authed || oauthState.needsReauth || oauthState.expired ? t("oauthReauthNow") : t("oauthAuthNow"))
-                                        }),
-                                        oauthState.canRefresh ? (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: m.actionBtn,
-                                            disabled: oauthState.busy || busy,
-                                            onClick: refreshDialogOAuth,
-                                            children: t("oauthRefreshNow")
-                                        }) : null,
-                                        oauthState.authed || oauthState.needsReauth ? (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: m.dangerBtn,
-                                            disabled: oauthState.busy || busy,
-                                            onClick: disconnectDialogOAuth,
-                                            children: t("oauthDisconnect")
-                                        }) : null
-                                    ]
-                                }) : null,
-                                oauthState.notice !== null ? (0, react_jsx_runtime.jsx)("div", {
-                                    className: m.result,
-                                    "data-ok": oauthState.notice.ok ? "true" : "false",
-                                    children: oauthState.notice.text
-                                }) : null
-                            ]
-                        }) : null,
                         (0, react_jsx_runtime.jsx)("span", {
                             className: m.hint,
                             children: form.authMode === "bearer" ? t("authBearerHint") : form.authMode === "oauth" ? t("authOauthHint") : t("authNoneHint")
@@ -31019,20 +30463,6 @@ window.__ModuleLoader__.load({
                         t("fieldFailOnStartup")
                     ]
                 }), false));
-                fields.push(field(t("fieldExpandTemplates"), (0, react_jsx_runtime.jsxs)("label", {
-                    className: m.checkRow,
-                    children: [
-                        (0, react_jsx_runtime.jsx)("input", {
-                            type: "checkbox",
-                            checked: !!form.expandTemplates,
-                            onChange: (event) => {
-                                setExpandTouched(true);
-                                set({ expandTemplates: event.target.checked });
-                            }
-                        }),
-                        t("fieldExpandTemplates")
-                    ]
-                }), true, { text: t("hintExpandTemplates") }));
                 fields.push(field(t("fieldReconnect"), (0, react_jsx_runtime.jsxs)("label", {
                     className: m.checkRow,
                     children: [
@@ -31049,12 +30479,11 @@ window.__ModuleLoader__.load({
                 fields.push(field(t("fieldMaxDelay"), textInput(form.maxDelay, (value) => set({ maxDelay: value }), "30000"), false));
                 fields.push(field(t("fieldMaxAttempts"), textInput(form.maxAttempts, (value) => set({ maxAttempts: value }), "10"), false));
             }
-            const shouldSaveAndOAuth = form.transport === "streamable-http" && form.authMode === "oauth" && (!oauthState.authed || oauthState.needsReauth || oauthState.expired);
             return (0, react_jsx_runtime.jsx)("div", {
                 className: c.scopeOverlay,
                 role: "dialog",
                 "aria-modal": "true",
-                onClick: closeOnBackdrop(onCancel, busy || oauthState.busy),
+                onClick: closeOnBackdrop(onCancel, busy),
                 children: (0, react_jsx_runtime.jsxs)("div", {
                     className: c.scopeBox,
                     children: [
@@ -31074,23 +30503,16 @@ window.__ModuleLoader__.load({
                                 (0, react_jsx_runtime.jsx)("button", {
                                     type: "button",
                                     className: c.scopeAction + " " + c.scopeCancel,
-                                    disabled: busy || oauthState.busy,
+                                    disabled: busy,
                                     onClick: onCancel,
                                     children: t("cancel")
                                 }),
-                                shouldSaveAndOAuth ? (0, react_jsx_runtime.jsx)("button", {
-                                    type: "button",
-                                    className: c.scopeAction + " " + c.scopeCancel,
-                                    disabled: busy || oauthState.busy || nameIssue !== null,
-                                    onClick: submit,
-                                    children: t("saveOnly")
-                                }) : null,
                                 (0, react_jsx_runtime.jsx)("button", {
                                     type: "button",
                                     className: c.scopeAction + " " + c.scopeConfirm,
-                                    disabled: busy || oauthState.busy || nameIssue !== null,
-                                    onClick: shouldSaveAndOAuth ? () => startDialogOAuth(true) : submit,
-                                    children: oauthState.busy ? t("oauthWorking") : (shouldSaveAndOAuth ? t("saveAndOAuth") : t("save"))
+                                    disabled: busy || nameIssue !== null,
+                                    onClick: submit,
+                                    children: t("save")
                                 })
                             ]
                         })
@@ -31098,32 +30520,7 @@ window.__ModuleLoader__.load({
                 })
             });
         }
-        function McpSection({ t, listMcp, saveMcp, removeMcp, setEnabledMcp, testMcp, reloadMcp, oauthStart, oauthPoll, oauthRefresh, oauthDisconnect, listMcpTools, getToolFilter, setToolFilter, listMcpGroups, saveMcpGroup, deleteMcpGroup, listWorkspaces, currentSessionId, subscribeSession, useSessions, evacuateForeign, readRawMcp, writeRawMcp }) {
-            const selectMainSession = (state) => {
-                const rows = state !== null && typeof state === "object" ? state.byId : undefined;
-                if (rows === null || typeof rows !== "object")
-                    return undefined;
-                for (const id of Object.keys(rows)) {
-                    const row = rows[id];
-                    if (((row && row.retainedBy && row.retainedBy.mainView) || 0) > 0) {
-                        const cwd = row?.header?.cwd ?? row?.cwd ?? row?.workspace;
-                        return { id, cwd: typeof cwd === "string" && cwd !== "" ? cwd : undefined };
-                    }
-                }
-                return undefined;
-            };
-            const useHostSessions = typeof useSessions === "function";
-            const hostSession = useHostSessions ? useSessions(selectMainSession) : undefined;
-            const [fallbackSessionId, setFallbackSessionId] = react.useState(() => (typeof currentSessionId === "function" ? currentSessionId() : undefined));
-            react.useEffect(() => {
-                if (useHostSessions || typeof subscribeSession !== "function" || typeof currentSessionId !== "function")
-                    return undefined;
-                const sync = () => setFallbackSessionId(currentSessionId());
-                sync();
-                return subscribeSession(sync);
-            }, [useHostSessions]);
-            const activeSessionId = useHostSessions ? hostSession?.id : fallbackSessionId;
-            const activeSessionCwd = useHostSessions ? hostSession?.cwd : undefined;
+        function McpSection({ t, listMcp, saveMcp, removeMcp, setEnabledMcp, testMcp, reloadMcp, checkUpdateRemote, oauthStart, oauthPoll, oauthDisconnect, listMcpTools, getToolFilter, setToolFilter, evacuateForeign, readRawMcp, writeRawMcp }) {
             const [loadState, setLoadState] = react.useState({ kind: "loading" });
             const [data, setData] = react.useState(null);
             const [request, setRequest] = react.useState(0);
@@ -31131,24 +30528,18 @@ window.__ModuleLoader__.load({
             const [dialogBusy, setDialogBusy] = react.useState(false);
             // Issue #82：MCP 表单弹窗按 Esc 关闭（保存中不关）。
             useEscapeClose(() => setEditing(null), editing !== null && dialogBusy !== true);
+            const [updateBanner, setUpdateBanner] = react.useState(null);
             const [dialogError, setDialogError] = react.useState(null);
             const [confirming, setConfirming] = react.useState(null);
             const [testing, setTesting] = react.useState(null);
             const [testResult, setTestResult] = react.useState(null);
             const [docOpen, setDocOpen] = react.useState(false);
+            // MCP OAuth 登录（Issue #45）：一次只跑一条流程，轮询到 done/failed 为止。
+            const [oauthBusy, setOauthBusy] = react.useState(null);
             const [oauthNotice, setOauthNotice] = react.useState(null);
-            // MCP 服务器分组（#55：存在 mcp-groups.json，不动 cordis.patch.yml）
-            const [mcpGroups, setMcpGroups] = react.useState([]);
-            const [mcpGroupFilter, setMcpGroupFilter] = react.useState("all");
-            const [mcpGroupDialog, setMcpGroupDialog] = react.useState(null);
-            useEscapeClose(() => setMcpGroupDialog(null), mcpGroupDialog !== null && mcpGroupDialog.busy !== true);
-            const [groupToggleBusy, setGroupToggleBusy] = react.useState(false);
-            const [mcpWorkspaces, setMcpWorkspaces] = react.useState([]);
-            // 单工具禁用与分层作用域（Issue #44 / #55 / #92）
+            // 单工具禁用（Issue #44）：展开哪一台、它的工具清单、勾掉的集合与忙碌态。
             const [toolsOpen, setToolsOpen] = react.useState(null);
             const [toolsPanel, setToolsPanel] = react.useState(null);
-            const [toolDenyList, setToolDenyList] = react.useState([]);
-            const [toolPolicy, setToolPolicy] = react.useState({ deny: [], workspaces: {}, roles: { subagentAllow: [], subagentDeny: [] }, sessionOverrides: {} });
             // MCP 服务器搜索：按名字 / 地址 / 命令与参数 / 传输方式 / 头名 / 环境变量名过滤卡片。
             const [mcpFilter, setMcpFilter] = react.useState("");
             const [toolsBusy, setToolsBusy] = react.useState(false);
@@ -31174,69 +30565,31 @@ window.__ModuleLoader__.load({
                         return;
                     setLoadState({ kind: "error", message: String(error?.message ?? error) });
                 });
-                if (typeof getToolFilter === "function") {
-                    Promise.resolve().then(() => getToolFilter()).then((filter) => {
-                        if (cancelled)
-                            return;
-                        setToolDenyList(Array.isArray(filter?.deny) ? filter.deny : []);
-                        setToolPolicy({
-                            deny: Array.isArray(filter?.deny) ? filter.deny : [],
-                            workspaces: filter?.workspaces && typeof filter.workspaces === "object" ? filter.workspaces : {},
-                            roles: {
-                                subagentAllow: Array.isArray(filter?.roles?.subagentAllow) ? filter.roles.subagentAllow : [],
-                                subagentDeny: Array.isArray(filter?.roles?.subagentDeny) ? filter.roles.subagentDeny : []
-                            },
-                            sessionOverrides: filter?.sessionOverrides && typeof filter.sessionOverrides === "object" ? filter.sessionOverrides : {}
-                        });
-                    }).catch(() => { });
-                }
-                if (typeof listMcpGroups === "function") {
-                    Promise.resolve().then(() => listMcpGroups()).then((res) => {
-                        if (cancelled)
-                            return;
-                        setMcpGroups(Array.isArray(res?.groups) ? res.groups : []);
-                    }).catch(() => { });
-                }
-                if (typeof listWorkspaces === "function") {
-                    Promise.resolve().then(() => listWorkspaces()).then((wsRes) => {
-                        if (cancelled)
-                            return;
-                        setMcpWorkspaces(Array.isArray(wsRes?.workspaces) ? wsRes.workspaces : []);
-                    }).catch(() => { });
-                }
                 return () => { cancelled = true; };
-            }, [listMcp, getToolFilter, listMcpGroups, listWorkspaces, request]);
+            }, [listMcp, request]);
             react.useEffect(() => {
                 if (confirming === null)
                     return;
                 const timer = setTimeout(() => setConfirming(null), 3000);
                 return () => clearTimeout(timer);
             }, [confirming]);
+            react.useEffect(() => {
+                let current = true;
+                Promise.resolve().then(() => checkUpdateRemote()).then((snapshot) => {
+                    if (!current)
+                        return;
+                    const currentV = snapshot !== null && typeof snapshot === "object" && typeof snapshot.current === "string" ? snapshot.current : "";
+                    const latest = snapshot !== null && typeof snapshot === "object" && typeof snapshot.latest === "string" ? snapshot.latest : null;
+                    if (latest !== null && snapshot.updateAvailable === true)
+                        setUpdateBanner(t("checkUpdateAvailable") + latest + t("checkUpdateCurrent") + currentV + t("checkUpdateHint"));
+                }, () => { });
+                return () => { current = false; };
+            }, [checkUpdateRemote, t]);
             const servers = data?.servers ?? [];
             const patch = data?.patch ?? {};
-            // 分组筛选（#55）：先按选中分组过滤，再叠加关键词搜索。
-            const groupedMcpNames = new Set();
-            for (const grp of mcpGroups) {
-                for (const sName of Array.isArray(grp.servers) ? grp.servers : [])
-                    groupedMcpNames.add(sName);
-            }
-            const activeMcpGroup = mcpGroupFilter !== "all" && mcpGroupFilter !== ""
-                ? mcpGroups.find((grp) => grp.id === mcpGroupFilter)
-                : undefined;
-            react.useEffect(() => {
-                if (mcpGroupFilter !== "all" && mcpGroupFilter !== "" && activeMcpGroup === undefined) {
-                    setMcpGroupFilter("all");
-                }
-            }, [mcpGroupFilter, activeMcpGroup]);
-            const groupScopedServers = activeMcpGroup !== undefined
-                ? servers.filter((server) => Array.isArray(activeMcpGroup.servers) && activeMcpGroup.servers.includes(server.serverName))
-                : mcpGroupFilter === ""
-                    ? servers.filter((server) => !groupedMcpNames.has(server.serverName))
-                    : servers;
-            const ungroupedMcpCount = servers.reduce((sum, server) => sum + (groupedMcpNames.has(server.serverName) ? 0 : 1), 0);
             // 服务器搜索：任意一个可见字段命中即保留。
             const mcpQuery = mcpFilter.trim().toLocaleLowerCase();
-            const filteredServers = mcpQuery === "" ? groupScopedServers : groupScopedServers.filter((server) => {
+            const filteredServers = mcpQuery === "" ? servers : servers.filter((server) => {
                 const fields = [server.serverName, server.transport, server.url, server.command, server.cwd]
                     .concat(Array.isArray(server.args) ? server.args : [])
                     .concat(Array.isArray(server.headerKeys) ? server.headerKeys : [])
@@ -31276,19 +30629,18 @@ window.__ModuleLoader__.load({
                 });
             };
             const stateLabel = (server) => {
+                if (!server.enabled)
+                    return t !== null ? "stateStopped" : "";
                 const phase = server.fiberPhase;
-                const key = !server.enabled
-                    ? "stateStopped"
-                    : phase === "active"
-                        ? "stateActive"
-                        : phase === "loading" || phase === "unloading"
-                            ? "stateLoading"
-                            : phase === "failed"
-                                ? "stateFailed"
-                                : phase === "pending"
-                                    ? "statePending"
-                                    : "stateUnknown";
-                return t !== null ? t(key) : "";
+                if (phase === "active")
+                    return "stateActive";
+                if (phase === "loading" || phase === "unloading")
+                    return "stateLoading";
+                if (phase === "failed")
+                    return "stateFailed";
+                if (phase === "pending")
+                    return "statePending";
+                return "stateUnknown";
             };
             const applySave = async (input, previousServerName, previousEntryId) => {
                 setDialogBusy(true);
@@ -31407,152 +30759,63 @@ window.__ModuleLoader__.load({
                     setTesting(null);
                 }
             };
-            // 在 Add/Edit 弹窗内部直接完成保存 + OAuth 授权流程（#80 & 用户反馈：不在首页堆积登录按钮）。
-            const runOAuthFlowInDialog = async (input, previousServerName, previousEntryId, closeOnDone, onSaved) => {
-                const savedRes = await saveMcp(input, previousServerName, previousEntryId);
-                const savedName = savedRes?.server?.serverName ?? input.serverName;
-                const savedEntryId = savedRes?.server?.entryId ?? previousEntryId;
-                const savedInfo = { serverName: savedName, entryId: savedEntryId };
-                if (typeof onSaved === "function")
-                    onSaved(savedInfo);
-                const start = await oauthStart({ serverName: savedName });
+            // 点「OAuth 登录」：起流程 → 系统浏览器打开授权页 → 每 1.5s 轮询一次。
+            // 授权页由外部浏览器承载，回调落在宿主进程监听的 127.0.0.1 端口上，因此这里
+            // 只需要等轮询结果，不依赖任何外部回调服务。
+            const applyOAuth = async (server) => {
+                if (!guardCard(server))
+                    return;
+                setOauthBusy(server.serverName);
+                setOauthNotice(null);
                 try {
-                    window.open(start.authUrl, "_blank", "noopener,noreferrer");
+                    const start = await oauthStart({ serverName: server.serverName });
+                    try {
+                        window.open(start.authUrl, "_blank", "noopener,noreferrer");
+                    }
+                    catch {
+                        // 弹窗被拦时把授权地址直接给用户。
+                        setOauthNotice({ serverName: server.serverName, ok: true, text: start.authUrl });
+                    }
+                    for (let attempt = 0; attempt < 240; attempt += 1) {
+                        await new Promise((resolve) => setTimeout(resolve, 1500));
+                        const poll = await oauthPoll({ flowId: start.flowId });
+                        if (poll.status === "pending")
+                            continue;
+                        if (poll.status === "failed")
+                            throw new Error(String(poll.error ?? t("oauthFailed")));
+                        setOauthNotice({ serverName: server.serverName, ok: true, text: t("oauthDone") });
+                        setData(await reloadMcp());
+                        return;
+                    }
+                    throw new Error(t("oauthTimeout"));
                 }
-                catch {
-                    // 弹窗拦截时不阻断，仍等待本地 loopback 回调
-                }
-                for (let attempt = 0; attempt < 240; attempt += 1) {
-                    await new Promise((resolve) => setTimeout(resolve, 1500));
-                    const poll = await oauthPoll({ flowId: start.flowId });
-                    if (poll.status === "pending")
-                        continue;
-                    if (poll.status === "failed")
-                        throw new Error(String(poll.error ?? t("oauthFailed")));
-                    setOauthNotice({ serverName: savedName, ok: true, text: t("oauthDone") });
-                    setData(await reloadMcp());
-                    if (closeOnDone)
-                        setEditing(null);
-                    return { saved: savedInfo, expiresAt: poll.expiresAt ?? null };
-                }
-                throw new Error(t("oauthTimeout"));
-            };
-            const applyOAuthRefreshInDialog = async (serverName) => {
-                const res = typeof oauthRefresh === "function" ? await oauthRefresh({ serverName }) : { ok: false, error: "unsupported" };
-                if (res?.ok)
-                    setData(await reloadMcp());
-                return res;
-            };
-            const applyOAuthDisconnectInDialog = async (serverName) => {
-                await oauthDisconnect({ serverName });
-                setData(await reloadMcp());
-            };
-            const applyMcpGroupBulkToggle = async (group) => {
-                if (group === undefined || groupToggleBusy)
-                    return;
-                const members = servers.filter((srv) => Array.isArray(group.servers) && group.servers.includes(srv.serverName) && srv.disabledExpr !== true);
-                if (members.length === 0)
-                    return;
-                const targetEnabled = !members.every((srv) => srv.enabled === true);
-                const pending = members.filter((srv) => srv.enabled !== targetEnabled);
-                if (pending.length === 0)
-                    return;
-                setGroupToggleBusy(true);
-                let done = 0;
-                try {
-                    await Promise.all(pending.map(async (srv) => {
-                        await setEnabledMcp(srv.serverName, targetEnabled, srv.entryId);
-                        done += 1;
-                    }));
-                    setData(await reloadMcp());
-                    setOauthNotice({ serverName: members[0].serverName, ok: true, text: t("groupBulkResult").replace("{done}", String(done)) });
+                catch (error) {
+                    setOauthNotice({ serverName: server.serverName, ok: false, text: String(error?.message ?? error) });
                 }
                 finally {
-                    setGroupToggleBusy(false);
+                    setOauthBusy(null);
                 }
             };
-            const applyMcpGroupSave = async () => {
-                const dlg = mcpGroupDialog;
-                if (dlg === null || dlg.busy || typeof saveMcpGroup !== "function")
+            const applyOAuthDisconnect = async (server) => {
+                if (!guardCard(server))
                     return;
-                const trimmed = String(dlg.name ?? "").trim();
-                if (trimmed === "") {
-                    setMcpGroupDialog({ ...dlg, error: t("groupNameRequired") });
-                    return;
-                }
-                setMcpGroupDialog({ ...dlg, busy: true, error: null });
+                setOauthBusy(server.serverName);
+                setOauthNotice(null);
                 try {
-                    const res = await saveMcpGroup({ id: dlg.id ?? undefined, name: trimmed, servers: [...dlg.servers] });
-                    const groups = Array.isArray(res?.groups) ? res.groups : [];
-                    setMcpGroups(groups);
-                    const created = groups.find((g) => g.id === dlg.id) ?? groups.find((g) => g.name === trimmed);
-                    if (created !== undefined)
-                        setMcpGroupFilter(created.id);
-                    setMcpGroupDialog(null);
+                    await oauthDisconnect({ serverName: server.serverName });
+                    setOauthNotice({ serverName: server.serverName, ok: true, text: t("oauthDisconnected") });
+                    setData(await reloadMcp());
                 }
-                catch (err) {
-                    setMcpGroupDialog({ ...dlg, busy: false, error: cleanMcpError(err) });
+                catch (error) {
+                    setOauthNotice({ serverName: server.serverName, ok: false, text: String(error?.message ?? error) });
                 }
-            };
-            const applyMcpGroupDelete = async () => {
-                const dlg = mcpGroupDialog;
-                if (dlg === null || dlg.busy || dlg.id === null || typeof deleteMcpGroup !== "function")
-                    return;
-                setMcpGroupDialog({ ...dlg, busy: true, error: null });
-                try {
-                    const res = await deleteMcpGroup({ id: dlg.id });
-                    setMcpGroups(Array.isArray(res?.groups) ? res.groups : []);
-                    if (mcpGroupFilter === dlg.id)
-                        setMcpGroupFilter("all");
-                    setMcpGroupDialog(null);
-                }
-                catch (err) {
-                    setMcpGroupDialog({ ...dlg, busy: false, error: cleanMcpError(err) });
+                finally {
+                    setOauthBusy(null);
                 }
             };
-            // 单工具禁用 + 分层作用域覆盖（#44 / #55）：global / workspace / session / subagent。
-            const workspaceChoices = (() => {
-                const seen = new Set();
-                const out = [];
-                if (typeof activeSessionCwd === "string" && activeSessionCwd !== "") {
-                    seen.add(activeSessionCwd);
-                    out.push({ path: activeSessionCwd, label: activeSessionCwd });
-                }
-                for (const ws of mcpWorkspaces) {
-                    if (ws && typeof ws.path === "string" && ws.path !== "" && !seen.has(ws.path)) {
-                        seen.add(ws.path);
-                        out.push({ path: ws.path, label: ws.label || ws.path });
-                    }
-                }
-                for (const wsKey of Object.keys(toolPolicy?.workspaces ?? {})) {
-                    if (wsKey !== "" && !seen.has(wsKey)) {
-                        seen.add(wsKey);
-                        out.push({ path: wsKey, label: wsKey });
-                    }
-                }
-                return out;
-            })();
-            const computeToolDisabledSet = (panel, scopeKind, scopeWs) => {
-                const rows = panel?.tools ?? [];
-                const globalDeny = panel.globalDeny ?? new Set();
-                if (scopeKind === "global") {
-                    return new Set(rows.filter((tool) => globalDeny.has(tool.name) || (Array.isArray(panel.rawDisabled) && panel.rawDisabled.includes(tool.name))).map((tool) => tool.name));
-                }
-                if (scopeKind === "workspace") {
-                    const wsDeny = new Set(panel.policy?.workspaces?.[scopeWs] ?? []);
-                    return new Set(rows.filter((tool) => wsDeny.has(tool.name)).map((tool) => tool.name));
-                }
-                if (scopeKind === "session") {
-                    const ov = activeSessionId !== undefined ? panel.policy?.sessionOverrides?.[activeSessionId] : undefined;
-                    const ovDeny = new Set(ov?.deny ?? []);
-                    const ovAllow = new Set(ov?.allow ?? []);
-                    const wsDeny = new Set(activeSessionCwd !== undefined ? (panel.policy?.workspaces?.[activeSessionCwd] ?? []) : []);
-                    return new Set(rows.filter((tool) => (globalDeny.has(tool.name) || wsDeny.has(tool.name) || ovDeny.has(tool.name)) && !ovAllow.has(tool.name)).map((tool) => tool.name));
-                }
-                const subAllow = new Set(panel.policy?.roles?.subagentAllow ?? []);
-                const subDeny = new Set(panel.policy?.roles?.subagentDeny ?? []);
-                return new Set(rows.filter((tool) => (globalDeny.has(tool.name) && !subAllow.has(tool.name)) || subDeny.has(tool.name)).map((tool) => tool.name));
-            };
+            // 单工具禁用：读「这一台的工具」+「全局禁用列表」，勾选后写回全局列表。
+            // 宿主的 restrict() 只接受整份 deny，而面板按 agent 施加同一份列表，所以这一台的
+            // 勾选要合并进同一份 deny，其它服务器的条目保持不动。
             const openTools = async (server) => {
                 if (!guardCard(server))
                     return;
@@ -31566,59 +30829,19 @@ window.__ModuleLoader__.load({
                 try {
                     const [tools, filter] = await Promise.all([listMcpTools({ serverName: server.serverName }), getToolFilter()]);
                     const deny = new Set(Array.isArray(filter?.deny) ? filter.deny : []);
-                    const policyObj = {
-                        deny: [...deny],
-                        workspaces: filter?.workspaces && typeof filter.workspaces === "object" ? filter.workspaces : {},
-                        roles: {
-                            subagentAllow: Array.isArray(filter?.roles?.subagentAllow) ? filter.roles.subagentAllow : [],
-                            subagentDeny: Array.isArray(filter?.roles?.subagentDeny) ? filter.roles.subagentDeny : []
-                        },
-                        sessionOverrides: filter?.sessionOverrides && typeof filter.sessionOverrides === "object" ? filter.sessionOverrides : {}
-                    };
                     const rows = Array.isArray(tools?.tools) ? tools.tools : [];
-                    const rawDisabled = Array.isArray(tools?.disabled) ? tools.disabled : [];
-                    const defaultWs = workspaceChoices[0]?.path ?? "";
-                    const initialPanel = {
+                    setToolsPanel({
                         serverName: server.serverName,
                         loading: false,
                         connected: tools?.connected !== false,
                         tools: rows,
-                        rawDisabled,
                         globalDeny: deny,
-                        policy: policyObj,
-                        scopeKind: "global",
-                        scopeWs: defaultWs
-                    };
-                    setToolsPanel({
-                        ...initialPanel,
-                        disabled: new Set(rows.filter((tool) => rawDisabled.includes(tool.name)).map((tool) => tool.name))
+                        disabled: new Set(rows.filter((tool) => Array.isArray(tools.disabled) && tools.disabled.includes(tool.name)).map((tool) => tool.name))
                     });
                 }
                 catch (error) {
                     setToolsPanel({ serverName: server.serverName, loading: false, error: String(error?.message ?? error) });
                 }
-            };
-            const switchToolScope = (nextScope) => {
-                setToolsPanel((prev) => {
-                    if (prev === null || prev.loading || prev.error !== undefined)
-                        return prev;
-                    return {
-                        ...prev,
-                        scopeKind: nextScope,
-                        disabled: computeToolDisabledSet(prev, nextScope, prev.scopeWs)
-                    };
-                });
-            };
-            const switchToolWorkspace = (nextWs) => {
-                setToolsPanel((prev) => {
-                    if (prev === null || prev.loading || prev.error !== undefined)
-                        return prev;
-                    return {
-                        ...prev,
-                        scopeWs: nextWs,
-                        disabled: computeToolDisabledSet(prev, "workspace", nextWs)
-                    };
-                });
             };
             const toggleTool = (name) => {
                 setToolsPanel((prev) => {
@@ -31636,74 +30859,12 @@ window.__ModuleLoader__.load({
                 const panel = toolsPanel;
                 if (panel === null || panel.globalDeny === undefined)
                     return;
-                const scope = panel.scopeKind ?? "global";
-                if (scope === "workspace" && !panel.scopeWs)
-                    return;
-                if (scope === "session" && !activeSessionId)
-                    return;
                 setToolsBusy(true);
                 try {
                     const mine = new Set((panel.tools ?? []).map((tool) => tool.name));
-                    let result;
-                    if (scope === "global") {
-                        const deny = [...panel.globalDeny].filter((name) => !mine.has(name)).concat([...panel.disabled]).sort();
-                        result = await setToolFilter({ deny });
-                        setToolDenyList(deny);
-                        setOauthNotice({ serverName: panel.serverName, ok: true, text: t("toolsSaved").replace("{count}", String(deny.length)).replace("{applied}", String(result?.applied ?? 0)) });
-                    }
-                    else if (scope === "workspace") {
-                        const existingWs = panel.policy?.workspaces?.[panel.scopeWs] ?? [];
-                        const deny = existingWs.filter((name) => !mine.has(name)).concat([...panel.disabled]).sort();
-                        result = await setToolFilter({ scopeKind: "workspace", scopeKey: panel.scopeWs, deny });
-                        setOauthNotice({ serverName: panel.serverName, ok: true, text: t("toolsSaved").replace("{count}", String(deny.length)).replace("{applied}", String(result?.applied ?? 0)) });
-                    }
-                    else if (scope === "session") {
-                        const prevOv = panel.policy?.sessionOverrides?.[activeSessionId] ?? { deny: [], allow: [] };
-                        const otherDeny = (prevOv.deny ?? []).filter((name) => !mine.has(name));
-                        const otherAllow = (prevOv.allow ?? []).filter((name) => !mine.has(name));
-                        const wsDeny = new Set(activeSessionCwd !== undefined ? (panel.policy?.workspaces?.[activeSessionCwd] ?? []) : []);
-                        const mineDeny = [];
-                        const mineAllow = [];
-                        for (const tool of panel.tools ?? []) {
-                            const checked = !panel.disabled.has(tool.name);
-                            const baseBlocked = panel.globalDeny.has(tool.name) || wsDeny.has(tool.name);
-                            if (!checked && !baseBlocked)
-                                mineDeny.push(tool.name);
-                            else if (checked && baseBlocked)
-                                mineAllow.push(tool.name);
-                        }
-                        const deny = [...otherDeny, ...mineDeny].sort();
-                        const allow = [...otherAllow, ...mineAllow].sort();
-                        result = await setToolFilter({ scopeKind: "session", scopeKey: activeSessionId, deny, allow });
-                        setOauthNotice({ serverName: panel.serverName, ok: true, text: t("toolsSaved").replace("{count}", String(panel.disabled.size)).replace("{applied}", String(result?.applied ?? 0)) });
-                    }
-                    else {
-                        const prevRoles = panel.policy?.roles ?? { subagentAllow: [], subagentDeny: [] };
-                        const otherAllow = (prevRoles.subagentAllow ?? []).filter((name) => !mine.has(name));
-                        const otherDeny = (prevRoles.subagentDeny ?? []).filter((name) => !mine.has(name));
-                        const mineAllow = [];
-                        const mineDeny = [];
-                        for (const tool of panel.tools ?? []) {
-                            const checked = !panel.disabled.has(tool.name);
-                            const baseBlocked = panel.globalDeny.has(tool.name);
-                            if (checked && baseBlocked)
-                                mineAllow.push(tool.name);
-                            else if (!checked && !baseBlocked)
-                                mineDeny.push(tool.name);
-                        }
-                        const allow = [...otherAllow, ...mineAllow].sort();
-                        const deny = [...otherDeny, ...mineDeny].sort();
-                        result = await setToolFilter({ scopeKind: "subagent", roles: { subagentAllow: allow, subagentDeny: deny } });
-                        setOauthNotice({ serverName: panel.serverName, ok: true, text: t("toolsSaved").replace("{count}", String(panel.disabled.size)).replace("{applied}", String(result?.applied ?? 0)) });
-                    }
-                    if (result !== null && typeof result === "object") {
-                        setToolPolicy({
-                            deny: Array.isArray(result.deny) ? result.deny : toolDenyList,
-                            workspaces: result.workspaces && typeof result.workspaces === "object" ? result.workspaces : toolPolicy.workspaces,
-                            roles: result.roles && typeof result.roles === "object" ? result.roles : toolPolicy.roles,
-                            sessionOverrides: result.sessionOverrides && typeof result.sessionOverrides === "object" ? result.sessionOverrides : toolPolicy.sessionOverrides
-                        });
-                    }
+                    const deny = [...panel.globalDeny].filter((name) => !mine.has(name)).concat([...panel.disabled]).sort();
+                    const result = await setToolFilter({ deny });
+                    setOauthNotice({ serverName: panel.serverName, ok: true, text: t("toolsSaved").replace("{count}", String(deny.length)).replace("{applied}", String(result?.applied ?? 0)) });
                     setToolsOpen(null);
                 }
                 catch (error) {
@@ -31743,46 +30904,16 @@ window.__ModuleLoader__.load({
                         return { ...prev, disabled: next };
                     });
                 };
-                const scope = panel.scopeKind ?? "global";
-                const scopeHintText = scope === "workspace"
-                    ? (panel.scopeWs ? t("toolScopeWorkspaceHint").replace("{ws}", panel.scopeWs) : t("toolScopeNoWorkspace"))
-                    : scope === "session"
-                        ? (activeSessionId ? t("toolScopeSessionHint") : t("toolScopeNoSession"))
-                        : scope === "subagent"
-                            ? t("toolScopeSubagentHint")
-                            : t("toolScopeGlobalHint");
-                const scopeSaveDisabled = toolsBusy || (scope === "workspace" && !panel.scopeWs) || (scope === "session" && !activeSessionId);
-                const scopeTabsNode = (0, react_jsx_runtime.jsxs)("div", {
-                    className: m.scopeTabs,
-                    children: [
-                        (0, react_jsx_runtime.jsx)("span", { className: m.hint, children: t("toolScopeLabel") }),
-                        ["global", "workspace", "session", "subagent"].map((key) => (0, react_jsx_runtime.jsx)("button", {
-                            type: "button",
-                            className: m.scopeTab,
-                            "data-active": scope === key ? "true" : void 0,
-                            onClick: () => switchToolScope(key),
-                            children: t(key === "global" ? "toolScopeGlobal" : key === "workspace" ? "toolScopeWorkspace" : key === "session" ? "toolScopeSession" : "toolScopeSubagent")
-                        }, key)),
-                        scope === "workspace" && workspaceChoices.length > 0 ? (0, react_jsx_runtime.jsx)("select", {
-                            className: c.select,
-                            style: { width: "auto", height: "24px", fontSize: "11.5px" },
-                            value: panel.scopeWs ?? "",
-                            onChange: (event) => switchToolWorkspace(event.currentTarget.value),
-                            children: workspaceChoices.map((ws) => (0, react_jsx_runtime.jsx)("option", { value: ws.path, children: ws.label }, ws.path))
-                        }) : null
-                    ]
-                });
                 if (rows.length === 0) {
                     return (0, react_jsx_runtime.jsxs)("div", {
                         className: m.toolsPanel,
-                        children: [scopeTabsNode, (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: panel.connected === false ? t("toolsDisconnected") : t("toolsEmpty") }), (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: scopeHintText })]
+                        children: [(0, react_jsx_runtime.jsx)("p", { className: m.hint, children: panel.connected === false ? t("toolsDisconnected") : t("toolsEmpty") }), (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: t("toolsScopeHint") })]
                     });
                 }
                 return (0, react_jsx_runtime.jsxs)("div", {
                     className: m.toolsPanel,
                     children: [
-                        scopeTabsNode,
-                        (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: scopeHintText }),
+                        (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: t("toolsScopeHint") }),
                         (0, react_jsx_runtime.jsxs)("div", {
                             className: m.toolbar,
                             children: [(0, react_jsx_runtime.jsx)("input", {
@@ -31793,42 +30924,21 @@ window.__ModuleLoader__.load({
                         }),
                         (0, react_jsx_runtime.jsx)("div", {
                             className: m.toolsList,
-                            children: visibleTools.length === 0 ? (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: t("toolsNoMatch") }) : visibleTools.map((tool) => {
-                                const desc = typeof tool.description === "string" ? tool.description.trim() : "";
-                                const inheritedGlobal = scope !== "global" && panel.globalDeny?.has?.(tool.name);
-                                return (0, react_jsx_runtime.jsxs)("label", {
-                                    className: m.toolRow,
-                                    title: desc !== "" ? tool.name + " — " + desc : tool.name,
-                                    children: [
-                                        (0, react_jsx_runtime.jsx)("input", { type: "checkbox", checked: !panel.disabled.has(tool.name), onChange: () => toggleTool(tool.name) }),
-                                        (0, react_jsx_runtime.jsxs)("div", {
-                                            className: m.toolInfo,
-                                            children: [
-                                                (0, react_jsx_runtime.jsx)("span", { className: m.toolName, children: tool.name + (inheritedGlobal ? " " + t("toolScopeInheritedBlocked") : "") }),
-                                                desc !== "" ? (0, react_jsx_runtime.jsx)("span", { className: m.toolDesc, children: desc }) : null
-                                            ]
-                                        })
-                                    ]
-                                }, tool.name);
-                            })
+                            children: visibleTools.length === 0 ? (0, react_jsx_runtime.jsx)("p", { className: m.hint, children: t("toolsNoMatch") }) : visibleTools.map((tool) => (0, react_jsx_runtime.jsxs)("label", {
+                                className: m.toolRow,
+                                title: tool.description ?? tool.name,
+                                children: [
+                                    (0, react_jsx_runtime.jsx)("input", { type: "checkbox", checked: !panel.disabled.has(tool.name), onChange: () => toggleTool(tool.name) }),
+                                    (0, react_jsx_runtime.jsx)("span", { className: m.toolName, children: tool.name })
+                                ]
+                            }, tool.name))
                         }),
                         (0, react_jsx_runtime.jsxs)("div", {
                             className: m.toolsActions,
                             children: [
-                                (0, react_jsx_runtime.jsx)("button", { type: "button", className: m.actionBtn, disabled: scopeSaveDisabled, onClick: saveTools, children: toolsBusy ? t("toolsSaving") : t("toolsSave") }),
+                                (0, react_jsx_runtime.jsx)("button", { type: "button", className: m.actionBtn, disabled: toolsBusy, onClick: saveTools, children: toolsBusy ? t("toolsSaving") : t("toolsSave") }),
                                 (0, react_jsx_runtime.jsx)("button", { type: "button", className: m.actionBtn, disabled: toolsBusy, onClick: () => setToolsOpen(null), children: t("cancel") }),
-                                (0, react_jsx_runtime.jsx)("span", {
-                                    className: m.hint,
-                                    children: (toolQuery === "" ? "" : t("toolsFilteredCount").replace("{visible}", String(visibleTools.length)).replace("{total}", String(rows.length)) + " · ")
-                                        + (server.enabled
-                                            ? t("toolsVisibilitySummary")
-                                                .replace("{visible}", String(Math.max(0, rows.length - panel.disabled.size)))
-                                                .replace("{total}", String(rows.length))
-                                                .replace("{disabled}", String(panel.disabled.size))
-                                            : t("toolsVisibilityStopped")
-                                                .replace("{total}", String(rows.length))
-                                                .replace("{disabled}", String(panel.disabled.size)))
-                                })
+                                (0, react_jsx_runtime.jsx)("span", { className: m.hint, children: (toolQuery === "" ? "" : t("toolsFilteredCount").replace("{visible}", String(visibleTools.length)).replace("{total}", String(rows.length)) + " · ") + t("toolsDisabledCount").replace("{count}", String(panel.disabled.size)) })
                             ]
                         })
                     ]
@@ -31848,48 +30958,17 @@ window.__ModuleLoader__.load({
                     (0, react_jsx_runtime.jsx)("path", { d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" })
                 ]
             });
-            const cardMetaSummary = (server) => {
-                const state = stateLabel(server);
-                const prefix = typeof server.serverName === "string" && server.serverName !== "" ? "mcp__" + server.serverName + "__" : "";
-                const filteredCount = prefix === "" ? 0 : toolDenyList.reduce((sum, name) => sum + (typeof name === "string" && name.startsWith(prefix) ? 1 : 0), 0);
-                if (server.enabled !== true) {
-                    return filteredCount > 0 ? state + " · " + t("toolsCardFilteredOnly").replace("{filtered}", String(filteredCount)) : state;
-                }
-                const total = server.toolCount ?? 0;
-                if (server.fiberPhase !== "active" && total === 0)
-                    return state;
-                if (filteredCount > 0) {
-                    const visible = Math.max(0, total - filteredCount);
-                    return state + " · " + t("toolsCardVisible").replace("{visible}", String(visible)).replace("{total}", String(total)).replace("{filtered}", String(filteredCount));
-                }
-                return state + " · " + t("toolCount").replace("{count}", String(total));
-            };
             const serverCard = (server) => {
+                const state = stateLabel(server);
                 const dotOn = server.enabled && server.fiberPhase === "active";
                 const dotErr = server.fiberPhase === "failed";
-                const oauthWarn = server.oauth?.needsReauth === true || (server.oauth?.expired === true && server.oauth?.canRefresh !== true);
                 return (0, react_jsx_runtime.jsxs)("div", {
                     className: m.card,
                     children: [(0, react_jsx_runtime.jsxs)("div", {
                             className: m.cardTop,
                             children: [(0, react_jsx_runtime.jsx)("span", { className: m.name, children: server.serverName }), (0, react_jsx_runtime.jsxs)("span", {
                                     className: m.badges,
-                                    children: [
-                                        (0, react_jsx_runtime.jsx)("span", { className: m.badge, children: server.transport === "streamable-http" ? "HTTP" : "STDIO" }),
-                                        server.disabledExpr === true ? (0, react_jsx_runtime.jsx)("span", { className: m.badge, title: t("disabledExprHint"), children: t("disabledExprBadge") }) : null,
-                                        server.transport === "streamable-http" && oauthWarn ? (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: m.badgeBtn,
-                                            title: server.oauth?.refreshError || t("oauthStatusNeedsReauth"),
-                                            onClick: () => { if (!guardCard(server))
-                                                return; setDialogError(null); setEditing({ server }); },
-                                            children: server.oauth?.needsReauth ? t("oauthStatusNeedsReauth") : t("oauthStatusExpired")
-                                        }) : (server.transport === "streamable-http" && (server.headerKeys ?? []).includes("Authorization") ? (0, react_jsx_runtime.jsx)("span", {
-                                            className: m.badge,
-                                            title: server.oauth?.expiresAt ? t("authBadgeHint") + t("oauthStatusExpiresAt") + formatExpiryShort(server.oauth.expiresAt) : t("authBadgeHint"),
-                                            children: t("authBadge")
-                                        }) : null)
-                                    ]
+                                    children: [(0, react_jsx_runtime.jsx)("span", { className: m.badge, children: server.transport === "streamable-http" ? "HTTP" : "STDIO" }), server.disabledExpr === true ? (0, react_jsx_runtime.jsx)("span", { className: m.badge, title: t("disabledExprHint"), children: t("disabledExprBadge") }) : null, server.transport === "streamable-http" && (server.headerKeys ?? []).includes("Authorization") ? (0, react_jsx_runtime.jsx)("span", { className: m.badge, title: t("authBadgeHint"), children: t("authBadge") }) : null]
                                 }), (0, react_jsx_runtime.jsx)("span", { className: m.spacer }), (0, react_jsx_runtime.jsx)("button", {
                                     type: "button",
                                     className: m.iconBtn,
@@ -31903,8 +30982,8 @@ window.__ModuleLoader__.load({
                             children: [(0, react_jsx_runtime.jsx)("span", {
                                     className: m.dot,
                                     "data-on": server.enabled ? "true" : "false",
-                                    "data-err": dotErr ? "true" : "false"
-                                }), (0, react_jsx_runtime.jsx)("span", { children: t !== null ? cardMetaSummary(server) : "" })]
+                                    "data-err": server.fiberPhase === "failed" ? "true" : "false"
+                                }), (0, react_jsx_runtime.jsx)("span", { children: t !== null ? t("toolCount").replace("{count}", String(server.toolCount ?? 0)) : "" })]
                         }), (0, react_jsx_runtime.jsxs)("div", {
                             className: m.actions,
                             children: [(0, react_jsx_runtime.jsxs)("span", {
@@ -31921,7 +31000,20 @@ window.__ModuleLoader__.load({
                                             onClick: () => applyToggle(server),
                                             children: (0, react_jsx_runtime.jsx)("span", { className: c.switchThumb })
                                         }), (0, react_jsx_runtime.jsx)("span", { className: c.switchText, children: t !== null ? (server.enabled ? t("stateEnabled") : t("stateDisabled")) : "" })]
-                                }), (0, react_jsx_runtime.jsx)("span", { className: m.spacer }), (0, react_jsx_runtime.jsx)("button", {
+                                }), (0, react_jsx_runtime.jsx)("span", { className: m.spacer }), (server.transport === "streamable-http") ? (0, react_jsx_runtime.jsx)("button", {
+                                    type: "button",
+                                    className: m.actionBtn,
+                                    disabled: oauthBusy === server.serverName,
+                                    title: t !== null ? t("oauthHint") : "",
+                                    onClick: () => applyOAuth(server),
+                                    children: oauthBusy === server.serverName ? (t !== null ? t("oauthWorking") : "") : ((server.headerKeys ?? []).includes("Authorization") ? (t !== null ? t("oauthRelogin") : "") : (t !== null ? t("oauthLogin") : ""))
+                                }) : null, ((server.transport === "streamable-http") && (server.headerKeys ?? []).includes("Authorization")) ? (0, react_jsx_runtime.jsx)("button", {
+                                    type: "button",
+                                    className: m.actionBtn,
+                                    disabled: oauthBusy === server.serverName,
+                                    onClick: () => applyOAuthDisconnect(server),
+                                    children: t !== null ? t("oauthDisconnect") : ""
+                                }) : null, (0, react_jsx_runtime.jsx)("button", {
                                     type: "button",
                                     className: m.actionBtn,
                                     title: t !== null ? t("rawEditHint") : "",
@@ -32018,6 +31110,16 @@ window.__ModuleLoader__.load({
                     docOpen ? (0, react_jsx_runtime.jsxs)("div", {
                         className: m.doc,
                         children: [(0, react_jsx_runtime.jsx)("h4", { children: t !== null ? t("docTitle") : "" }), (0, react_jsx_runtime.jsx)("p", { children: t !== null ? t("docLead") : "" }), (0, react_jsx_runtime.jsx)("pre", { className: m.docCode, children: t !== null ? t("docCode") : "" }), (0, react_jsx_runtime.jsx)("p", { children: t !== null ? t("docWhere") : "" }), (0, react_jsx_runtime.jsx)("p", { children: t !== null ? t("docTools") : "" }), (0, react_jsx_runtime.jsx)("p", { children: t !== null ? t("docEnv") : "" }), (0, react_jsx_runtime.jsx)("pre", { className: m.docCode, children: t !== null ? t("docEnvCode") : "" }), (0, react_jsx_runtime.jsx)("p", { children: t !== null ? t("docEnvNote") : "" }), (0, react_jsx_runtime.jsx)("p", { children: t !== null ? t("docSecret") : "" })]
+                    }) : null, updateBanner !== null ? (0, react_jsx_runtime.jsxs)("div", {
+                        className: c.notice,
+                        "data-kind": "info",
+                        role: "status",
+                        children: [(0, react_jsx_runtime.jsx)("span", { className: c.noticeText, children: updateBanner }), (0, react_jsx_runtime.jsx)("button", {
+                                type: "button",
+                                className: c.noticeButton,
+                                onClick: () => { setUpdateBanner(null); },
+                                children: t !== null ? t("close") : ""
+                            })]
                     }) : null, patch?.ok === false ? (0, react_jsx_runtime.jsxs)("div", {
                         className: c.notice,
                         "data-kind": "error",
@@ -32099,157 +31201,16 @@ window.__ModuleLoader__.load({
                                 className: m.hint,
                                 children: t !== null ? t("filteredCount").replace("{visible}", String(filteredServers.length)).replace("{total}", String(servers.length)) : ""
                             })]
-                    }), typeof listMcpGroups === "function" ? (0, react_jsx_runtime.jsxs)("div", {
-                        className: m.groupRow,
-                        children: [
-                            (0, react_jsx_runtime.jsxs)("button", {
-                                type: "button",
-                                className: m.groupChip,
-                                "data-active": mcpGroupFilter === "all" ? "true" : void 0,
-                                onClick: () => setMcpGroupFilter("all"),
-                                children: [t("groupAll"), (0, react_jsx_runtime.jsx)("span", { className: m.groupChipCount, children: String(servers.length) })]
-                            }),
-                            mcpGroups.map((grp) => {
-                                const count = servers.reduce((sum, srv) => sum + (Array.isArray(grp.servers) && grp.servers.includes(srv.serverName) ? 1 : 0), 0);
-                                return (0, react_jsx_runtime.jsxs)("button", {
-                                    type: "button",
-                                    className: m.groupChip,
-                                    "data-active": mcpGroupFilter === grp.id ? "true" : void 0,
-                                    onClick: () => setMcpGroupFilter(grp.id),
-                                    children: [grp.name, (0, react_jsx_runtime.jsx)("span", { className: m.groupChipCount, children: String(count) })]
-                                }, grp.id);
-                            }),
-                            mcpGroups.length > 0 && ungroupedMcpCount > 0 ? (0, react_jsx_runtime.jsxs)("button", {
-                                type: "button",
-                                className: m.groupChip,
-                                "data-active": mcpGroupFilter === "" ? "true" : void 0,
-                                onClick: () => setMcpGroupFilter(""),
-                                children: [t("groupUngrouped"), (0, react_jsx_runtime.jsx)("span", { className: m.groupChipCount, children: String(ungroupedMcpCount) })]
-                            }) : null,
-                            (0, react_jsx_runtime.jsx)("button", {
-                                type: "button",
-                                className: m.groupChip,
-                                onClick: () => setMcpGroupDialog({ id: null, name: "", servers: new Set(), busy: false, error: null }),
-                                children: t("groupNew")
-                            }),
-                            activeMcpGroup !== undefined ? (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, {
-                                children: [
-                                    (0, react_jsx_runtime.jsx)("button", {
-                                        type: "button",
-                                        className: m.actionBtn,
-                                        disabled: groupToggleBusy,
-                                        onClick: () => applyMcpGroupBulkToggle(activeMcpGroup),
-                                        children: servers.filter((srv) => Array.isArray(activeMcpGroup.servers) && activeMcpGroup.servers.includes(srv.serverName) && srv.disabledExpr !== true).every((srv) => srv.enabled === true) ? t("groupDisableAll") : t("groupEnableAll")
-                                    }),
-                                    (0, react_jsx_runtime.jsx)("button", {
-                                        type: "button",
-                                        className: m.actionBtn,
-                                        onClick: () => setMcpGroupDialog({ id: activeMcpGroup.id, name: activeMcpGroup.name, servers: new Set(activeMcpGroup.servers ?? []), busy: false, error: null }),
-                                        children: t("groupEdit")
-                                    })
-                                ]
-                            }) : null
-                        ]
-                    }) : null, loadState.kind === "loading" && servers.length === 0 ? (0, react_jsx_runtime.jsx)("p", { className: m.sub, children: t !== null ? t("loading") : "" }) : null, servers.length === 0 && loadState.kind === "ready" ? (0, react_jsx_runtime.jsx)("p", { className: m.sub, children: t !== null ? t("empty") : "" }) : null, servers.length > 0 && filteredServers.length === 0 ? (0, react_jsx_runtime.jsx)("p", { className: m.sub, children: mcpQuery === "" && activeMcpGroup !== undefined ? t("groupEmpty") : t("noMatch") }) : null, (0, react_jsx_runtime.jsx)("div", {
+                    }), loadState.kind === "loading" && servers.length === 0 ? (0, react_jsx_runtime.jsx)("p", { className: m.sub, children: t !== null ? t("loading") : "" }) : null, servers.length === 0 && loadState.kind === "ready" ? (0, react_jsx_runtime.jsx)("p", { className: m.sub, children: t !== null ? t("empty") : "" }) : null, servers.length > 0 && filteredServers.length === 0 ? (0, react_jsx_runtime.jsx)("p", { className: m.sub, children: t !== null ? t("noMatch") : "" }) : null, (0, react_jsx_runtime.jsx)("div", {
                         className: m.cards,
                         children: filteredServers.map((server) => safeServerCard(server))
                     }), editing !== null ? (0, react_jsx_runtime.jsx)(McpFormDialog, {
-                        key: editing.server?.entryId ?? editing.server?.serverName ?? "__new__",
                         t: t !== null ? t : (key) => key,
                         initial: editing.server,
                         onSave: applySave,
-                        onOAuthFlow: runOAuthFlowInDialog,
-                        onOAuthRefresh: applyOAuthRefreshInDialog,
-                        onOAuthDisconnect: applyOAuthDisconnectInDialog,
                         onCancel: () => setEditing(null),
                         busy: dialogBusy,
                         error: dialogError
-                    }) : null, mcpGroupDialog !== null ? (0, react_jsx_runtime.jsx)("div", {
-                        className: c.scopeOverlay,
-                        role: "dialog",
-                        "aria-modal": "true",
-                        onClick: closeOnBackdrop(() => setMcpGroupDialog(null), mcpGroupDialog.busy),
-                        children: (0, react_jsx_runtime.jsxs)("div", {
-                            className: c.scopeBox,
-                            children: [
-                                (0, react_jsx_runtime.jsx)("h4", { children: mcpGroupDialog.id === null ? t("groupNew") : t("groupEdit") }),
-                                (0, react_jsx_runtime.jsxs)("label", {
-                                    className: m.field,
-                                    children: [
-                                        (0, react_jsx_runtime.jsx)("span", { className: m.label, children: t("groupName") }),
-                                        (0, react_jsx_runtime.jsx)("input", {
-                                            className: m.input,
-                                            value: mcpGroupDialog.name,
-                                            placeholder: t("groupName"),
-                                            onChange: (event) => {
-                                                const val = event.currentTarget.value;
-                                                setMcpGroupDialog((prev) => prev === null ? null : { ...prev, name: val, error: null });
-                                            }
-                                        })
-                                    ]
-                                }),
-                                (0, react_jsx_runtime.jsxs)("div", {
-                                    className: m.field,
-                                    children: [
-                                        (0, react_jsx_runtime.jsx)("span", { className: m.label, children: t("groupServers") }),
-                                        (0, react_jsx_runtime.jsx)("div", {
-                                            className: m.toolsList,
-                                            children: servers.map((srv) => (0, react_jsx_runtime.jsxs)("label", {
-                                                className: m.toolRow,
-                                                children: [
-                                                    (0, react_jsx_runtime.jsx)("input", {
-                                                        type: "checkbox",
-                                                        checked: mcpGroupDialog.servers.has(srv.serverName),
-                                                        onChange: () => setMcpGroupDialog((prev) => {
-                                                            if (prev === null)
-                                                                return null;
-                                                            const next = new Set(prev.servers);
-                                                            if (next.has(srv.serverName))
-                                                                next.delete(srv.serverName);
-                                                            else
-                                                                next.add(srv.serverName);
-                                                            return { ...prev, servers: next };
-                                                        })
-                                                    }),
-                                                    (0, react_jsx_runtime.jsx)("span", { className: m.toolName, children: srv.serverName })
-                                                ]
-                                            }, srv.entryId ?? srv.serverName))
-                                        })
-                                    ]
-                                }),
-                                mcpGroupDialog.error !== null ? (0, react_jsx_runtime.jsx)("div", {
-                                    className: c.notice,
-                                    "data-kind": "error",
-                                    children: (0, react_jsx_runtime.jsx)("span", { className: c.noticeText, children: mcpGroupDialog.error })
-                                }) : null,
-                                (0, react_jsx_runtime.jsxs)("div", {
-                                    className: c.scopeActions,
-                                    children: [
-                                        mcpGroupDialog.id !== null ? (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: c.dangerBtn,
-                                            disabled: mcpGroupDialog.busy,
-                                            onClick: applyMcpGroupDelete,
-                                            children: t("groupDelete")
-                                        }) : null,
-                                        (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: c.scopeAction + " " + c.scopeCancel,
-                                            disabled: mcpGroupDialog.busy,
-                                            onClick: () => setMcpGroupDialog(null),
-                                            children: t("cancel")
-                                        }),
-                                        (0, react_jsx_runtime.jsx)("button", {
-                                            type: "button",
-                                            className: c.scopeAction + " " + c.scopeConfirm,
-                                            disabled: mcpGroupDialog.busy,
-                                            onClick: applyMcpGroupSave,
-                                            children: t("save")
-                                        })
-                                    ]
-                                })
-                            ]
-                        })
                     }) : null, rawEdit !== null ? (0, react_jsx_runtime.jsx)("div", {
                         className: c.scopeOverlay,
                         role: "dialog",
@@ -32374,128 +31335,7 @@ window.__ModuleLoader__.load({
         function CombinedPanelPage(props) {
             const t = props.t;
             const mt = props.mt;
-            const checkUpdateRemote = props.checkUpdateRemote;
-            const applyUpdateRemote = props.applyUpdateRemote;
-            const tr = (key) => (t !== null && t !== undefined ? t(key) : "");
             const [tab, setTab] = react.useState(readLastTab);
-            const [updateState, setUpdateState] = react.useState({
-                phase: "idle",
-                current: "",
-                latest: null,
-                updatedTo: null,
-                canSelfUpdate: true,
-                manual: false,
-                error: null
-            });
-            const applyCheckSnapshot = (snapshot, manual) => {
-                const s = snapshot !== null && typeof snapshot === "object" ? snapshot : null;
-                const current = s !== null && typeof s.current === "string" ? s.current : "";
-                const latest = s !== null && typeof s.latest === "string" ? s.latest : null;
-                const available = s !== null && s.updateAvailable === true && latest !== null;
-                const canSelfUpdate = s !== null && typeof s.canSelfUpdate === "boolean" ? s.canSelfUpdate : true;
-                const checkErr = s !== null && typeof s.error === "string" && s.error !== "" ? s.error : null;
-                setUpdateState((prev) => {
-                    if (prev.phase === "updating" || prev.phase === "done")
-                        return prev;
-                    if (available) {
-                        return { phase: "available", current, latest, updatedTo: null, canSelfUpdate, manual, error: null };
-                    }
-                    if (manual && checkErr !== null) {
-                        return { phase: "error", current, latest, updatedTo: null, canSelfUpdate, manual: true, error: checkErr };
-                    }
-                    return {
-                        phase: current !== "" ? "latest" : "idle",
-                        current,
-                        latest,
-                        updatedTo: null,
-                        canSelfUpdate,
-                        manual,
-                        error: null
-                    };
-                });
-            };
-            const runCheckUpdate = (manual = false) => {
-                if (typeof checkUpdateRemote !== "function")
-                    return;
-                if (manual) {
-                    setUpdateState((prev) => ({ ...prev, phase: "checking", manual: true, error: null }));
-                }
-                Promise.resolve().then(() => checkUpdateRemote()).then((snapshot) => {
-                    applyCheckSnapshot(snapshot, manual);
-                }, (err) => {
-                    if (!manual)
-                        return;
-                    const msg = err instanceof Error ? err.message : String(err ?? "network error");
-                    setUpdateState((prev) => ({ ...prev, phase: "error", manual: true, error: msg }));
-                });
-            };
-            react.useEffect(() => {
-                let active = true;
-                if (typeof checkUpdateRemote !== "function")
-                    return;
-                Promise.resolve().then(() => checkUpdateRemote()).then((snapshot) => {
-                    if (active)
-                        applyCheckSnapshot(snapshot, false);
-                }, () => {
-                    // 启动静默检查遇到网络问题不弹窗，保留右上角按钮供手动检查/更新。
-                });
-                return () => { active = false; };
-            }, [checkUpdateRemote]);
-            const triggerApplyUpdate = (targetLatest) => {
-                setUpdateState((prev) => ({ ...prev, phase: "updating", manual: true, error: null }));
-                Promise.resolve().then(() => applyUpdateRemote()).then((res) => {
-                    const r = res !== null && typeof res === "object" ? res : null;
-                    if (r !== null && r.ok === true) {
-                        const updatedTo = typeof r.updatedTo === "string" && r.updatedTo !== "" ? r.updatedTo : targetLatest;
-                        setUpdateState((prev) => ({
-                            ...prev,
-                            phase: r.alreadyLatest === true ? "latest" : "done",
-                            current: r.alreadyLatest === true ? (updatedTo ?? prev.current) : prev.current,
-                            latest: r.alreadyLatest === true ? updatedTo : prev.latest,
-                            updatedTo,
-                            manual: true,
-                            error: null
-                        }));
-                        return;
-                    }
-                    const errMsg = r !== null && typeof r.error === "string" && r.error !== "" ? r.error : "unknown error";
-                    setUpdateState((prev) => ({ ...prev, phase: "error", manual: true, error: errMsg }));
-                }, (err) => {
-                    const msg = err instanceof Error ? err.message : String(err ?? "unknown error");
-                    setUpdateState((prev) => ({ ...prev, phase: "error", manual: true, error: msg }));
-                });
-            };
-            const onUpdateClick = () => {
-                if (updateState.phase === "checking" || updateState.phase === "updating")
-                    return;
-                if ((updateState.phase === "available" || updateState.phase === "error") && updateState.latest !== null && typeof applyUpdateRemote === "function") {
-                    triggerApplyUpdate(updateState.latest);
-                    return;
-                }
-                runCheckUpdate(true);
-            };
-            const updateBtnLabel = updateState.phase === "checking"
-                ? tr("updateCheckingBtn")
-                : updateState.phase === "updating"
-                    ? tr("updateApplyingBtn")
-                    : updateState.phase === "done"
-                        ? tr("updateDoneBtn") + (updateState.updatedTo ?? updateState.latest ?? "")
-                        : updateState.phase === "available"
-                            ? tr("updateApplyBtn") + (updateState.latest ?? "")
-                            : updateState.phase === "error" && updateState.latest !== null
-                                ? tr("updateRetryBtn") + updateState.latest
-                                : tr("updateCheckBtn");
-            const updateHintText = updateState.phase === "error"
-                ? tr("updateFailed") + (updateState.error ?? "")
-                : updateState.phase === "done"
-                    ? tr("updateDoneHint")
-                    : updateState.phase === "latest" && updateState.manual && (updateState.current !== "" || updateState.latest !== null)
-                        ? tr("updateUpToDate") + (updateState.current !== "" ? updateState.current : updateState.latest)
-                        : updateState.phase === "available" && updateState.canSelfUpdate === false
-                            ? tr("updateCliHint")
-                            : updateState.phase === "available" && updateState.current !== ""
-                                ? "v" + updateState.current + " → v" + updateState.latest
-                                : "";
             const select = (next) => {
                 setTab(next);
                 writeLastTab(next);
@@ -32515,30 +31355,13 @@ window.__ModuleLoader__.load({
             return (0, react_jsx_runtime.jsxs)("div", {
                 className: c.page,
                 "data-tab": tab,
-                children: [(0, react_jsx_runtime.jsxs)("div", {
+                children: [(0, react_jsx_runtime.jsx)("div", {
                         className: c.pageTop,
-                        children: [(0, react_jsx_runtime.jsx)(PageBack, { label: tr("back"), onBack: props.backToConversation }), (0, react_jsx_runtime.jsxs)("div", {
-                                className: c.updateWrap,
-                                children: [updateHintText !== "" ? (0, react_jsx_runtime.jsx)("span", {
-                                        className: c.updateHint,
-                                        "data-kind": updateState.phase === "error" ? "error" : "info",
-                                        title: updateState.error ?? updateHintText,
-                                        children: updateHintText
-                                    }) : null, (0, react_jsx_runtime.jsx)("button", {
-                                        type: "button",
-                                        className: c.updateBtn,
-                                        "data-available": updateState.phase === "available" ? "true" : "false",
-                                        "data-done": updateState.phase === "done" ? "true" : "false",
-                                        disabled: updateState.phase === "checking" || updateState.phase === "updating",
-                                        title: updateState.current !== "" ? "v" + updateState.current : tr("updateCheckBtn"),
-                                        onClick: onUpdateClick,
-                                        children: updateBtnLabel
-                                    })]
-                            })]
+                        children: (0, react_jsx_runtime.jsx)(PageBack, { label: t !== null && t !== undefined ? t("back") : "", onBack: props.backToConversation })
                     }), (0, react_jsx_runtime.jsxs)("div", {
                         className: c.tabs,
                         role: "tablist",
-                        children: [tabButton("skills", tr("nav")), tabButton("mcp", mt("nav"))]
+                        children: [tabButton("skills", t("nav")), tabButton("mcp", mt("nav"))]
                     }), tab === "mcp" ? (0, react_jsx_runtime.jsx)(McpSection, { ...props, t: mt }) : (0, react_jsx_runtime.jsx)(SkillsSection, { ...props })]
             });
         }
@@ -32635,7 +31458,6 @@ window.__ModuleLoader__.load({
                 saveGroupSkill: (payload) => callRemote("saveGroup", payload),
                 deleteGroupSkill: (payload) => callRemote("deleteGroup", payload),
                 checkUpdateRemote: () => callRemote("checkUpdate"),
-                applyUpdateRemote: (payload) => callRemote("applyUpdate", payload),
                 removeSkill: (name, scope) => callRemote("deleteSkill", name, currentSessionId(), scope),
                 addSkill: (payload) => callRemote("addSkill", currentSessionId(), payload)
             });
@@ -32651,14 +31473,10 @@ window.__ModuleLoader__.load({
                 reloadMcp: () => callMcp("reload"),
                 oauthStart: (payload) => callMcp("oauthStart", payload),
                 oauthPoll: (payload) => callMcp("oauthPoll", payload),
-                oauthRefresh: (payload) => callMcp("oauthRefresh", payload),
                 oauthDisconnect: (payload) => callMcp("oauthDisconnect", payload),
                 listMcpTools: (payload) => callMcp("listTools", payload),
                 getToolFilter: () => callMcp("getToolFilter"),
                 setToolFilter: (payload) => callMcp("setToolFilter", payload),
-                listMcpGroups: () => callMcp("listGroups"),
-                saveMcpGroup: (payload) => callMcp("saveGroup", payload),
-                deleteMcpGroup: (payload) => callMcp("deleteGroup", payload),
                 evacuateForeign: () => callMcp("evacuateForeign"),
             });
             // 技能与 MCP 合成一个侧栏入口：注入面同时带两边的动作与字典绑定，

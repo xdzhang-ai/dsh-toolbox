@@ -94,15 +94,19 @@ dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox          # 主分
 dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.0   # 指定标签
 ```
 
-- 三个内置插件写在 `package.json` 的 `dependencies`（`dshmarket@1.85.2`、`@michengai/dsh-skills-manager@1.5.7`、
-  `dsh-skill-mcp-panel@github:Fishquito7/dsh-skill-mcp-panel#v2.3.16`），安装时随本包一起装好，不需要先装它们。
-- 安装时**不执行构建脚本**（pnpm 默认拦截 git 包的 `prepare`），直接使用仓库提交的 `client/client.js`；
-  CI 保证它与 `dependencies` 版本一一对应，运行时升级感知再按 profile 里实际版本重建。
-- `.github/workflows/build.yml`：push / PR 时用 `pnpm-lock.yaml` 冻结安装、重建，并 `git diff --exit-code`
-  校验 `client/client.js` 与 `client/vendor/*.js` 和仓库一致——改了源码或内置版本必须把产物一起提交。
-- `.github/workflows/release.yml`：打 `v*` 标签时重新构建、校验并 `pnpm pack`，把 tarball 附到 GitHub Release。
+- 本包 **不把三个插件写进 `package.json` 依赖**：git 安装在 pnpm 里会先装 devDependencies 并解析
+  DSH 运行时包的 peer（npm 上只有 `next`/`alpha` 标签，匹配不到 `>=0.2.2 <0.2.3-0`），因此依赖清单保持为空，
+  三个插件由用户按原方式安装（profile 里本来就有）。
+- 固定快照版本记录在 `package.json` 的 `dshToolbox.vendorVersions`（`dshmarket@1.85.2`、
+  `@michengai/dsh-skills-manager@1.5.7`、`dsh-skill-mcp-panel@2.3.12`）与 `client/vendor/VERSIONS.json`。
+- 安装时**不执行构建脚本**（仓库没有 `prepare`），直接使用提交的 `client/client.js`；运行时升级感知
+  再按 profile 里实际版本重建。
+- `.github/workflows/build.yml`：push / PR 时 `npm install --no-save --ignore-scripts --legacy-peer-deps`
+  拉取三份固定版本、重建，并 `git diff --exit-code` 校验 `client/client.js` 与 `client/vendor/*.js`。
+- `.github/workflows/release.yml`：打 `v*` 标签时重新构建、校验并 `npm pack`，把 tarball 附到 GitHub Release。
 
-本地开发仍在 `/Users/winter/zxd/projects/dsh/plugin/dsh-toolbox/`：改完源码跑 `pnpm run build:client`，
+本地开发仍在 `/Users/winter/zxd/projects/dsh/plugin/dsh-toolbox/`：改完源码跑
+`env -u DSH_PROFILE_DIR node scripts/build-client.mjs`（不带头部 env 时会优先取桌面 profile 的版本），
 提交并打标签；桌面 profile 通过 `dsh plugin ... add github:...#vX.Y.Z` 升级，不再用本地 `link:`。
 
 ## 内置的前端版本
