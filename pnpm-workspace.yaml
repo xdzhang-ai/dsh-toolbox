@@ -1,5 +1,0 @@
-minimumReleaseAgeExclude:
-  - dshmarket@1.85.2
-ignoredBuiltDependencies:
-  - koffi
-strictDepBuilds: false

@@ -45,11 +45,11 @@
     }
   },
   "dshToolbox": {
-    "composes": [
-      "dshmarket",
-      "@michengai/dsh-skills-manager",
-      "dsh-skill-mcp-panel"
-    ]
+    "vendorVersions": {
+      "dshmarket": "1.85.2",
+      "@michengai/dsh-skills-manager": "1.5.7",
+      "dsh-skill-mcp-panel": "2.3.12"
+    }
   },
   "scripts": {
     "build:client": "node scripts/build-client.mjs",
@@ -63,13 +63,7 @@
   "bugs": {
     "url": "https://github.com/xdzhang-ai/dsh-toolbox/issues"
   },
-  "packageManager": "pnpm@11.28.5",
   "engines": {
     "node": ">=22"
-  },
-  "devDependencies": {
-    "dshmarket": "1.85.2",
-    "@michengai/dsh-skills-manager": "1.5.7",
-    "dsh-skill-mcp-panel": "2.3.12"
   }
 }
