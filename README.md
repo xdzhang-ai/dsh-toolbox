@@ -32,13 +32,14 @@ dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.1
 ## 从源码构建
 
 ```bash
-pnpm install          # 会自动跑 prepare → scripts/build-client.mjs
-pnpm run build:client # 手动重建 client/client.js（约 2 MB，已提交到仓库）
+pnpm install          # 安装三个内置包（构建期依赖）
+pnpm run build:client # 重建 client/client.js（约 2 MB，已提交到仓库）
 pnpm run check        # 语法检查
 ```
 
 构建时优先取当前 profile 里实际安装的三个插件版本（保证面板与已装版本一致），找不到时回退到
-本仓库 `dependencies` 锁定的版本；产物与版本记录写在 `client/vendor/VERSIONS.json`。
+本仓库 `dependencies` 的版本；产物与版本记录写在 `client/vendor/VERSIONS.json`。安装时**不执行构建脚本**
+（pnpm 会拦截 git 包的 prepare），直接使用仓库里提交的、经 CI 校验的产物；升级感知仍会在运行时自动重建。
 
 CI（`.github/workflows/build.yml`）在每次 push/PR 时用锁文件安装、重建，并校验
 `client/client.js`、`client/vendor/*.js` 与仓库提交的一致——改了内置版本或 hub 源码后记得把产物一起提交。

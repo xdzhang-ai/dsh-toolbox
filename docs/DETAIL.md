@@ -96,8 +96,8 @@ dsh plugin --profile desktop add github:xdzhang-ai/dsh-toolbox#v1.0.0   # 指定
 
 - 三个内置插件写在 `package.json` 的 `dependencies`（`dshmarket@1.85.2`、`@michengai/dsh-skills-manager@1.5.7`、
   `dsh-skill-mcp-panel@github:Fishquito7/dsh-skill-mcp-panel#v2.3.16`），安装时随本包一起装好，不需要先装它们。
-- 安装时 pnpm 会跑 `prepare`（即 `scripts/build-client.mjs`），用锁定版本重新生成 `client/client.js`；
-  找不到依赖时才回退到已提交的产物。
+- 安装时**不执行构建脚本**（pnpm 默认拦截 git 包的 `prepare`），直接使用仓库提交的 `client/client.js`；
+  CI 保证它与 `dependencies` 版本一一对应，运行时升级感知再按 profile 里实际版本重建。
 - `.github/workflows/build.yml`：push / PR 时用 `pnpm-lock.yaml` 冻结安装、重建，并 `git diff --exit-code`
   校验 `client/client.js` 与 `client/vendor/*.js` 和仓库一致——改了源码或内置版本必须把产物一起提交。
 - `.github/workflows/release.yml`：打 `v*` 标签时重新构建、校验并 `pnpm pack`，把 tarball 附到 GitHub Release。

@@ -53,7 +53,6 @@
   },
   "scripts": {
     "build:client": "node scripts/build-client.mjs",
-    "prepare": "node scripts/build-client.mjs",
     "check": "node --check index.js && node --check client/client.js"
   },
   "repository": {
